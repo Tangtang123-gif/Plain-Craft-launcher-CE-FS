@@ -305,7 +305,7 @@
                               MinPaddingRight="35" Height="36" VerticalAlignment="Top"
                               Title="Git 克隆"
                               LogoScale="1.0"
-                              SvgIcon="lucide/git-branch">
+                              SvgIcon="lucide/package">
                 <local:MyListItem.Buttons>
                     <x:Array Type="{x:Type local:MyIconButton}">
                         <local:MyIconButton Tag="99" ToolTip="{DynamicResource Common.Action.Refresh}"
