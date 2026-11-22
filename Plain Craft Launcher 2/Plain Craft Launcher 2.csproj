@@ -118,4 +118,9 @@
     <ItemGroup>
         <Content Include="LICENCE" />
     </ItemGroup>
+    <ItemGroup>
+      <Page Update="Pages\PageDownload\Comp\PageDownloadGitClone.xaml">
+        <Generator>MSBuild:Compile</Generator>
+      </Page>
+    </ItemGroup>
 </Project>
