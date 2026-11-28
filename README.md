@@ -24,7 +24,7 @@
 
 ## 💻 系统要求
 
-需要.NET 10运行时，请自行下载安装
+需要[.NET 10 Desktop Runtime](https://get.dot.net/10)
 
 ## 🔒 许可证
 
