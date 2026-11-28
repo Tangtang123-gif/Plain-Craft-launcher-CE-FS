@@ -1,3 +1,5 @@
+[简体中文](README.md)| **English** | [繁體中文](README-ZH_TW.md)
+
 # PCL CE - Zoya Custom Edition
 
 This is a **custom secondary development version** based on the open-source project [PCL-Community/PCL-CE](https://github.com/PCL-Community/PCL-CE).
