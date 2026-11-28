@@ -66,8 +66,10 @@ public partial class PageSetupUpdate
         ModBase.Log("[Update] 开始检查更新");
         CardUpdate.Visibility = Visibility.Collapsed;
         CardCheck.Visibility = Visibility.Visible;
-        TextCurrentDesc.Text = Lang.Text("Setup.Update.Checking");
-        BtnCheckAgain.IsEnabled = false;
+        ModBase.Log("[Zoya]别翻了，这里没有你要找的更新包，Zoya的底力只够做手动更新。催更？先帮我把AT18打到Phi再说");
+        TextCurrentDesc.Text = "已是Zoya专属最新版（目前还没法自动更新，Zoya的底力没这么好）";
+        BtnCheckAgain.IsEnabled = true;
+        return;//依然return
         switch (await IsLatestAsync())
         {
             case UpdateStatus.Available:
