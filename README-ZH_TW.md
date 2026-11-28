@@ -23,7 +23,7 @@
 
 ## 💻 系統要求
 
-請確保已安裝 [.NET 10 Desktop Runtime](https://get.dot.net/10))*
+請確保已安裝 [.NET 10 Desktop Runtime](https://get.dot.net/10)
 
 ## 🔒 授權條款
 
