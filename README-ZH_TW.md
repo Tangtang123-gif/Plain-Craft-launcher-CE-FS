@@ -23,9 +23,7 @@
 
 ## 💻 系統要求
 
-由於使用了單檔案打包（Single-file），**無需安裝 .NET 執行階段**，解壓後直接雙擊 `Plain Craft Launcher 2.exe` 即可執行。
-
-*(如果使用非單檔案版本，請確保已安裝 [.NET 10 Desktop Runtime](https://get.dot.net/10))*
+請確保已安裝 [.NET 10 Desktop Runtime](https://get.dot.net/10))*
 
 ## 🔒 授權條款
 
