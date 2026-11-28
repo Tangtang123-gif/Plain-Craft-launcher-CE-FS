@@ -184,6 +184,12 @@ public partial class PageDownloadLeft : IRefreshable
                 ItemLegacyFabric.Checked = true;
                 break;
             }
+            case FormMain.PageSubType.DownloadGitClone:
+            {
+                    // 不需要启动下载器，直接点亮菜单
+                    ItemGitClone.Checked = true;
+                    break;
+            }
             case FormMain.PageSubType.DownloadCompFavorites:
             {
                 if (ModMain.frmDownloadCompFavorites is not null)
@@ -357,7 +363,10 @@ public partial class PageDownloadLeft : IRefreshable
                     ModMain.frmDownloadLegacyFabric = new PageDownloadLegacyFabric();
                 return ModMain.frmDownloadLegacyFabric;
             }
-
+            case FormMain.PageSubType.DownloadGitClone:
+            {
+                    return new PageDownloadGitClone();
+            }
             default:
             {
                 throw new Exception(Lang.Text("Download.Left.Error.UnknownSubPageType", (int)id));

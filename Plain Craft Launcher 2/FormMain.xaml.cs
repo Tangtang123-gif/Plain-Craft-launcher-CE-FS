@@ -1437,7 +1437,7 @@ public partial class FormMain
         DownloadLiteLoader = 16,
         DownloadLabyMod = 17,
         DownloadLegacyFabric = 18,
-
+        DownloadGitClone = 99, // 【手动加进去！】
         SetupLaunch = 0,
         SetupUI = 1,
         SetupGameManage = 2,

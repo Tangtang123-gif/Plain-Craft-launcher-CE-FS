@@ -9,9 +9,11 @@ namespace PCL
         public PageDownloadGitClone()
         {
             InitializeComponent();
-            // 不用写 this.PageID 了，底层会通过 PageGet 自动接管
+
+            //直接自动匹配就行
         }
 
+        // 这里的方法名必须和 XAML 里的 Click="BtnStartClone_Click" 一模一样
         private async void BtnStartClone_Click(object sender, RoutedEventArgs e)
         {
             string url = TxtGitUrl.Text?.Trim();
@@ -23,6 +25,7 @@ namespace PCL
                 return;
             }
 
+            // 切换 UI 状态
             BtnStartClone.IsEnabled = false;
             BarProgress.Visibility = Visibility.Visible;
             LblLogTitle.Visibility = Visibility.Visible;
@@ -31,7 +34,9 @@ namespace PCL
 
             try
             {
-                await Task.Delay(1000);
+                // 假装有逻辑
+                await Task.Delay(1500);
+
                 TxtLog.Text += "克隆完成！(模拟)\r\n";
                 MessageBox.Show("克隆成功！", "提示");
             }
@@ -41,6 +46,7 @@ namespace PCL
             }
             finally
             {
+                // 恢复 UI 状态
                 BtnStartClone.IsEnabled = true;
                 BarProgress.Visibility = Visibility.Collapsed;
             }
