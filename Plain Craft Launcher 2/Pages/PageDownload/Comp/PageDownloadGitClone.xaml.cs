@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Windows;
 using System.Threading.Tasks;
+using System.Diagnostics;
 
 namespace PCL
 {
@@ -10,10 +11,47 @@ namespace PCL
         {
             InitializeComponent();
         }
+        // 2. 新增一个检测方法
+        private bool IsGitInstalled()
+        {
+            try
+            {
+                // 尝试在后台静默执行 "git --version"
+                ProcessStartInfo psi = new ProcessStartInfo
+                {
+                    FileName = "git",
+                    Arguments = "--version",
+                    RedirectStandardOutput = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true
+                };
 
+                using (Process process = Process.Start(psi))
+                {
+                    if (process != null)
+                    {
+                        process.WaitForExit();
+                        // 如果退出代码为 0，说明成功执行了 git 命令
+                        return process.ExitCode == 0;
+                    }
+                }
+            }
+            catch
+            {
+                // 如果抛异常（通常是找不到文件），说明没装 Git 或者没配环境变量
+                return false;
+            }
+            return false;
+        }
         // 这里的方法名必须和 XAML 里的 Click="BtnStartClone_Click" 一模一样
         private async void BtnStartClone_Click(object sender, RoutedEventArgs e)
         {
+            // 1. 前置环境检查：检查用户是否装了 Git
+            if (!IsGitInstalled())
+            {
+                MessageBox.Show("检测到您的电脑未安装 Git 环境！\n\n因为底层克隆引擎依赖 Git 的原生环境，请先前往 git-scm.com 下载并安装 Git，然后再试。", "环境缺失", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
             string url = TxtGitUrl.Text?.Trim();
             string path = TxtLocalPath.Text?.Trim();
 
