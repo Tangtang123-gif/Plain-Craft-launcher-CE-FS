@@ -1466,10 +1466,10 @@
     <sys:String x:Key="Launch.Error.ExportScriptTitle">导出启动脚本失败</sys:String>
     <sys:String x:Key="Launch.Error.OperationFailed">启动页操作失败。请查看错误详情。</sys:String>
     <sys:String x:Key="Launch.Error.Title">启动失败</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.HidePrompt">若要永久隐藏此提示，请输入正确的 PCL CE 开发组织名称。</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.InputTitle">输入 PCL CE 开发组织名称</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.Message">你正在使用 PCL CE（PCL 社区版）！此版本为独立开发和维护，与原版维护路线不同，体验有所出入。&#xA;&#xA;如果你是意外下载到了 PCL CE ，我们十分建议您下载原版 PCL 长期使用，此发行版本对新手用户体验可能不友好。&#xA;此外， PCL CE 的问题请向 PCL CE 的仓库提交 Issue，不要向官方仓库反馈 PCL CE 的问题哦！</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.Title">PCL CE 提示</sys:String>
+    <sys:String x:Key="Launch.Right.CommunityHint.HidePrompt">若要永久隐藏此提示，请输入正确的 PCL CE FS 开发人员名称。</sys:String>
+    <sys:String x:Key="Launch.Right.CommunityHint.InputTitle">输入 PCL CE FS开发人员名称</sys:String>
+    <sys:String x:Key="Launch.Right.CommunityHint.Message">你正在使用 PCL CE FS（PCL 社区版的社区版）！此版本为独立开发和维护，与原版维护路线不同，体验有所出入。&#xA;&#xA;如果你是意外下载到了 PCL CE FS，建议您体验一下独家的【Git 克隆】功能。但如果您只需要基础启动，建议使用原版 PCL，此发行版本对新手用户体验可能不友好。&#xA;此外， PCL CE FS 的问题请向 PCL CE FS 的仓库提交 Issue，不要向官方仓库和PCL CE的仓库反馈 PCL CE FS 的问题哦！</sys:String>
+    <sys:String x:Key="Launch.Right.CommunityHint.Title">PCL CE FS 提示</sys:String>
     <sys:String x:Key="Launch.Right.CommunityHint.WrongInput">不太对哦……</sys:String>
     <sys:String x:Key="Launch.Right.Log.Title">启动日志</sys:String>
 
@@ -1855,7 +1855,7 @@
     <sys:String x:Key="Main.HiddenFeature.Enabled">功能隐藏设置已重新开启！</sys:String>
     <sys:String x:Key="Main.ShutdownMinecraft.Success">已关闭运行中的 Minecraft！</sys:String>
     <sys:String x:Key="Main.SpecialVersion.CiHint">当前运行的 PCL CE 为 CI 自动构建版本。&#xA;该版本包含最新的漏洞修复、优化和新特性，但性能和稳定性较差，不适合日常使用和制作整合包。&#xA;&#xA;除非社区开发者要求或您自己想要这么做，否则请下载最新稳定版使用。</sys:String>
-    <sys:String x:Key="Main.SpecialVersion.DebugHint">当前运行的 PCL CE 为 Debug 版本。&#xA;该版本仅适合开发者调试运行，可能会有严重的性能下降以及各种奇怪的网络问题。&#xA;&#xA;非开发者用户使用该版本造成的一切问题均不被社区支持，相关 issue 可能会被直接关闭。&#xA;除非您是开发者，否则请立即删除该版本，并下载最新稳定版使用。</sys:String>
+    <sys:String x:Key="Main.SpecialVersion.DebugHint">当前运行的 PCL CE FS为 Debug 版本。&#xA;该版本仅适合开发者调试运行，可能会有严重的性能下降以及各种奇怪的网络问题。&#xA;&#xA;非开发者用户使用该版本造成的一切问题均不被社区支持，相关 issue 可能会被直接关闭。&#xA;除非您是开发者，否则请立即删除该版本，并下载最新稳定版使用。</sys:String>
     <sys:String x:Key="Main.SpecialVersion.HideHintNotice">可以添加 PCL_DISABLE_DEBUG_HINT 环境变量 (任意值) 来隐藏这个提示。</sys:String>
     <sys:String x:Key="Main.SpecialVersion.IUnderstand">我清楚我在做什么</sys:String>
     <sys:String x:Key="Main.SpecialVersion.OpenDownloadPageAndExit">打开最新版下载页并退出</sys:String>
@@ -2456,7 +2456,7 @@
     <!-- Setup.About -->
 
     <sys:String x:Key="Setup.About.Community.Info">Plain Craft Launcher Community Edition 的开发团队！</sys:String>
-    <sys:String x:Key="Setup.About.Community.Name">PCL Community</sys:String>
+    <sys:String x:Key="Setup.About.Community.Name">社区版基座：PCL Community</sys:String>
     <sys:String x:Key="Setup.About.Contributors.Title">贡献者们</sys:String>
     <sys:String x:Key="Setup.About.Contributors.ViewMore">查看更多</sys:String>
     <sys:String x:Key="Setup.About.Error.LoadContributorsFailed">加载贡献者信息失败</sys:String>
@@ -2465,7 +2465,7 @@
     <sys:String x:Key="Setup.About.Licenses.ViewLicense">查看许可文档</sys:String>
     <sys:String x:Key="Setup.About.Licenses.ViewWebsite">查看来源网站</sys:String>
     <sys:String x:Key="Setup.About.OriginalAuthor.Info">Plain Craft Launcher 的原作者！</sys:String>
-    <sys:String x:Key="Setup.About.OriginalAuthor.Name">龙腾猫跃</sys:String>
+    <sys:String x:Key="Setup.About.OriginalAuthor.Name">底层架构：龙腾猫跃</sys:String>
     <sys:String x:Key="Setup.About.SourceCode">查看源代码</sys:String>
     <sys:String x:Key="Setup.About.SponsorOriginalAuthor">赞助原作者</sys:String>
     <sys:String x:Key="Setup.About.Title">关于</sys:String>
@@ -2475,31 +2475,32 @@
     <sys:String x:Key="Setup.About.UpstreamLegal.TermsAndDisclaimer">用户协议与免责声明</sys:String>
     <sys:String x:Key="Setup.About.UpstreamLegal.Title">上游版权与法律信息</sys:String>
     <sys:String x:Key="Setup.About.Version.Info">当前版本: %VERSION% (%BRANCH%, %VERSIONCODE%, %COMMIT_HASH%)</sys:String>
+    <sys:String x:Key="Setup.About.Code.Name">此社区版作者：工程师Zoya</sys:String>
 
     <!-- Setup.About.EasterEgg -->
 
-    <sys:String x:Key="Setup.About.EasterEgg.Bored.Message">你现在是不是超无聊的？</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Bored.Message">你现在是不是超无聊的？要不要去帮我打两把 Phigros 的 AT18？</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.Bored.No">并不是</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Bored.Response">那你还点啥……真是搞不懂。</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Bored.Response">那你还点啥……真是不懂你们这些闲人。</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.Bored.Title">咕咕咕？</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Bored.Yes">是的</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.ClickDisabled">还点，还点就不让你点了……</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Encouragement">嗯，加油吧，嗯……</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.HiddenTheme">隐藏主题 混乱黄 已……嗯不对，这是 PCL CE，应该没有这玩意……</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.NiceClick">点这个很好玩么……</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.NothingBehind">后面什么都没有了哦！</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.StillClicking">还点？</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.StillStaring">你咋还这么无聊啊？</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Bored.Yes">是的（而且我打不过 AT18）</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.ClickDisabled">还点，还点就不让你点了……再点我就去写下一个 Bug 了。</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Encouragement">嗯，加油吧，嗯……毕竟你连自己的 PCL 都能自己写，还有什么干不成的？</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.HiddenTheme">隐藏主题 龙猫蓝 已……不对，我去哪给你找龙猫去啊！</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.NiceClick">点这个很好玩么……你再点也没有隐藏的 Git 仓库链接。</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.NothingBehind">后面什么都没有了哦！就算你把屏幕戳穿，我也不会把自动更新的代码加回来的！</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.StillClicking">还点？你作业写完了吗就在这儿戳我？</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.StillStaring">你咋还这么无聊啊？Git 环境装好了吗就在这戳？</sys:String>
 
     <!-- Setup.About.EasterEgg.Tired -->
 
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Exhausted">累死了</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Tired.Exhausted">累死了（我去测模组了）</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.Tired.FinallyGiveUp">好吧……不过后面是真的啥也没了，不用点了真的。</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message1">你真的不累么？</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message2">你真的真的不累么？</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message3">你真的真的真的不累么？</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.NotTired">真的不累</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.ReallyNotTired">真的真的真的不累</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message1">你真的不累么？有这闲工夫，不如去帮我把《应力边界》里的 145 个模组测一遍？</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message2">你怎么还在点？Git 环境检测都没你执着。</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message3">行行行，你赢了。赶紧去点旁边那个【Git 克隆】按钮吧，别点我了！</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Tired.NotTired">真的不累（我还要继续点！）</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Tired.ReallyNotTired">真的真的真的不累（谁会去干这活？）</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.Tired.StopClicking">那你就别点了喂……后面真的真的真的什么都没有了！</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.Tired.Title1">温馨提示</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.Tired.Title2">超温馨的温馨提示</sys:String>
@@ -2999,7 +3000,7 @@
 
     <sys:String x:Key="Setup.Ui.Basic.AdvancedMaterial">高级材质</sys:String>
     <sys:String x:Key="Setup.Ui.Basic.AdvancedMaterial.ToolTip">启用此功能后会在部分透明区域（例如卡片）实现模糊效果。&#xA;请注意，该功能会消耗大量 GPU 算力，并导致卡顿！</sys:String>
-    <sys:String x:Key="Setup.Ui.Basic.BlueHint">蓝色，蓝色，还是蓝色！想要逃离蓝色困境？请使用官方快照版！</sys:String>
+    <sys:String x:Key="Setup.Ui.Basic.BlueHint">蓝色，蓝色，还是蓝色！你没看错，这是 Zoya 魔改版。&#xA;除了 Git 克隆，主题依然是万年不变的蓝。&#xA;想要别的颜色？去找龙猫去！</sys:String>
     <sys:String x:Key="Setup.Ui.Basic.BlurMethod">模糊方法</sys:String>
     <sys:String x:Key="Setup.Ui.Basic.BlurMethod.Box">方框模糊</sys:String>
     <sys:String x:Key="Setup.Ui.Basic.BlurMethod.Box.ToolTip">对每个像素周围较小范围的像素使用线性均值采样，速度较快，但容易产生色块。&#xA;该模糊容易丢失细节信息，但性能较好，若设备性能不佳可选择使用。</sys:String>

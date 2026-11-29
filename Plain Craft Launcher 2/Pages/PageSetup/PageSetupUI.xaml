@@ -36,7 +36,7 @@
                                 Name="PanLauncherHide" Visibility="Collapsed">
                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
                                 <TextBlock Text="{DynamicResource Setup.Ui.Basic.BlueHint}" FontSize="13" Margin="0,0,0,0"
-                                           TextWrapping="Wrap" />
+                                        TextWrapping="Wrap" TextAlignment="Center" />
                                 <local:MyButton Height="35" x:Name="BtnLauncherDonate" MinWidth="140" Text="{DynamicResource Setup.Ui.Basic.GetSnapshot}"
                                                 Padding="13,0" HorizontalAlignment="Center" Margin="0,9,0,0"
                                                 ColorType="Highlight" Click="BtnLauncherDonate_Click" />

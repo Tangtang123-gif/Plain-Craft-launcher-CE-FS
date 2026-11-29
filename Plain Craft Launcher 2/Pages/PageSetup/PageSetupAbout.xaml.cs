@@ -10,7 +10,7 @@ namespace PCL;
 
 public partial class PageSetupAbout
 {
-    // 彩蛋
+    // 彩蛋：点击头像次数
     private int clickCount;
 
     private new bool isLoaded;
@@ -52,8 +52,11 @@ public partial class PageSetupAbout
     {
         try
         {
+            // 【核心修改】把这里替换成你的 GitHub 仓库 API
+            // 如果你只有 Gitee，可以把这行 URL 换成 Gitee API，但需要自己解析 Gitee 的 JSON 格式。
+            // 或者如果你不想显示名单，直接把整个 try 块注释掉。
             using (var response = await HttpRequest
-                       .Create("https://api.github.com/repos/PCL-Community/PCL2-CE/contributors").SendAsync())
+                       .Create("https://github.com/Tangtang123-gif/Plain-Craft-launcher-CE-FS").SendAsync())
             {
                 response.EnsureSuccessStatusCode();
                 var cos = await response.AsJsonAsync<List<GitHubContributor>>(JsonCompat.SerializerOptions);
@@ -64,7 +67,7 @@ public partial class PageSetupAbout
         }
         catch (Exception ex)
         {
-            ModBase.Log(ex, Lang.Text("Setup.About.Error.LoadContributorsFailed"));
+            ModBase.Log(ex, "加载贡献者信息失败（可能是仓库地址错误或网络不通）");
         }
     }
 
@@ -73,6 +76,7 @@ public partial class PageSetupAbout
         ModAnimation.AniStart(new[] { ModAnimation.AaRotateTransform(sender, 360d) });
     }
 
+    // 点 PCL 头像的彩蛋（这部分逻辑保留，但文案去语言包里改）
     private void ImgPCLLogo_Click(object sender, MouseButtonEventArgs e)
     {
         if (clickCount < 200)
@@ -81,107 +85,102 @@ public partial class PageSetupAbout
             switch (clickCount)
             {
                 case 5:
-                {
-                    HintService.Hint(Lang.Text("Setup.About.EasterEgg.NiceClick"));
-                    break;
-                }
-                case 15:
-                {
-                    HintService.Hint(Lang.Text("Setup.About.EasterEgg.StillClicking"));
-                    break;
-                }
-                case 25:
-                {
-                    switch (ModMain.MyMsgBox(Lang.Text("Setup.About.EasterEgg.Bored.Message"), Lang.Text("Setup.About.EasterEgg.Bored.Title"), Lang.Text("Setup.About.EasterEgg.Bored.Yes"), Lang.Text("Setup.About.EasterEgg.Bored.No")))
                     {
-                        case 2:
-                        {
-                            HintService.Hint(Lang.Text("Setup.About.EasterEgg.Bored.Response"));
-                            break;
-                        }
+                        HintService.Hint(Lang.Text("Setup.About.EasterEgg.NiceClick"));
+                        break;
                     }
-
-                    break;
-                }
-                case 50:
-                {
-                    HintService.Hint(Lang.Text("Setup.About.EasterEgg.Encouragement"));
-                    break;
-                }
-                case 75:
-                {
-                    HintService.Hint(Lang.Text("Setup.About.EasterEgg.HiddenTheme"));
-                    break;
-                }
-                case 100:
-                {
-                    HintService.Hint(Lang.Text("Setup.About.EasterEgg.StillStaring"));
-                    break;
-                }
-                case 130:
-                {
-                    HintService.Hint(Lang.Text("Setup.About.EasterEgg.NothingBehind"));
-                    break;
-                }
-                case 150:
-                {
-                    switch (ModMain.MyMsgBox(Lang.Text("Setup.About.EasterEgg.Tired.Message1"), Lang.Text("Setup.About.EasterEgg.Tired.Title1"), Lang.Text("Setup.About.EasterEgg.Tired.Exhausted"), Lang.Text("Setup.About.EasterEgg.Tired.NotTired")))
+                case 15:
                     {
-                        case 1:
+                        HintService.Hint(Lang.Text("Setup.About.EasterEgg.StillClicking"));
+                        break;
+                    }
+                case 25:
+                    {
+                        switch (ModMain.MyMsgBox(Lang.Text("Setup.About.EasterEgg.Bored.Message"), Lang.Text("Setup.About.EasterEgg.Bored.Title"), Lang.Text("Setup.About.EasterEgg.Bored.Yes"), Lang.Text("Setup.About.EasterEgg.Bored.No")))
                         {
-                            HintService.Hint(Lang.Text("Setup.About.EasterEgg.Tired.StopClicking"));
-                            break;
+                            case 2:
+                                {
+                                    HintService.Hint(Lang.Text("Setup.About.EasterEgg.Bored.Response"));
+                                    break;
+                                }
                         }
-                        case 2:
+                        break;
+                    }
+                case 50:
+                    {
+                        HintService.Hint(Lang.Text("Setup.About.EasterEgg.Encouragement"));
+                        break;
+                    }
+                case 75:
+                    {
+                        HintService.Hint(Lang.Text("Setup.About.EasterEgg.HiddenTheme"));
+                        break;
+                    }
+                case 100:
+                    {
+                        HintService.Hint(Lang.Text("Setup.About.EasterEgg.StillStaring"));
+                        break;
+                    }
+                case 130:
+                    {
+                        HintService.Hint(Lang.Text("Setup.About.EasterEgg.NothingBehind"));
+                        break;
+                    }
+                case 150:
+                    {
+                        switch (ModMain.MyMsgBox(Lang.Text("Setup.About.EasterEgg.Tired.Message1"), Lang.Text("Setup.About.EasterEgg.Tired.Title1"), Lang.Text("Setup.About.EasterEgg.Tired.Exhausted"), Lang.Text("Setup.About.EasterEgg.Tired.NotTired")))
                         {
-                            switch (ModMain.MyMsgBox(Lang.Text("Setup.About.EasterEgg.Tired.Message2"), Lang.Text("Setup.About.EasterEgg.Tired.Title2"), Lang.Text("Setup.About.EasterEgg.Tired.Exhausted"), Lang.Text("Setup.About.EasterEgg.Tired.NotTired")))
-                            {
-                                case 1:
+                            case 1:
                                 {
                                     HintService.Hint(Lang.Text("Setup.About.EasterEgg.Tired.StopClicking"));
                                     break;
                                 }
-                                case 2:
+                            case 2:
                                 {
-                                    switch (ModMain.MyMsgBox(Lang.Text("Setup.About.EasterEgg.Tired.Message3"), Lang.Text("Setup.About.EasterEgg.Tired.Title3"), Lang.Text("Setup.About.EasterEgg.Tired.Exhausted"), Lang.Text("Setup.About.EasterEgg.Tired.ReallyNotTired")))
+                                    switch (ModMain.MyMsgBox(Lang.Text("Setup.About.EasterEgg.Tired.Message2"), Lang.Text("Setup.About.EasterEgg.Tired.Title2"), Lang.Text("Setup.About.EasterEgg.Tired.Exhausted"), Lang.Text("Setup.About.EasterEgg.Tired.NotTired")))
                                     {
                                         case 1:
-                                        {
-                                            HintService.Hint(Lang.Text("Setup.About.EasterEgg.Tired.StopClicking"));
-                                            break;
-                                        }
+                                            {
+                                                HintService.Hint(Lang.Text("Setup.About.EasterEgg.Tired.StopClicking"));
+                                                break;
+                                            }
                                         case 2:
-                                        {
-                                            HintService.Hint(Lang.Text("Setup.About.EasterEgg.Tired.FinallyGiveUp"));
-                                            break;
-                                        }
+                                            {
+                                                switch (ModMain.MyMsgBox(Lang.Text("Setup.About.EasterEgg.Tired.Message3"), Lang.Text("Setup.About.EasterEgg.Tired.Title3"), Lang.Text("Setup.About.EasterEgg.Tired.Exhausted"), Lang.Text("Setup.About.EasterEgg.Tired.ReallyNotTired")))
+                                                {
+                                                    case 1:
+                                                        {
+                                                            HintService.Hint(Lang.Text("Setup.About.EasterEgg.Tired.StopClicking"));
+                                                            break;
+                                                        }
+                                                    case 2:
+                                                        {
+                                                            HintService.Hint(Lang.Text("Setup.About.EasterEgg.Tired.FinallyGiveUp"));
+                                                            break;
+                                                        }
+                                                }
+                                                break;
+                                            }
                                     }
-
                                     break;
                                 }
-                            }
-
-                            break;
                         }
+                        break;
                     }
-
-                    break;
-                }
                 case 200:
-                {
-                    HintService.Hint(Lang.Text("Setup.About.EasterEgg.ClickDisabled"));
-                    ImgPCLLogo.IsHitTestVisible = false;
-                    return;
-                }
+                    {
+                        HintService.Hint(Lang.Text("Setup.About.EasterEgg.ClickDisabled"));
+                        ImgPCLLogo.IsHitTestVisible = false;
+                        return;
+                    }
             }
 
+            // 抖动动画
             var rand = new Random();
             var mx = rand.Next(-1, 1);
-            if (mx == 0)
-                mx = 1;
+            if (mx == 0) mx = 1;
             var my = rand.Next(-1, 1);
-            if (my == 0)
-                my = 1;
+            if (my == 0) my = 1;
             ModAnimation.AniStart(new[]
             {
                 ModAnimation.AaTranslateX(sender, mx, 0), ModAnimation.AaTranslateY(sender, my, 0),
