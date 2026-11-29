@@ -17,12 +17,19 @@
             <local:MyTextBox x:Name="TxtGitUrl" Height="36" Margin="0,0,0,15" HintText="https://gitee.com/..." />
 
             <TextBlock Text="保存路径：" Margin="0,0,0,5"/>
-            <local:MyTextBox x:Name="TxtLocalPath" Height="36" Margin="0,0,0,20" HintText="F:\MyCode" />
+            <!-- 【修改点】用 Grid 让输入框和浏览按钮并排 -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <local:MyTextBox x:Name="TxtLocalPath" Height="36" Grid.Column="0" Margin="0,0,10,0" HintText="F:\MyCode" />
+                <Button x:Name="BtnBrowsePath" Content="浏览..." Height="36" Width="80" Grid.Column="1" Click="BtnBrowsePath_Click" Background="#00A2E8" Foreground="White" BorderThickness="0"/>
+            </Grid>
 
             <ProgressBar x:Name="BarProgress" Height="10" Margin="0,0,0,10" Visibility="Collapsed" IsIndeterminate="True"/>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <!-- 换成了原生 Button，最稳妥 -->
                 <Button x:Name="BtnStartClone" Content="开始克隆" Height="36" Width="120" Click="BtnStartClone_Click" Background="#00A2E8" Foreground="White" BorderThickness="0" />
             </StackPanel>
 

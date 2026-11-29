@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Threading.Tasks;
 using System.Diagnostics;
+using System.Windows.Forms; // 需要用到文件夹选择器
 
 namespace PCL
 {
@@ -10,13 +11,104 @@ namespace PCL
         public PageDownloadGitClone()
         {
             InitializeComponent();
+           
         }
-        // 2. 新增一个检测方法
+
+        // 【功能二】浏览文件夹
+        private void BtnBrowsePath_Click(object sender, RoutedEventArgs e)
+        {
+            using (var dialog = new FolderBrowserDialog())
+            {
+                dialog.Description = "请选择克隆保存的文件夹路径";
+                dialog.ShowNewFolderButton = true;
+
+                if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+                {
+                    TxtLocalPath.Text = dialog.SelectedPath;
+                }
+            }
+        }
+
+        private async void BtnStartClone_Click(object sender, RoutedEventArgs e)
+        {
+            // 【功能一】无 Git 环境时，自动跳转下载网址
+            if (!IsGitInstalled())
+            {
+                var result = System.Windows.MessageBox.Show(
+                    "检测到您的电脑未安装 Git 环境！\n\n是否立即跳转到 Git 官方下载页面进行安装？",
+                    "环境缺失",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning);
+
+                if (result == MessageBoxResult.Yes)
+                {
+                    try
+                    {
+                        Process.Start(new ProcessStartInfo("https://git-scm.com/downloads") { UseShellExecute = true });
+                    }
+                    catch { /* 忽略浏览器打开失败 */ }
+                }
+                return; // 拦截后续代码
+            }
+
+            string url = TxtGitUrl.Text?.Trim();
+            string path = TxtLocalPath.Text?.Trim();
+
+            if (string.IsNullOrEmpty(url) || string.IsNullOrEmpty(path))
+            {
+                System.Windows.MessageBox.Show("地址或路径不能为空！", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            BtnStartClone.IsEnabled = false;
+            BarProgress.Visibility = Visibility.Visible;
+            LblLogTitle.Visibility = Visibility.Visible;
+            TxtLog.Visibility = Visibility.Visible;
+            TxtLog.Text = "准备开始...\r\n";
+
+            try
+            {
+                bool success = await GitHelper.CloneRepositoryAsync(url, path, (msg) =>
+                {
+                    Dispatcher.Invoke(() =>
+                    {
+                        TxtLog.Text += msg + "\r\n";
+                        /*
+                        if (TxtLog is MyTextBox myTextBox && myTextBox.InnerTextBox != null)
+                            myTextBox.InnerTextBox.ScrollToEnd();
+                        */
+                        //临时注释掉，因为该属性不存在
+                    });
+                });
+
+                if (success)
+                {
+                    System.Windows.MessageBox.Show("克隆成功！", "提示");
+
+                    // 【功能三】克隆完成后，自动跳转（打开本地文件夹）
+                    if (System.IO.Directory.Exists(path))
+                    {
+                        // 使用 explorer.exe 打开文件夹
+                        Process.Start("explorer.exe", $"\"{path}\"");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                TxtLog.Text += $"❌ 发生异常：{ex.Message}\r\n";
+            }
+            finally
+            {
+                BtnStartClone.IsEnabled = true;
+                BarProgress.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        // 环境检测辅助方法
         private bool IsGitInstalled()
         {
             try
             {
-                // 尝试在后台静默执行 "git --version"
                 ProcessStartInfo psi = new ProcessStartInfo
                 {
                     FileName = "git",
@@ -31,87 +123,12 @@ namespace PCL
                     if (process != null)
                     {
                         process.WaitForExit();
-                        // 如果退出代码为 0，说明成功执行了 git 命令
                         return process.ExitCode == 0;
                     }
                 }
             }
-            catch
-            {
-                // 如果抛异常（通常是找不到文件），说明没装 Git 或者没配环境变量
-                return false;
-            }
+            catch { return false; }
             return false;
-        }
-        // 这里的方法名必须和 XAML 里的 Click="BtnStartClone_Click" 一模一样
-        private async void BtnStartClone_Click(object sender, RoutedEventArgs e)
-        {
-            // 1. 前置环境检查：检查用户是否装了 Git
-            if (!IsGitInstalled())
-            {
-                MessageBox.Show("检测到您的电脑未安装 Git 环境！\n\n因为底层克隆引擎依赖 Git 的原生环境，请先前往 git-scm.com 下载并安装 Git，然后再试。", "环境缺失", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-            string url = TxtGitUrl.Text?.Trim();
-            string path = TxtLocalPath.Text?.Trim();
-
-            if (string.IsNullOrEmpty(url) || string.IsNullOrEmpty(path))
-            {
-                MessageBox.Show("地址或路径不能为空！", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-
-            // 切换 UI 状态
-            BtnStartClone.IsEnabled = false;
-            BarProgress.Visibility = Visibility.Visible;
-            LblLogTitle.Visibility = Visibility.Visible;
-            TxtLog.Visibility = Visibility.Visible;
-            TxtLog.Text = "准备开始...\r\n";
-
-            try
-            {
-                // 【核心修改】真正调用 Helper，并把输出文字传回 UI
-                // 注意：这里需要你的 GitHelper 已经按照上一版改成了带有 Action<string> 参数的版本
-                bool success = await GitHelper.CloneRepositoryAsync(url, path, (msg) =>
-                {
-                    // 因为 LibGit2Sharp 在子线程跑，必须用 Dispatcher 切回 UI 线程更新文本框
-                    Dispatcher.Invoke(() =>
-                    {
-                        TxtLog.Text += msg + "\r\n";
-                    });
-                });
-
-                if (success)
-                {
-                    MessageBox.Show("克隆成功！", "提示");
-                }
-            }
-            catch (Exception ex)
-            {
-                // 【核心拦截】既然错误抛到了这里，直接在这里做判断！
-                Dispatcher.Invoke(() =>
-                {
-                    if (ex.Message.Contains("not owned by current user") || ex.Message.Contains("dubious ownership"))
-                    {
-                        TxtLog.Text += "❌ 克隆失败：目标路径的权限过于严格，Git 拒绝了操作。\r\n";
-                        TxtLog.Text += "💡 解决方案：请以管理员身份运行 CMD，并输入以下命令：\r\n";
-                        TxtLog.Text += "git config --global --add safe.directory \"*\"\r\n";
-
-                        // 如果你写了那个一键修复按钮，让它显示出来
-                        // BtnFixPermission.Visibility = Visibility.Visible;
-                    }
-                    else
-                    {
-                        TxtLog.Text += $"❌ 发生异常：{ex.Message}\r\n";
-                    }
-                });
-            }
-            finally
-            {
-                // 恢复 UI 状态
-                BtnStartClone.IsEnabled = true;
-                BarProgress.Visibility = Visibility.Collapsed;
-            }
         }
     }
 }
