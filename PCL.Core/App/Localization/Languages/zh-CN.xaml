@@ -3560,4 +3560,14 @@
     <sys:String x:Key="Watcher.WindowLoaded">Minecraft 窗口已加载：{0}（{1}）</sys:String>
     <sys:String x:Key="Watcher.WindowMaximized">已最大化 Minecraft 窗口：{0}</sys:String>
 
+    <!-- GitClone Zoya专属 -->
+    
+    <sys:String x:Key="Setup.GitClone.Title">Git 克隆</sys:String>
+    <sys:String x:Key="Setup.GitClone.Text">输入仓库地址，一键拉取到本地。</sys:String>
+    <sys:String x:Key="Setup.GitClone.RepositoryUrl">仓库地址 (URL)：</sys:String>
+    <sys:String x:Key="Setup.GitClone.SavePath">保存路径：</sys:String>
+    <sys:String x:Key="Setup.GitClone.BtnBrowse">浏览...</sys:String>
+    <sys:String x:Key="Setup.GitClone.BtnStart">开始克隆</sys:String>
+    <sys:String x:Key="Setup.GitClone.LogTitle">运行日志：</sys:String>
+    
 </ResourceDictionary>

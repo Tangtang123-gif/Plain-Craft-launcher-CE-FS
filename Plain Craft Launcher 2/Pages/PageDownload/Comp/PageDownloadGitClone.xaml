@@ -10,15 +10,15 @@
 
     <ScrollViewer x:Name="Content" VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="30,20,30,20">
-            <TextBlock Text="Git 仓库克隆" FontSize="20" FontWeight="Bold" Margin="0,0,0,15" />
-            <TextBlock Text="输入仓库地址，一键拉取源码到本地。" Opacity="0.7" Margin="0,0,0,20" />
+            <TextBlock Text="{DynamicResource Setup.GitClone.Title}" FontSize="20" FontWeight="Bold" Margin="0,0,0,15" />
+            <TextBlock Text="{DynamicResource Setup.GitClone.Text}" Opacity="0.7" Margin="0,0,0,20" />
 
             <!-- 仓库地址 -->
-            <TextBlock Text="仓库地址 (URL)：" Margin="0,0,0,5"/>
+            <TextBlock Text="{DynamicResource Setup.GitClone.RepositoryUrl}" Margin="0,0,0,5"/>
             <local:MyTextBox x:Name="TxtGitUrl" Height="36" Margin="0,0,0,15" HintText="https://gitee.com/..." />
 
             <!-- 保存路径 + 浏览按钮 -->
-            <TextBlock Text="保存路径：" Margin="0,0,0,5"/>
+            <TextBlock Text="{DynamicResource Setup.GitClone.SavePath}" Margin="0,0,0,5"/>
             <Grid Margin="0,0,0,20">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -26,19 +26,19 @@
                 </Grid.ColumnDefinitions>
                 <local:MyTextBox x:Name="TxtLocalPath" Height="36" Grid.Column="0" Margin="0,0,10,0" HintText="F:\MyCode" />
 
-                <!-- 【换血】使用 PCL 原生的 MyButton -->
-                <local:MyButton x:Name="BtnBrowsePath" Text="浏览..." Height="36" Width="80" Grid.Column="1" Click="BtnBrowsePath_Click" />
+                <!-- 浏览按钮 -->
+                <local:MyButton x:Name="BtnBrowsePath" Text="{DynamicResource Setup.GitClone.BtnBrowse}" Height="36" Width="80" Grid.Column="1" Click="BtnBrowsePath_Click" />
             </Grid>
 
             <ProgressBar x:Name="BarProgress" Height="10" Margin="0,0,0,10" Visibility="Collapsed" IsIndeterminate="True"/>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <!-- 【换血】开始克隆按钮也换成 MyButton -->
-                <local:MyButton x:Name="BtnStartClone" Text="开始克隆" Height="36" Width="120" Click="BtnStartClone_Click" ColorType="Highlight"/>
+                <!-- 开始克隆按钮 -->
+                <local:MyButton x:Name="BtnStartClone" Text="{DynamicResource Setup.GitClone.BtnStart}" Height="36" Width="120" Click="BtnStartClone_Click" ColorType="Highlight"/>
             </StackPanel>
 
-            <!-- 日志输出 (保留原样) -->
-            <TextBlock x:Name="LblLogTitle" Text="运行日志：" Margin="0,20,0,5" Visibility="Collapsed"/>
+            <!-- 日志输出 -->
+            <TextBlock x:Name="LblLogTitle" Text="{DynamicResource Setup.GitClone.LogTitle}" Margin="0,20,0,5" Visibility="Collapsed"/>
             <local:MyTextBox x:Name="TxtLog" Height="150" IsReadOnly="True" TextWrapping="Wrap" Visibility="Collapsed" />
         </StackPanel>
     </ScrollViewer>
