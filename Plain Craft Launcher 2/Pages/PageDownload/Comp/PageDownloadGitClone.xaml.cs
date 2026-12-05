@@ -1,4 +1,4 @@
-﻿using PCL.Core.App.Localization;
+using PCL.Core.App.Localization;
 using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
@@ -81,7 +81,7 @@ namespace PCL
 
                 if (success)
                 {
-                    System.Windows.MessageBox.Show(Lang.Text("Setup.GitClone.Susscs"), Lang.Text("Setup.GitClone.Hint.Title"), MessageBoxButton.OK, MessageBoxImage.Information);
+                    System.Windows.MessageBox.Show(Lang.Text("Setup.GitClone.Success"), Lang.Text("Setup.GitClone.Hint.Title"), MessageBoxButton.OK, MessageBoxImage.Information);
 
                     // 【功能三】克隆完成后，自动跳转（打开本地文件夹）
                     if (System.IO.Directory.Exists(path))
@@ -109,11 +109,11 @@ namespace PCL
                 {
                     TxtLog.Text += Lang.Text("Setup.GitClone.PerError1") + "\r\n";
                     TxtLog.Text += Lang.Text("Setup.GitClone.PerError.Solution") + "\r\n";
-                    TxtLog.Text += Lang.Text("Setup.GitClone.PerError.Solution.Command").Replace("{0}", path) + "\r\n";
+                    TxtLog.Text += Lang.Text("Setup.GitClone.PerError.Solution.Command", path) + "\r\n";
                 }
                 else
                 {
-                    TxtLog.Text += Lang.Text("Setup.GitClone.Failed").Replace("{1}", errorMsg) + "\r\n";
+                    TxtLog.Text += Lang.Text("Setup.GitClone.Failed", errorMsg) + "\r\n";
                 }
             }
             finally
@@ -163,5 +163,5 @@ namespace PCL
  * 3. C# 动态文本用 Lang.Text（取的是调用那一刻的译文）：
  *    Log("[克隆] " + Lang.Text("Setup.GitClone.Egg"))
  *    ⚠ 拼接的 + 号必须写在 Lang.Text() 外面，写在里面会去找不存在的键！
- * 4. 需要嵌动态内容时用占位符：译文写 {0}，代码里 .Replace("{0}", 变量)
+ * 4. 需要嵌动态内容时：译文写 {0}（可带格式如 {0:F1}），C# 调用带参重载 Lang.Text("键", 变量)
  */

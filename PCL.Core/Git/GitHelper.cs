@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Threading.Tasks;
 using LibGit2Sharp;
+using PCL.Core.App.Localization;
 
 public class GitHelper
 {
@@ -16,7 +17,7 @@ public class GitHelper
     {
         if (Directory.Exists(localPath) && Directory.EnumerateFileSystemEntries(localPath).GetEnumerator().MoveNext())
         {
-            onProgress?.Invoke("目标文件夹非空，取消克隆。");
+            onProgress?.Invoke(Lang.Text("Setup.GitClone.Log.FolderNotEmpty"));
             return false;
         }
 
@@ -32,7 +33,7 @@ public class GitHelper
                         if (totalSteps > 0)
                         {
                             double percent = (double)completedSteps / totalSteps * 100;
-                            onProgress?.Invoke($"检出进度: {percent:F1}%");
+                            onProgress?.Invoke(Lang.Text("Setup.GitClone.Log.CheckoutProgress", percent));
                         }
                     }
                 };
@@ -40,17 +41,16 @@ public class GitHelper
                 options.FetchOptions.OnTransferProgress = progress =>
                 {
                     double receivedMB = progress.ReceivedObjects / 1024.0 / 1024.0;
-                    onProgress?.Invoke($"接收对象中... 已接收: {receivedMB:F2} MB");
+                    onProgress?.Invoke(Lang.Text("Setup.GitClone.Log.Receiving", receivedMB));
                     return true;
                 };
 
                 Repository.Clone(repoUrl, localPath, options);
             });
 
-            onProgress?.Invoke("克隆完成！");
+            onProgress?.Invoke(Lang.Text("Setup.GitClone.Log.Done"));
             return true;
         }
-        // 在你的 GitHelper.cs 里
         catch (Exception ex)
         {
             // 抛出真实的错误信息给 UI

@@ -3575,13 +3575,17 @@
     <sys:String x:Key="Setup.GitClone.PathEmpty.Hint">地址或路径不能为空！</sys:String>
     <sys:String x:Key="Setup.GitClone.Hint.Title">提示</sys:String>
     <sys:String x:Key="Setup.GitClone.RTS">准备开始...</sys:String>
-    <sys:String x:Key="Setup.GitClone.Susscs">克隆成功！</sys:String>
+    <sys:String x:Key="Setup.GitClone.Success">克隆成功！</sys:String>
     <sys:String x:Key="Setup.GitClone.Egg">[Git] 尝试通过一种不可能的方式访问 GitHub……失败</sys:String>
     <sys:String x:Key="Setup.GitClone.Egg.Solution">💡 提示：当前网络可能无法直连 GitHub。建议检查网络连接，或使用合法的网络加速工具（如 Watt Toolkit）后重试。</sys:String>
     <sys:String x:Key="Setup.GitClone.PerError1">❌ 克隆失败：目标路径的权限过于严格，Git 出于安全考虑拒绝了操作。</sys:String>
     <sys:String x:Key="Setup.GitClone.PerError.Solution">💡 解决方案：请复制下方命令，以管理员身份打开 CMD 运行，然后再试：</sys:String>
     <sys:String x:Key="Setup.GitClone.PerError.Solution.Command">git config --global --add safe.directory "{0}"</sys:String>
-    <sys:String x:Key="Setup.GitClone.Failed">❌ 发生异常："{1}"</sys:String>
+    <sys:String x:Key="Setup.GitClone.Failed">❌ 发生异常："{0}"</sys:String>
+    <sys:String x:Key="Setup.GitClone.Log.FolderNotEmpty">目标文件夹非空，取消克隆。</sys:String>
+    <sys:String x:Key="Setup.GitClone.Log.CheckoutProgress">检出进度: {0:F1}%</sys:String>
+    <sys:String x:Key="Setup.GitClone.Log.Receiving">接收对象中... 已接收: {0:F2} MB</sys:String>
+    <sys:String x:Key="Setup.GitClone.Log.Done">克隆完成！</sys:String>
     
     <!--
     语言文件编写指南：
