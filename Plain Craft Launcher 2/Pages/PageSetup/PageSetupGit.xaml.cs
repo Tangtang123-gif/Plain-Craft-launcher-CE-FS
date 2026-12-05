@@ -34,15 +34,44 @@ public partial class PageSetupGit
             string keyPath = Path.Combine(sshDir, "id_ed25519");
             string pubPath = keyPath + ".pub";
 
-            // 已有密钥就不重新生成，直接复制公钥（避免覆盖用户已登记到平台的旧密钥）
-            if (!File.Exists(pubPath))
+            // 情形一：私钥在、公钥丢了（被删除/移动）→ 从私钥推导公钥，绝不覆盖用户的私钥
+            if (File.Exists(keyPath) && !File.Exists(pubPath))
+            {
+                var derivePsi = new ProcessStartInfo("ssh-keygen")
+                {
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    RedirectStandardInput = true // 防止交互提示导致挂起
+                };
+                derivePsi.ArgumentList.Add("-y");
+                derivePsi.ArgumentList.Add("-f");
+                derivePsi.ArgumentList.Add(keyPath);
+
+                using var deriveProcess = Process.Start(derivePsi)!;
+                deriveProcess.StandardInput.Close(); // 无口令密钥不会提示；带口令密钥直接失败而不是挂起
+                var deriveOutTask = deriveProcess.StandardOutput.ReadToEndAsync();
+                var deriveErrTask = deriveProcess.StandardError.ReadToEndAsync();
+                await deriveProcess.WaitForExitAsync();
+                string derivedKey = (await deriveOutTask).Trim();
+                string deriveErr = (await deriveErrTask).Trim();
+                if (deriveProcess.ExitCode != 0 || derivedKey.Length == 0)
+                    throw new Exception(string.IsNullOrWhiteSpace(deriveErr)
+                        ? "ssh-keygen -y 退出码 " + deriveProcess.ExitCode
+                        : deriveErr);
+                File.WriteAllText(pubPath, derivedKey + Environment.NewLine);
+            }
+            // 情形二：没有任何密钥 → 生成新的 ed25519 密钥（无口令）
+            else if (!File.Exists(keyPath))
             {
                 var psi = new ProcessStartInfo("ssh-keygen")
                 {
                     UseShellExecute = false,
                     CreateNoWindow = true,
                     RedirectStandardOutput = true,
-                    RedirectStandardError = true
+                    RedirectStandardError = true,
+                    RedirectStandardInput = true // 防止意外交互提示导致挂起
                 };
                 psi.ArgumentList.Add("-t");
                 psi.ArgumentList.Add("ed25519");
@@ -54,6 +83,7 @@ public partial class PageSetupGit
                 psi.ArgumentList.Add("PCL-CE-FS");
 
                 using var process = Process.Start(psi)!;
+                process.StandardInput.Close(); // 不存在旧密钥，正常情况下不会提示
                 // 并行排空 stdout / stderr，防止管道缓冲区满导致进程挂起
                 var stdoutTask = process.StandardOutput.ReadToEndAsync();
                 var stderrTask = process.StandardError.ReadToEndAsync();
@@ -65,7 +95,14 @@ public partial class PageSetupGit
             }
 
             string publicKey = File.ReadAllText(pubPath).Trim();
-            Clipboard.SetText(publicKey);
+            try
+            {
+                Clipboard.SetText(publicKey);
+            }
+            catch
+            {
+                // 剪贴板可能被其他进程占用（ExternalException）：此时仍展示公钥，让用户手动复制
+            }
             System.Windows.MessageBox.Show(
                 Lang.Text("Setup.Git.Keygen.Done.Hint", Environment.NewLine + publicKey),
                 Lang.Text("Setup.Git.Keygen.Done.Title"),

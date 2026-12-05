@@ -159,3 +159,29 @@ revert:<type>(<scope>): <subject>
 若你要将他人在 CE 中实现的功能或修复提交到上游，请用 Co-authored 来指明原始贡献者
 
 </details>
+
+## 语言文件（i18n）使用指南
+
+本项目通过 `PCL.Core/App/Localization/Languages/*.xaml` 中的资源字典存放本地化文本，`zh-CN.xaml` 同时作为兜底语言（其他语言缺失的键会回退到中文）。
+
+- 新增文本时，在对应的语言文件中添加键值：
+
+  ```xml
+  <sys:String x:Key="Tools.YourTool.YourStringKey">你的字符串内容</sys:String>
+  ```
+
+- `.xaml` 中的固定文本用 `{DynamicResource 键名}`（语言切换时实时刷新）：
+
+  ```xml
+  <TextBlock Text="{DynamicResource Setup.GitClone.SavePath}" />
+  ```
+
+- C# 中动态生成的文本用 `Lang.Text("键名")`；需要嵌入参数时，译文里写 `{0}`（可带格式如 `{0:F1}`），调用带参重载 `Lang.Text("键名", 变量)`：
+
+  ```csharp
+  Log("[克隆] " + Lang.Text("Setup.GitClone.Egg"))
+  ```
+
+- 注意：拼接的 `+` 号必须写在 `Lang.Text()` **外面**；写在括号里会被当成要查找的键名。
+- 后台线程（`Task.Run` / 子进程回调）不要直接调用 `Lang.Text`：它访问 WPF 资源字典。应把结构化数据传回 UI 线程后再格式化（参见 `PCL.Core/Git/GitCloneProgress.cs`）。
+- XAML 注释只能用 `<!-- -->`，且注释内容中不能出现连续两个减号 `--`。

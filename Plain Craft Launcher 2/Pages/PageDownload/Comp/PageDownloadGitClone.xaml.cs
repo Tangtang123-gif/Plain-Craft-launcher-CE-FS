@@ -1,10 +1,11 @@
 using PCL.Core.App;
 using PCL.Core.App.Localization;
+using PCL.Core.UI;
 using System;
 using System.Diagnostics;
+using System.IO;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Forms; // 文件夹选择器
 using System.Windows.Input; // 必须引入这个，为了 MouseButtonEventArgs
 
 namespace PCL
@@ -16,19 +17,14 @@ namespace PCL
             InitializeComponent();
         }
 
-        // 【功能二】浏览文件夹
+        // 【功能二】浏览文件夹（使用项目封装的 SystemDialogs，现代文件夹选择对话框）
         private void BtnBrowsePath_Click(object sender, MouseButtonEventArgs e)
         {
-            using (var dialog = new FolderBrowserDialog())
-            {
-                dialog.Description = Lang.Text("Setup.GitClone.Window.SelectPath");
-                dialog.ShowNewFolderButton = true;
+            var selected = SystemDialogs.SelectFolder(Lang.Text("Setup.GitClone.Window.SelectPath"));
+            if (string.IsNullOrEmpty(selected)) return;
 
-                if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-                {
-                    TxtLocalPath.Text = dialog.SelectedPath;
-                }
-            }
+            // SelectFolder 返回值以 \ 结尾；去掉末尾分隔符，但不要把盘符根目录 "F:\" 变成 "F:"
+            TxtLocalPath.Text = selected.Length > 3 ? selected.TrimEnd(Path.DirectorySeparatorChar) : selected;
         }
 
         // 【修改点】把 RoutedEventArgs 换成了 PCL 专属的 MouseButtonEventArgs
@@ -83,12 +79,13 @@ namespace PCL
 
             try
             {
+                // 进度回调在后台线程高频触发，用 BeginInvoke 异步排队，避免同步阻塞下载线程
                 bool success = await GitHelper.CloneRepositoryAsync(url, path, (progress) =>
                 {
-                    Dispatcher.Invoke(() =>
+                    Dispatcher.BeginInvoke(new Action(() =>
                     {
                         TxtLog.Text += FormatCloneProgress(progress) + "\r\n";
-                    });
+                    }));
                 });
 
                 if (success)
@@ -108,10 +105,9 @@ namespace PCL
             catch (Exception ex)
             {
                 string errorMsg = ex.Message;
-                if (errorMsg.Contains("???"))
-                {
-                    errorMsg = errorMsg.Split('?')[0].Trim();
-                }
+                // 仅截断首个连续 "???" 乱码序列之前的部分，避免误伤正常含问号的错误信息
+                int garbledIndex = errorMsg.IndexOf("???", StringComparison.Ordinal);
+                if (garbledIndex >= 0) errorMsg = errorMsg[..garbledIndex].Trim();
 
                 // 【核心修改】极其宽泛的匹配逻辑，只要连不上就触发彩蛋
                 if (url.Contains("github.com") &&
@@ -134,11 +130,9 @@ namespace PCL
             finally
             {
                 // 【核心修复】无论成功还是失败（甚至报错），最后必然执行这里恢复 UI
-                Dispatcher.Invoke(() =>
-                {
-                    BtnStartClone.IsEnabled = true;
-                    BarProgress.Visibility = Visibility.Collapsed;
-                });
+                // await 之后 continuation 已由 SynchronizationContext 回到 UI 线程，直接更新即可
+                BtnStartClone.IsEnabled = true;
+                BarProgress.Visibility = Visibility.Collapsed;
             }
         }
 
@@ -193,13 +187,3 @@ namespace PCL
         }
     }
 }
-/* 如何使用语言文件？
- * 1. 在语言文件（zh-CN.xaml）中添加键值：
- *    <sys:String x:Key="(Setup.GitClone.Egg)">(检测到无法连接 GitHub，可能是网络问题。)</sys:String>（把用括号括起来的改成你自己的）
- * 2. .xaml 固定文本用 DynamicResource（语言切换时实时刷新）：
- *    <TextBlock Text="{DynamicResource Setup.GitClone.SavePath}" />
- * 3. C# 动态文本用 Lang.Text（取的是调用那一刻的译文）：
- *    Log("[克隆] " + Lang.Text("Setup.GitClone.Egg"))
- *    ⚠ 拼接的 + 号必须写在 Lang.Text() 外面，写在里面会去找不存在的键！
- * 4. 需要嵌动态内容时：译文写 {0}（可带格式如 {0:F1}），C# 调用带参重载 Lang.Text("键", 变量)
- */

@@ -3602,14 +3602,4 @@
 
 ⚠ 安全提示：本次生成的私钥没有口令保护（方便免输入克隆），请确保 .ssh 文件夹只有你本人可访问，切勿把 id_ed25519 私钥文件发给任何人或上传到网上。</sys:String>
     <sys:String x:Key="Setup.Git.Keygen.Failed">SSH 密钥生成失败：{0}</sys:String>
-    
-    <!--
-    语言文件编写指南：
-    按照以下格式添加新的字符串资源：
-    <sys:String x:Key="Tools.YourTool.YourStringKey">你的字符串内容</sys:String>
-    其中，x:Key 是字符串的唯一标识符，必须遵循命名规则，通常以工具名称开头，后跟具体的字符串键。
-    例如：
-    <sys:String x:Key="Tools.MyTool.WelcomeMessage">欢迎使用我的工具！</sys:String>
-    记得用“<!-（这里记得打两个横杠）”和“（这里也是）->”包裹注释内容，以便在语言文件中添加说明或提示信息。
-    -->
 </ResourceDictionary>
