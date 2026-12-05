@@ -116,9 +116,9 @@ public class GitHelper
         // stdout 不用但必须排空，否则缓冲区满了会卡死进程
         var stdoutDrain = process.StandardOutput.ReadToEndAsync();
 
-        await process.WaitForExitAsync();
-        await pump;
-        await stdoutDrain;
+        // 进程退出与两个输出流读取必须并行等待：若任一路缓冲区满，进程会先阻塞，
+        // 顺序 await WaitForExitAsync 可能永远等不到退出（死锁）
+        await Task.WhenAll(process.WaitForExitAsync(), pump, stdoutDrain);
 
         if (process.ExitCode != 0)
             throw new Exception(errorText.ToString().Trim()); // 交给页面侧统一处理（含 GitHub 连不上的彩蛋匹配）

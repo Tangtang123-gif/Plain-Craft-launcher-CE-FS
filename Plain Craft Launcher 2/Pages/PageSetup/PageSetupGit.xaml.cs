@@ -125,6 +125,7 @@ public partial class PageSetupGit
         // 用 ArgumentList 传参，自动处理带空格/引号的路径，避免参数注入
         var psi = new ProcessStartInfo("explorer.exe") { UseShellExecute = true };
         psi.ArgumentList.Add(sshDir);
-        Process.Start(psi);
+        // 捕获返回值并释放，避免进程句柄泄漏
+        using var explorer = Process.Start(psi);
     }
 }

@@ -44,7 +44,8 @@ namespace PCL
                 {
                     try
                     {
-                        Process.Start(new ProcessStartInfo("https://git-scm.com/downloads") { UseShellExecute = true });
+                        // 捕获返回值并释放，避免进程句柄泄漏
+                        using var browser = Process.Start(new ProcessStartInfo("https://git-scm.com/downloads") { UseShellExecute = true });
                     }
                     catch { /* 忽略浏览器打开失败 */ }
                 }
@@ -98,7 +99,8 @@ namespace PCL
                         // 用 ArgumentList 传参，自动处理带空格/引号的路径，避免参数注入
                         var explorerInfo = new ProcessStartInfo("explorer.exe") { UseShellExecute = true };
                         explorerInfo.ArgumentList.Add(path);
-                        Process.Start(explorerInfo);
+                        // 捕获返回值并释放，避免进程句柄泄漏
+                        using var explorer = Process.Start(explorerInfo);
                     }
                 }
             }
@@ -180,8 +182,9 @@ namespace PCL
                 await stderrTask;
                 return process.ExitCode == 0;
             }
-            catch
+            catch (Exception ex)
             {
+                ModBase.Log(ex, "Git 环境检测失败");
                 return false;
             }
         }
