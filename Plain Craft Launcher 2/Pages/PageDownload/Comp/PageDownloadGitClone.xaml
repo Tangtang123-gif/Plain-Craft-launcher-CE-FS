@@ -53,7 +53,7 @@
                 <!-- 运行日志：克隆开始后展开 -->
                 <local:MyCard x:Name="CardLog" Margin="0,15,0,15" Visibility="Collapsed"
                               Title="{DynamicResource Setup.GitClone.LogTitle}">
-                    <local:MyTextBox x:Name="TxtLog" Margin="25,12,25,20" Height="150" IsReadOnly="True"
+                    <local:MyTextBox x:Name="TxtLog" Margin="25,40,25,20" Height="150" IsReadOnly="True"
                                      TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
                 </local:MyCard>
             </StackPanel>
