@@ -83,11 +83,11 @@ namespace PCL
 
             try
             {
-                bool success = await GitHelper.CloneRepositoryAsync(url, path, (msg) =>
+                bool success = await GitHelper.CloneRepositoryAsync(url, path, (progress) =>
                 {
                     Dispatcher.Invoke(() =>
                     {
-                        TxtLog.Text += msg + "\r\n";
+                        TxtLog.Text += FormatCloneProgress(progress) + "\r\n";
                     });
                 });
 
@@ -98,7 +98,10 @@ namespace PCL
                     // 【功能三】克隆完成后，自动跳转（打开本地文件夹）
                     if (System.IO.Directory.Exists(path))
                     {
-                        Process.Start("explorer.exe", $"\"{path}\"");
+                        // 用 ArgumentList 传参，自动处理带空格/引号的路径，避免参数注入
+                        var explorerInfo = new ProcessStartInfo("explorer.exe") { UseShellExecute = true };
+                        explorerInfo.ArgumentList.Add(path);
+                        Process.Start(explorerInfo);
                     }
                 }
             }
@@ -136,6 +139,25 @@ namespace PCL
                     BtnStartClone.IsEnabled = true;
                     BarProgress.Visibility = Visibility.Collapsed;
                 });
+            }
+        }
+
+        // 把结构化进度格式化为本地化文本。只在 UI 线程（Dispatcher.Invoke 内）调用，
+        // 避免 Lang.Text 在后台线程访问 WPF 资源字典导致异常。
+        private static string FormatCloneProgress(GitCloneProgress progress)
+        {
+            switch (progress.Kind)
+            {
+                case GitCloneProgressKind.FolderNotEmpty:
+                    return Lang.Text("Setup.GitClone.Log.FolderNotEmpty");
+                case GitCloneProgressKind.Checkout:
+                    return Lang.Text("Setup.GitClone.Log.CheckoutProgress", progress.Value);
+                case GitCloneProgressKind.Receiving:
+                    return Lang.Text("Setup.GitClone.Log.Receiving", progress.Value);
+                case GitCloneProgressKind.Done:
+                    return Lang.Text("Setup.GitClone.Log.Done");
+                default:
+                    return progress.Line ?? string.Empty;
             }
         }
 

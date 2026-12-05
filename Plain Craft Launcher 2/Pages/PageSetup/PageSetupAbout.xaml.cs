@@ -59,6 +59,7 @@ public partial class PageSetupAbout
             {
                 response.EnsureSuccessStatusCode();
                 var cos = await response.AsJsonAsync<List<GitHubContributor>>(JsonCompat.SerializerOptions);
+                if (cos is null) return; // 远端返回字面量 null 时保护，避免遍历空引用
                 Contributors.Clear();
                 foreach (var item in cos)
                     Contributors.Add((GitHubContributor)item);

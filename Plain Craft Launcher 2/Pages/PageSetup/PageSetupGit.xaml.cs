@@ -85,6 +85,9 @@ public partial class PageSetupGit
     {
         string sshDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".ssh");
         Directory.CreateDirectory(sshDir);
-        Process.Start("explorer.exe", $"\"{sshDir}\"");
+        // 用 ArgumentList 传参，自动处理带空格/引号的路径，避免参数注入
+        var psi = new ProcessStartInfo("explorer.exe") { UseShellExecute = true };
+        psi.ArgumentList.Add(sshDir);
+        Process.Start(psi);
     }
 }

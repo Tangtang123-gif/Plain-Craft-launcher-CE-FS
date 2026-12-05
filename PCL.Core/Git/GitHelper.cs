@@ -4,7 +4,6 @@ using System.IO;
 using System.Text;
 using System.Threading.Tasks;
 using LibGit2Sharp;
-using PCL.Core.App.Localization;
 
 public class GitHelper
 {
@@ -13,13 +12,16 @@ public class GitHelper
     /// </summary>
     /// <param name="repoUrl">仓库地址</param>
     /// <param name="localPath">保存路径</param>
-    /// <param name="onProgress">进度回调事件（用来传给 UI）</param>
+    /// <param name="onProgress">
+    /// 进度回调。回调可能在后台线程触发，因此只传出结构化数据（GitCloneProgress）；
+    /// 本地化文本必须由 UI 层在 UI 线程上格式化（Lang.Text 会访问 WPF 资源字典，不能跨线程调用）。
+    /// </param>
     /// <param name="branch">分支名（默认 master）</param>
-    public static async Task<bool> CloneRepositoryAsync(string repoUrl, string localPath, Action<string> onProgress, string branch = "master")
+    public static async Task<bool> CloneRepositoryAsync(string repoUrl, string localPath, Action<GitCloneProgress> onProgress, string branch = "master")
     {
         if (Directory.Exists(localPath) && Directory.EnumerateFileSystemEntries(localPath).GetEnumerator().MoveNext())
         {
-            onProgress?.Invoke(Lang.Text("Setup.GitClone.Log.FolderNotEmpty"));
+            onProgress?.Invoke(new GitCloneProgress(GitCloneProgressKind.FolderNotEmpty));
             return false;
         }
 
@@ -40,7 +42,7 @@ public class GitHelper
                         if (totalSteps > 0)
                         {
                             double percent = (double)completedSteps / totalSteps * 100;
-                            onProgress?.Invoke(Lang.Text("Setup.GitClone.Log.CheckoutProgress", percent));
+                            onProgress?.Invoke(new GitCloneProgress(GitCloneProgressKind.Checkout, percent));
                         }
                     }
                 };
@@ -48,14 +50,14 @@ public class GitHelper
                 options.FetchOptions.OnTransferProgress = progress =>
                 {
                     double receivedMB = progress.ReceivedObjects / 1024.0 / 1024.0;
-                    onProgress?.Invoke(Lang.Text("Setup.GitClone.Log.Receiving", receivedMB));
+                    onProgress?.Invoke(new GitCloneProgress(GitCloneProgressKind.Receiving, receivedMB));
                     return true;
                 };
 
                 Repository.Clone(repoUrl, localPath, options);
             });
 
-            onProgress?.Invoke(Lang.Text("Setup.GitClone.Log.Done"));
+            onProgress?.Invoke(new GitCloneProgress(GitCloneProgressKind.Done));
             return true;
         }
         catch (Exception ex)
@@ -66,7 +68,7 @@ public class GitHelper
     }
 
     // 【SSH 高阶】用 git 命令行克隆 SSH 地址，把 git 的输出实时转发给 UI 日志
-    private static async Task<bool> CloneViaGitCliAsync(string repoUrl, string localPath, Action<string> onProgress)
+    private static async Task<bool> CloneViaGitCliAsync(string repoUrl, string localPath, Action<GitCloneProgress> onProgress)
     {
         var psi = new ProcessStartInfo("git")
         {
@@ -100,7 +102,7 @@ public class GitHelper
                 {
                     if (buffer[i] == '\r' || buffer[i] == '\n')
                     {
-                        if (line.Length > 0) { onProgress?.Invoke(line.ToString()); line.Clear(); }
+                        if (line.Length > 0) { onProgress?.Invoke(new GitCloneProgress(GitCloneProgressKind.Output, line: line.ToString())); line.Clear(); }
                     }
                     else
                     {
@@ -108,7 +110,7 @@ public class GitHelper
                     }
                 }
             }
-            if (line.Length > 0) onProgress?.Invoke(line.ToString());
+            if (line.Length > 0) onProgress?.Invoke(new GitCloneProgress(GitCloneProgressKind.Output, line: line.ToString()));
         });
 
         // stdout 不用但必须排空，否则缓冲区满了会卡死进程
@@ -121,7 +123,7 @@ public class GitHelper
         if (process.ExitCode != 0)
             throw new Exception(errorText.ToString().Trim()); // 交给页面侧统一处理（含 GitHub 连不上的彩蛋匹配）
 
-        onProgress?.Invoke(Lang.Text("Setup.GitClone.Log.Done"));
+        onProgress?.Invoke(new GitCloneProgress(GitCloneProgressKind.Done));
         return true;
     }
 }
