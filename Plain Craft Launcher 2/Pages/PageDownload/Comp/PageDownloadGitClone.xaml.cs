@@ -111,6 +111,9 @@ namespace PCL
             }
             catch (Exception ex)
             {
+                // 线程安全说明：try 块以 await 开头，无论异常发生在被调方法的同步段还是异步段，
+                // 都会通过调用方 await 捕获的 WPF SynchronizationContext 派发回来（UI 线程），
+                // 因此此处直接更新 UI 控件是安全的，无需 Dispatcher 包装（与 finally 的处理保持一致）
                 string errorMsg = ex.Message;
                 // 仅截断首个连续 "???" 乱码序列之前的部分，避免误伤正常含问号的错误信息
                 int garbledIndex = errorMsg.IndexOf("???", StringComparison.Ordinal);
@@ -158,7 +161,9 @@ namespace PCL
                 case GitCloneProgressKind.Done:
                     return Lang.Text("Setup.GitClone.Log.Done");
                 default:
-                    return progress.Line ?? string.Empty;
+                    // git CLI 的原始输出行种类繁多，无法逐条本地化，统一加前缀标识为工具原始输出；
+                    // git 进度行不含本地路径，远程地址为用户自行输入，无需脱敏
+                    return "[git] " + (progress.Line ?? string.Empty);
             }
         }
 

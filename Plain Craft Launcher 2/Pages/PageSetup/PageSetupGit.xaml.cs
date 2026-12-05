@@ -102,13 +102,14 @@ public partial class PageSetupGit
                     throw new Exception(string.IsNullOrWhiteSpace(err) ? Lang.Text("Setup.Git.Keygen.ExitCode", process.ExitCode) : err.Trim());
             }
 
-            // 【安全】收紧私钥文件 ACL：禁用继承、仅保留当前用户完全控制，防止同机其他用户读取无口令私钥
+            // 【安全】收紧私钥文件 ACL：禁用继承并移除继承规则，仅保留当前用户读写权限（最小权限原则），
+            // 防止同机其他用户读取无口令私钥；所有者隐式权利保证不会把自己锁死
             try
             {
                 var priv = new FileInfo(keyPath);
                 var acl = priv.GetAccessControl();
                 acl.SetAccessRuleProtection(true, false);
-                acl.SetAccessRule(new FileSystemAccessRule(WindowsIdentity.GetCurrent().User!, FileSystemRights.FullControl, AccessControlType.Allow));
+                acl.SetAccessRule(new FileSystemAccessRule(WindowsIdentity.GetCurrent().User!, FileSystemRights.Read | FileSystemRights.Write, AccessControlType.Allow));
                 priv.SetAccessControl(acl);
             }
             catch
