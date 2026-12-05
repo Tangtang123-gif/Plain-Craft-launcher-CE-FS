@@ -63,8 +63,8 @@ public class GitHelper
         }
         catch (Exception ex)
         {
-            // 抛出真实的错误信息给 UI
-            throw new Exception(ex.Message);
+            // 抛出真实的错误信息给 UI（保留原始异常作为 InnerException，不丢失堆栈）
+            throw new Exception(ex.Message, ex);
         }
     }
 

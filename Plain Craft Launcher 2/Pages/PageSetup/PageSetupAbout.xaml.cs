@@ -62,7 +62,10 @@ public partial class PageSetupAbout
                 if (cos is null) return; // 远端返回字面量 null 时保护，避免遍历空引用
                 Contributors.Clear();
                 foreach (var item in cos)
+                {
+                    if (string.IsNullOrEmpty(item.Login)) continue; // 过滤关键字段为空的脏数据，避免绑定异常
                     Contributors.Add((GitHubContributor)item);
+                }
             }
         }
         catch (Exception ex)

@@ -1,6 +1,8 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Security.AccessControl;
+using System.Security.Principal;
 using System.Windows;
 using System.Windows.Input;
 using PCL.Core.App;
@@ -50,7 +52,9 @@ public partial class PageSetupGit
                 derivePsi.ArgumentList.Add("-f");
                 derivePsi.ArgumentList.Add(keyPath);
 
-                using var deriveProcess = Process.Start(derivePsi)!;
+                using var deriveProcess = Process.Start(derivePsi);
+                if (deriveProcess is null)
+                    throw new Exception(Lang.Text("Setup.Git.Keygen.StartFailed"));
                 deriveProcess.StandardInput.Close(); // 无口令密钥不会提示；带口令密钥直接失败而不是挂起
                 var deriveOutTask = deriveProcess.StandardOutput.ReadToEndAsync();
                 var deriveErrTask = deriveProcess.StandardError.ReadToEndAsync();
@@ -84,7 +88,9 @@ public partial class PageSetupGit
                 psi.ArgumentList.Add("-C");
                 psi.ArgumentList.Add("PCL-CE-FS");
 
-                using var process = Process.Start(psi)!;
+                using var process = Process.Start(psi);
+                if (process is null)
+                    throw new Exception(Lang.Text("Setup.Git.Keygen.StartFailed"));
                 process.StandardInput.Close(); // 不存在旧密钥，正常情况下不会提示
                 // 并行排空 stdout / stderr，防止管道缓冲区满导致进程挂起
                 var stdoutTask = process.StandardOutput.ReadToEndAsync();
@@ -94,6 +100,20 @@ public partial class PageSetupGit
                 _ = await stdoutTask;
                 if (process.ExitCode != 0 || !File.Exists(pubPath))
                     throw new Exception(string.IsNullOrWhiteSpace(err) ? Lang.Text("Setup.Git.Keygen.ExitCode", process.ExitCode) : err.Trim());
+            }
+
+            // 【安全】收紧私钥文件 ACL：禁用继承、仅保留当前用户完全控制，防止同机其他用户读取无口令私钥
+            try
+            {
+                var priv = new FileInfo(keyPath);
+                var acl = priv.GetAccessControl();
+                acl.SetAccessRuleProtection(true, false);
+                acl.SetAccessRule(new FileSystemAccessRule(WindowsIdentity.GetCurrent().User!, FileSystemRights.FullControl, AccessControlType.Allow));
+                priv.SetAccessControl(acl);
+            }
+            catch
+            {
+                // 个别文件系统（如 FAT32）不支持 ACL：收紧失败不阻断主流程
             }
 
             string publicKey = File.ReadAllText(pubPath).Trim();

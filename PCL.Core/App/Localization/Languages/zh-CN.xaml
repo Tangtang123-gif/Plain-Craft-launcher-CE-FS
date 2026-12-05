@@ -3604,4 +3604,5 @@
 ⚠ 安全提示：本次生成的私钥没有口令保护（方便免输入克隆），请确保 .ssh 文件夹只有你本人可访问，切勿把 id_ed25519 私钥文件发给任何人或上传到网上。</sys:String>
     <sys:String x:Key="Setup.Git.Keygen.Failed">SSH 密钥生成失败：{0}</sys:String>
     <sys:String x:Key="Setup.Git.Keygen.ExitCode">ssh-keygen 退出码 {0}</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.StartFailed">无法启动 ssh-keygen 进程，请检查系统是否自带 OpenSSH 客户端。</sys:String>
 </ResourceDictionary>
