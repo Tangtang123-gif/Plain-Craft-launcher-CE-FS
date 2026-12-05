@@ -78,9 +78,8 @@ namespace PCL
             // 切换 UI 到“运行中”状态
             BtnStartClone.IsEnabled = false;
             BarProgress.Visibility = Visibility.Visible;
-            LblLogTitle.Visibility = Visibility.Visible;
-            TxtLog.Visibility = Visibility.Visible;
-            TxtLog.Text = Lang.Text("Setup.GitClone.RTS")+ "\r\n";
+            CardLog.Visibility = Visibility.Visible;
+            TxtLog.Text = Lang.Text("Setup.GitClone.RTS") + "\r\n";
 
             try
             {
