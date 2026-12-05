@@ -3588,6 +3588,7 @@
     <sys:String x:Key="Setup.GitClone.Log.Done">克隆完成！</sys:String>
     <sys:String x:Key="Setup.GitClone.Ssh.Disabled.Title">SSH 未开启</sys:String>
     <sys:String x:Key="Setup.GitClone.Ssh.Disabled.Hint">检测到 SSH 地址。SSH 克隆属于高阶功能，当前处于关闭状态：请前往「设置 → 工具 → Git 与 SSH」开启后重试。</sys:String>
+    <sys:String x:Key="Setup.GitClone.GitStartFailed">无法启动 git 进程，请检查 Git 是否完整安装、账号是否有执行权限。原因：{0}</sys:String>
 
     <!-- Git 与 SSH 设置页 Zoya专属 -->
     <sys:String x:Key="Setup.Left.Item.Git">Git 与 SSH</sys:String>
@@ -3602,4 +3603,5 @@
 
 ⚠ 安全提示：本次生成的私钥没有口令保护（方便免输入克隆），请确保 .ssh 文件夹只有你本人可访问，切勿把 id_ed25519 私钥文件发给任何人或上传到网上。</sys:String>
     <sys:String x:Key="Setup.Git.Keygen.Failed">SSH 密钥生成失败：{0}</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.ExitCode">ssh-keygen 退出码 {0}</sys:String>
 </ResourceDictionary>

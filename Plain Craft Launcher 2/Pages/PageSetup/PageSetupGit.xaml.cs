@@ -41,6 +41,7 @@ public partial class PageSetupGit
                 {
                     UseShellExecute = false,
                     CreateNoWindow = true,
+                    WindowStyle = ProcessWindowStyle.Hidden, // 彻底防止个别系统上控制台窗口闪烁
                     RedirectStandardOutput = true,
                     RedirectStandardError = true,
                     RedirectStandardInput = true // 防止交互提示导致挂起
@@ -58,7 +59,7 @@ public partial class PageSetupGit
                 string deriveErr = (await deriveErrTask).Trim();
                 if (deriveProcess.ExitCode != 0 || derivedKey.Length == 0)
                     throw new Exception(string.IsNullOrWhiteSpace(deriveErr)
-                        ? "ssh-keygen -y 退出码 " + deriveProcess.ExitCode
+                        ? Lang.Text("Setup.Git.Keygen.ExitCode", deriveProcess.ExitCode)
                         : deriveErr);
                 File.WriteAllText(pubPath, derivedKey + Environment.NewLine);
             }
@@ -69,6 +70,7 @@ public partial class PageSetupGit
                 {
                     UseShellExecute = false,
                     CreateNoWindow = true,
+                    WindowStyle = ProcessWindowStyle.Hidden, // 彻底防止个别系统上控制台窗口闪烁
                     RedirectStandardOutput = true,
                     RedirectStandardError = true,
                     RedirectStandardInput = true // 防止意外交互提示导致挂起
@@ -91,7 +93,7 @@ public partial class PageSetupGit
                 string err = await stderrTask;
                 _ = await stdoutTask;
                 if (process.ExitCode != 0 || !File.Exists(pubPath))
-                    throw new Exception(string.IsNullOrWhiteSpace(err) ? "ssh-keygen 退出码 " + process.ExitCode : err.Trim());
+                    throw new Exception(string.IsNullOrWhiteSpace(err) ? Lang.Text("Setup.Git.Keygen.ExitCode", process.ExitCode) : err.Trim());
             }
 
             string publicKey = File.ReadAllText(pubPath).Trim();
@@ -103,17 +105,16 @@ public partial class PageSetupGit
             {
                 // 剪贴板可能被其他进程占用（ExternalException）：此时仍展示公钥，让用户手动复制
             }
-            System.Windows.MessageBox.Show(
+            ModMain.MyMsgBox(
                 Lang.Text("Setup.Git.Keygen.Done.Hint", Environment.NewLine + publicKey),
-                Lang.Text("Setup.Git.Keygen.Done.Title"),
-                MessageBoxButton.OK, MessageBoxImage.Information);
+                Lang.Text("Setup.Git.Keygen.Done.Title"));
         }
         catch (Exception ex)
         {
-            System.Windows.MessageBox.Show(
+            ModMain.MyMsgBox(
                 Lang.Text("Setup.Git.Keygen.Failed", ex.Message),
                 Lang.Text("Setup.GitClone.Hint.Title"),
-                MessageBoxButton.OK, MessageBoxImage.Warning);
+                isWarn: true);
         }
     }
 

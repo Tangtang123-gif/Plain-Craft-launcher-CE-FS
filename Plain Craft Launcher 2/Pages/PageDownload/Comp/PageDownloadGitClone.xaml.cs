@@ -34,13 +34,14 @@ namespace PCL
             // 【功能一】无 Git 环境时，自动跳转下载网址
             if (!await IsGitInstalledAsync())
             {
-                var result = System.Windows.MessageBox.Show(
+                // 统一使用项目弹窗服务：返回 1 表示确认（跳转下载）
+                var result = ModMain.MyMsgBox(
                     Lang.Text("Setup.GitClone.MissingEnv.Hint"),
                     Lang.Text("Setup.GitClone.MissingEnv.Title"),
-                    MessageBoxButton.YesNo,
-                    MessageBoxImage.Warning);
+                    button2: Lang.Text("Common.Action.Cancel"),
+                    isWarn: true);
 
-                if (result == MessageBoxResult.Yes)
+                if (result == 1)
                 {
                     try
                     {
@@ -57,7 +58,7 @@ namespace PCL
 
             if (string.IsNullOrEmpty(url) || string.IsNullOrEmpty(path))
             {
-                System.Windows.MessageBox.Show(Lang.Text("Setup.GitClone.PathEmpty.Hint"), Lang.Text("Setup.GitClone.Hint.Title"), MessageBoxButton.OK, MessageBoxImage.Warning);
+                ModMain.MyMsgBox(Lang.Text("Setup.GitClone.PathEmpty.Hint"), Lang.Text("Setup.GitClone.Hint.Title"), isWarn: true);
                 return;
             }
 
@@ -65,10 +66,10 @@ namespace PCL
             bool isSshUrl = url.StartsWith("git@") || url.StartsWith("ssh://");
             if (isSshUrl && !Config.Preference.EnableGitSsh)
             {
-                System.Windows.MessageBox.Show(
+                ModMain.MyMsgBox(
                     Lang.Text("Setup.GitClone.Ssh.Disabled.Hint"),
                     Lang.Text("Setup.GitClone.Ssh.Disabled.Title"),
-                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                    isWarn: true);
                 return; // 取消克隆
             }
 
@@ -85,13 +86,17 @@ namespace PCL
                 {
                     Dispatcher.BeginInvoke(new Action(() =>
                     {
+                        // 日志缓冲区上限：超过 100KB 时丢弃最早的一半，避免长时间克隆内存无限增长
+                        const int LogCap = 100_000;
+                        if (TxtLog.Text.Length > LogCap)
+                            TxtLog.Text = TxtLog.Text[(TxtLog.Text.Length - LogCap / 2)..];
                         TxtLog.Text += FormatCloneProgress(progress) + "\r\n";
                     }));
                 });
 
                 if (success)
                 {
-                    System.Windows.MessageBox.Show(Lang.Text("Setup.GitClone.Success"), Lang.Text("Setup.GitClone.Hint.Title"), MessageBoxButton.OK, MessageBoxImage.Information);
+                    ModMain.MyMsgBox(Lang.Text("Setup.GitClone.Success"), Lang.Text("Setup.GitClone.Hint.Title"));
 
                     // 【功能三】克隆完成后，自动跳转（打开本地文件夹）
                     if (System.IO.Directory.Exists(path))
@@ -138,7 +143,7 @@ namespace PCL
             }
         }
 
-        // 把结构化进度格式化为本地化文本。只在 UI 线程（Dispatcher.Invoke 内）调用，
+        // 把结构化进度格式化为本地化文本。只在 UI 线程（Dispatcher.BeginInvoke 排队后）调用，
         // 避免 Lang.Text 在后台线程访问 WPF 资源字典导致异常。
         private static string FormatCloneProgress(GitCloneProgress progress)
         {
@@ -169,7 +174,8 @@ namespace PCL
                     RedirectStandardOutput = true,
                     RedirectStandardError = true,
                     UseShellExecute = false,
-                    CreateNoWindow = true
+                    CreateNoWindow = true,
+                    WindowStyle = ProcessWindowStyle.Hidden // 与其他进程启动保持一致的防闪烁策略
                 };
 
                 using var process = Process.Start(psi);

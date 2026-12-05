@@ -4,6 +4,7 @@ using System.IO;
 using System.Text;
 using System.Threading.Tasks;
 using LibGit2Sharp;
+using PCL.Core.App.Localization;
 
 public class GitHelper
 {
@@ -74,6 +75,7 @@ public class GitHelper
         {
             UseShellExecute = false,
             CreateNoWindow = true,
+            WindowStyle = ProcessWindowStyle.Hidden, // 彻底防止个别系统上控制台窗口闪烁
             RedirectStandardOutput = true,
             RedirectStandardError = true,
             StandardErrorEncoding = Encoding.UTF8
@@ -84,7 +86,16 @@ public class GitHelper
         psi.ArgumentList.Add(localPath);
 
         using var process = new Process { StartInfo = psi };
-        process.Start();
+        try
+        {
+            process.Start();
+        }
+        catch (Exception ex)
+        {
+            // git 启动失败（权限不足、被安全软件拦截、文件损坏等）：给出友好的降级提示
+            // 注：此处仍在 UI 线程（Start 与抛出均发生在方法首个 await 之前），调用 Lang.Text 安全
+            throw new Exception(Lang.Text("Setup.GitClone.GitStartFailed", ex.Message));
+        }
 
         // git 的进度写在 stderr 且用 \r 原地刷新，所以按字符泵出、按 \r/\n 切行转发
         var errorText = new StringBuilder();
