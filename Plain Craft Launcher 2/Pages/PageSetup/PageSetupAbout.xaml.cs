@@ -52,11 +52,10 @@ public partial class PageSetupAbout
     {
         try
         {
-            // 【核心修改】把这里替换成你的 GitHub 仓库 API
-            // 如果你只有 Gitee，可以把这行 URL 换成 Gitee API，但需要自己解析 Gitee 的 JSON 格式。
-            // 或者如果你不想显示名单，直接把整个 try 块注释掉。
+            // 【核心修改】贡献者数据必须走 API 端点，不能直接请求仓库主页（HTML 无法反序列化为 JSON）
+            // 主仓库在 Gitee 且为公开仓库；Gitee API v5 的 contributors 返回字段与 GitHub 兼容（login / avatar_url）
             using (var response = await HttpRequest
-                       .Create("https://github.com/Tangtang123-gif/Plain-Craft-launcher-CE-FS").SendAsync())
+                       .Create("https://gitee.com/api/v5/repos/tangbaoer141213/PCL-CE-FS-laun/contributors").SendAsync())
             {
                 response.EnsureSuccessStatusCode();
                 var cos = await response.AsJsonAsync<List<GitHubContributor>>(JsonCompat.SerializerOptions);

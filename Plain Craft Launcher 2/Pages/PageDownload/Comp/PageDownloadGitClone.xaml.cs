@@ -36,7 +36,7 @@ namespace PCL
         {
             
             // 【功能一】无 Git 环境时，自动跳转下载网址
-            if (!IsGitInstalled())
+            if (!await IsGitInstalledAsync())
             {
                 var result = System.Windows.MessageBox.Show(
                     Lang.Text("Setup.GitClone.MissingEnv.Hint"),
@@ -139,31 +139,35 @@ namespace PCL
             }
         }
 
-        // 环境检测辅助方法
-        private bool IsGitInstalled()
+        // 环境检测辅助方法（异步，避免阻塞 UI 线程；同时排空输出流防止管道缓冲区满导致挂起）
+        private async Task<bool> IsGitInstalledAsync()
         {
             try
             {
-                ProcessStartInfo psi = new ProcessStartInfo
+                var psi = new ProcessStartInfo
                 {
                     FileName = "git",
                     Arguments = "--version",
                     RedirectStandardOutput = true,
+                    RedirectStandardError = true,
                     UseShellExecute = false,
                     CreateNoWindow = true
                 };
 
-                using (Process process = Process.Start(psi))
-                {
-                    if (process != null)
-                    {
-                        process.WaitForExit();
-                        return process.ExitCode == 0;
-                    }
-                }
+                using var process = Process.Start(psi);
+                if (process is null) return false;
+
+                var stdoutTask = process.StandardOutput.ReadToEndAsync();
+                var stderrTask = process.StandardError.ReadToEndAsync();
+                await process.WaitForExitAsync();
+                await stdoutTask;
+                await stderrTask;
+                return process.ExitCode == 0;
             }
-            catch { return false; }
-            return false;
+            catch
+            {
+                return false;
+            }
         }
     }
 }

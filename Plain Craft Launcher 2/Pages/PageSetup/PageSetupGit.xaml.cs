@@ -25,7 +25,7 @@ public partial class PageSetupGit
 
     // 【SSH 高阶】一键生成 ed25519 密钥（无口令），公钥自动复制到剪贴板
     // 注意：MyButton 的 Click 事件要求 MouseButtonEventArgs，不能用 RoutedEventArgs！
-    private void BtnKeygen_OnClick(object sender, MouseButtonEventArgs e)
+    private async void BtnKeygen_OnClick(object sender, MouseButtonEventArgs e)
     {
         try
         {
@@ -54,8 +54,12 @@ public partial class PageSetupGit
                 psi.ArgumentList.Add("PCL-CE-FS");
 
                 using var process = Process.Start(psi)!;
-                string err = process.StandardError.ReadToEnd();
-                process.WaitForExit();
+                // 并行排空 stdout / stderr，防止管道缓冲区满导致进程挂起
+                var stdoutTask = process.StandardOutput.ReadToEndAsync();
+                var stderrTask = process.StandardError.ReadToEndAsync();
+                await process.WaitForExitAsync();
+                string err = await stderrTask;
+                _ = await stdoutTask;
                 if (process.ExitCode != 0 || !File.Exists(pubPath))
                     throw new Exception(string.IsNullOrWhiteSpace(err) ? "ssh-keygen 退出码 " + process.ExitCode : err.Trim());
             }

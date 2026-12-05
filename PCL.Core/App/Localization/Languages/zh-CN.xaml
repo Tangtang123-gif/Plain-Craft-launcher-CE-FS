@@ -3598,7 +3598,9 @@
     <sys:String x:Key="Setup.Git.Keygen.Btn">一键生成密钥（ed25519）</sys:String>
     <sys:String x:Key="Setup.Git.OpenDir.Btn">打开 .ssh 文件夹</sys:String>
     <sys:String x:Key="Setup.Git.Keygen.Done.Title">SSH 密钥就绪</sys:String>
-    <sys:String x:Key="Setup.Git.Keygen.Done.Hint">公钥已复制到剪贴板，请把它添加到你的 Git 平台（GitHub / Gitee 的 SSH Keys 设置）：{0}</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.Done.Hint">公钥已复制到剪贴板，请把它添加到你的 Git 平台（GitHub / Gitee 的 SSH Keys 设置）：{0}
+
+⚠ 安全提示：本次生成的私钥没有口令保护（方便免输入克隆），请确保 .ssh 文件夹只有你本人可访问，切勿把 id_ed25519 私钥文件发给任何人或上传到网上。</sys:String>
     <sys:String x:Key="Setup.Git.Keygen.Failed">SSH 密钥生成失败：{0}</sys:String>
     
     <!--
