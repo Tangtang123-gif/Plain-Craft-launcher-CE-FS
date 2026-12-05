@@ -1,9 +1,10 @@
-﻿using System;
-using System.Windows;
-using System.Windows.Input; // 必须引入这个，为了 MouseButtonEventArgs
-using System.Threading.Tasks;
+﻿using PCL.Core.App.Localization;
+using System;
 using System.Diagnostics;
+using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Forms; // 文件夹选择器
+using System.Windows.Input; // 必须引入这个，为了 MouseButtonEventArgs
 
 namespace PCL
 {
@@ -19,7 +20,7 @@ namespace PCL
         {
             using (var dialog = new FolderBrowserDialog())
             {
-                dialog.Description = "请选择克隆保存的文件夹路径";
+                dialog.Description = Lang.Text("Setup.GitClone.Window.SelectPath");
                 dialog.ShowNewFolderButton = true;
 
                 if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
@@ -36,8 +37,8 @@ namespace PCL
             if (!IsGitInstalled())
             {
                 var result = System.Windows.MessageBox.Show(
-                    "检测到您的电脑未安装 Git 环境！\n\n是否立即跳转到 Git 官方下载页面进行安装？",
-                    "环境缺失",
+                    Lang.Text("Setup.GitClone.MissingEnv.Hint"),
+                    Lang.Text("Setup.GitClone.MissingEnv.Title"),
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Warning);
 
@@ -57,7 +58,7 @@ namespace PCL
 
             if (string.IsNullOrEmpty(url) || string.IsNullOrEmpty(path))
             {
-                System.Windows.MessageBox.Show("地址或路径不能为空！", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                System.Windows.MessageBox.Show(Lang.Text("Setup.GitClone.PathEmpty.Hint"), Lang.Text("Setup.GitClone.Hint.Title"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -66,7 +67,7 @@ namespace PCL
             BarProgress.Visibility = Visibility.Visible;
             LblLogTitle.Visibility = Visibility.Visible;
             TxtLog.Visibility = Visibility.Visible;
-            TxtLog.Text = "准备开始...\r\n";
+            TxtLog.Text = Lang.Text("Setup.GitClone.RTS")+ "\r\n";
 
             try
             {
@@ -80,7 +81,7 @@ namespace PCL
 
                 if (success)
                 {
-                    System.Windows.MessageBox.Show("克隆成功！", "提示");
+                    System.Windows.MessageBox.Show(Lang.Text("Setup.GitClone.Susscs"), Lang.Text("Setup.GitClone.Hint.Title"), MessageBoxButton.OK, MessageBoxImage.Information);
 
                     // 【功能三】克隆完成后，自动跳转（打开本地文件夹）
                     if (System.IO.Directory.Exists(path))
@@ -101,18 +102,18 @@ namespace PCL
                 if (url.Contains("github.com") &&
                     (errorMsg.Contains("github") || errorMsg.Contains("resolve") || errorMsg.Contains("connect") || errorMsg.Contains("timed out")))
                 {
-                    TxtLog.Text += "[Git] 尝试通过一种不可能的方式访问 GitHub……失败\r\n";
-                    TxtLog.Text += "💡 提示：当前网络可能无法直连 GitHub。建议检查网络连接，或使用合法的网络加速工具（如 Watt Toolkit）后重试。\r\n";
+                    TxtLog.Text += Lang.Text("Setup.GitClone.Egg") + "\r\n";
+                    TxtLog.Text += Lang.Text("Setup.GitClone.Egg.Solution") + "\r\n";
                 }
                 else if (errorMsg.Contains("is not owned by current user") || errorMsg.Contains("dubious ownership"))
                 {
-                    TxtLog.Text += "❌ 克隆失败：目标路径的权限过于严格，Git 出于安全考虑拒绝了操作。\r\n";
-                    TxtLog.Text += "💡 解决方案：请复制下方命令，以管理员身份打开 CMD 运行，然后再试：\r\n";
-                    TxtLog.Text += $"git config --global --add safe.directory \"{path}\"\r\n";
+                    TxtLog.Text += Lang.Text("Setup.GitClone.PerError1") + "\r\n";
+                    TxtLog.Text += Lang.Text("Setup.GitClone.PerError.Solution") + "\r\n";
+                    TxtLog.Text += Lang.Text("Setup.GitClone.PerError.Solution.Command").Replace("{0}", path) + "\r\n";
                 }
                 else
                 {
-                    TxtLog.Text += $"❌ 发生异常：{errorMsg}\r\n";
+                    TxtLog.Text += Lang.Text("Setup.GitClone.Failed").Replace("{1}", errorMsg) + "\r\n";
                 }
             }
             finally
@@ -154,3 +155,13 @@ namespace PCL
         }
     }
 }
+/* 如何使用语言文件？
+ * 1. 在语言文件（zh-CN.xaml）中添加键值：
+ *    <sys:String x:Key="(Setup.GitClone.Egg)">(检测到无法连接 GitHub，可能是网络问题。)</sys:String>（把用括号括起来的改成你自己的）
+ * 2. .xaml 固定文本用 DynamicResource（语言切换时实时刷新）：
+ *    <TextBlock Text="{DynamicResource Setup.GitClone.SavePath}" />
+ * 3. C# 动态文本用 Lang.Text（取的是调用那一刻的译文）：
+ *    Log("[克隆] " + Lang.Text("Setup.GitClone.Egg"))
+ *    ⚠ 拼接的 + 号必须写在 Lang.Text() 外面，写在里面会去找不存在的键！
+ * 4. 需要嵌动态内容时用占位符：译文写 {0}，代码里 .Replace("{0}", 变量)
+ */
