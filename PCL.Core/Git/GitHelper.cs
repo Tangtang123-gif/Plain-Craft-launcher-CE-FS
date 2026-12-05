@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using LibGit2Sharp;
@@ -20,7 +21,7 @@ public class GitHelper
     /// <param name="branch">分支名（默认 master）</param>
     public static async Task<bool> CloneRepositoryAsync(string repoUrl, string localPath, Action<GitCloneProgress> onProgress, string branch = "master")
     {
-        if (Directory.Exists(localPath) && Directory.EnumerateFileSystemEntries(localPath).GetEnumerator().MoveNext())
+        if (Directory.Exists(localPath) && Directory.EnumerateFileSystemEntries(localPath).Any())
         {
             onProgress?.Invoke(new GitCloneProgress(GitCloneProgressKind.FolderNotEmpty));
             return false;
@@ -78,6 +79,7 @@ public class GitHelper
             WindowStyle = ProcessWindowStyle.Hidden, // 彻底防止个别系统上控制台窗口闪烁
             RedirectStandardOutput = true,
             RedirectStandardError = true,
+            StandardOutputEncoding = Encoding.UTF8,
             StandardErrorEncoding = Encoding.UTF8
         };
         psi.ArgumentList.Add("clone");
@@ -132,7 +134,18 @@ public class GitHelper
         await Task.WhenAll(process.WaitForExitAsync(), pump, stdoutDrain);
 
         if (process.ExitCode != 0)
-            throw new Exception(errorText.ToString().Trim()); // 交给页面侧统一处理（含 GitHub 连不上的彩蛋匹配）
+        {
+            // 清洗错误信息：\r 统一转 \n，剔除含 % 的进度行与空行，只保留真正的错误内容
+            // （保留 fatal:/ERROR: 等原文关键词，页面侧的 GitHub 彩蛋与权限匹配依赖它们）
+            string rawError = errorText.ToString();
+            string cleanError = string.Join(Environment.NewLine, rawError
+                .Replace("\r", "\n")
+                .Split('\n')
+                .Select(l => l.Trim())
+                .Where(l => l.Length > 0 && !l.Contains('%')));
+            if (cleanError.Length == 0) cleanError = rawError.Trim(); // 兜底：全是进度行时保留原文
+            throw new Exception(cleanError); // 交给页面侧统一处理（含 GitHub 连不上的彩蛋匹配）
+        }
 
         onProgress?.Invoke(new GitCloneProgress(GitCloneProgressKind.Done));
         return true;
