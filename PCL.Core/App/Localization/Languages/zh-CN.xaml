@@ -3586,6 +3586,20 @@
     <sys:String x:Key="Setup.GitClone.Log.CheckoutProgress">检出进度: {0:F1}%</sys:String>
     <sys:String x:Key="Setup.GitClone.Log.Receiving">接收对象中... 已接收: {0:F2} MB</sys:String>
     <sys:String x:Key="Setup.GitClone.Log.Done">克隆完成！</sys:String>
+    <sys:String x:Key="Setup.GitClone.Ssh.Disabled.Title">SSH 未开启</sys:String>
+    <sys:String x:Key="Setup.GitClone.Ssh.Disabled.Hint">检测到 SSH 地址。SSH 克隆属于高阶功能，当前处于关闭状态：请前往「设置 → 工具 → Git 与 SSH」开启后重试。</sys:String>
+
+    <!-- Git 与 SSH 设置页 Zoya专属 -->
+    <sys:String x:Key="Setup.Left.Item.Git">Git 与 SSH</sys:String>
+    <sys:String x:Key="Setup.Git.Page.Title">SSH 克隆（高阶）</sys:String>
+    <sys:String x:Key="Setup.Git.Ssh.Check">启用 SSH 克隆</sys:String>
+    <sys:String x:Key="Setup.Git.Ssh.Desc">开启后，Git 克隆页面将接受 git@ 或 ssh:// 开头的地址，并使用本机 Git 自带的 SSH 通道进行克隆。首次使用请先在下方生成密钥，再把公钥添加到 Git 平台的 SSH Keys 设置里。</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.Title">SSH 密钥管理</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.Btn">一键生成密钥（ed25519）</sys:String>
+    <sys:String x:Key="Setup.Git.OpenDir.Btn">打开 .ssh 文件夹</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.Done.Title">SSH 密钥就绪</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.Done.Hint">公钥已复制到剪贴板，请把它添加到你的 Git 平台（GitHub / Gitee 的 SSH Keys 设置）：{0}</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.Failed">SSH 密钥生成失败：{0}</sys:String>
     
     <!--
     语言文件编写指南：

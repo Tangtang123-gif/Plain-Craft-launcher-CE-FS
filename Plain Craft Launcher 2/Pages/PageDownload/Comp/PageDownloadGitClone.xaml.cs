@@ -1,3 +1,4 @@
+using PCL.Core.App;
 using PCL.Core.App.Localization;
 using System;
 using System.Diagnostics;
@@ -33,6 +34,7 @@ namespace PCL
         // 【修改点】把 RoutedEventArgs 换成了 PCL 专属的 MouseButtonEventArgs
         private async void BtnStartClone_Click(object sender, MouseButtonEventArgs e)
         {
+            
             // 【功能一】无 Git 环境时，自动跳转下载网址
             if (!IsGitInstalled())
             {
@@ -60,6 +62,17 @@ namespace PCL
             {
                 System.Windows.MessageBox.Show(Lang.Text("Setup.GitClone.PathEmpty.Hint"), Lang.Text("Setup.GitClone.Hint.Title"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
+            }
+
+            // 【SSH 高阶】未开启 SSH 功能时，直接弹窗拦截 git@ / ssh:// 地址
+            bool isSshUrl = url.StartsWith("git@") || url.StartsWith("ssh://");
+            if (isSshUrl && !Config.Preference.EnableGitSsh)
+            {
+                System.Windows.MessageBox.Show(
+                    Lang.Text("Setup.GitClone.Ssh.Disabled.Hint"),
+                    Lang.Text("Setup.GitClone.Ssh.Disabled.Title"),
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return; // 取消克隆
             }
 
             // 切换 UI 到“运行中”状态

@@ -229,6 +229,11 @@ public static partial class Config
         [ConfigItem<bool>("DetailedInstanceClassification", false, ConfigSource.Local)] public partial bool DetailedInstanceClassification {  get; set; }
 
         /// <summary>
+        /// 启用 SSH 克隆（高阶功能）。关闭时克隆页会拦截 git@ / ssh:// 地址。
+        /// </summary>
+        [ConfigItem<bool>("GitEnableSsh", false, ConfigSource.Local)] public partial bool EnableGitSsh { get; set; }
+
+        /// <summary>
         /// 本地化配置。
         /// </summary>
         [ConfigGroup("Localization", ConfigSource.Local)] partial class LocalizationConfigGroup

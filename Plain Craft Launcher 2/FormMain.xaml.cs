@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.IO;
 using System.Net;
 using System.Runtime.InteropServices;
@@ -1450,6 +1450,7 @@ public partial class FormMain
         SetupJava = 9,
         SetupLauncherMisc = 10,
         SetupLauncherLanguage = 11,
+        SetupGit = 12, // 【手动加进去！】Git 与 SSH 设置页
 
         ToolsGameLink = 1,
         ToolsTest = 3,

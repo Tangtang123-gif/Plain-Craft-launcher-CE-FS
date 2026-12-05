@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
@@ -320,6 +320,11 @@ public partial class PageSetupLeft
                 if (ModMain.frmSetupJava is null)
                     ModMain.frmSetupJava = new PageSetupJava();
                 return ModMain.frmSetupJava;
+            }
+            case FormMain.PageSubType.SetupGit:
+            {
+                // Git 与 SSH 设置页：状态全部来自配置，无需缓存实例
+                return new PageSetupGit();
             }
 
             default:

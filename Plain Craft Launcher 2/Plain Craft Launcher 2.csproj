@@ -122,5 +122,8 @@
       <Page Update="Pages\PageDownload\Comp\PageDownloadGitClone.xaml">
         <Generator>MSBuild:Compile</Generator>
       </Page>
+      <Page Update="Pages\PageSetup\PageSetupGit.xaml">
+        <Generator>MSBuild:Compile</Generator>
+      </Page>
     </ItemGroup>
 </Project>
