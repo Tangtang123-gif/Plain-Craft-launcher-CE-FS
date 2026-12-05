@@ -3569,5 +3569,27 @@
     <sys:String x:Key="Setup.GitClone.BtnBrowse">浏览...</sys:String>
     <sys:String x:Key="Setup.GitClone.BtnStart">开始克隆</sys:String>
     <sys:String x:Key="Setup.GitClone.LogTitle">运行日志：</sys:String>
+    <sys:String x:Key="Setup.GitClone.MissingEnv.Hint">检测到您的电脑未安装 Git 环境！是否立即跳转到 Git 官方下载页面进行安装？</sys:String>
+    <sys:String x:Key="Setup.GitClone.MissingEnv.Title">环境缺失</sys:String>
+    <sys:String x:Key="Setup.GitClone.Window.SelectPath">请选择克隆保存的文件夹路径</sys:String>
+    <sys:String x:Key="Setup.GitClone.PathEmpty.Hint">地址或路径不能为空！</sys:String>
+    <sys:String x:Key="Setup.GitClone.Hint.Title">提示</sys:String>
+    <sys:String x:Key="Setup.GitClone.RTS">准备开始...</sys:String>
+    <sys:String x:Key="Setup.GitClone.Susscs">克隆成功！</sys:String>
+    <sys:String x:Key="Setup.GitClone.Egg">[Git] 尝试通过一种不可能的方式访问 GitHub……失败</sys:String>
+    <sys:String x:Key="Setup.GitClone.Egg.Solution">💡 提示：当前网络可能无法直连 GitHub。建议检查网络连接，或使用合法的网络加速工具（如 Watt Toolkit）后重试。</sys:String>
+    <sys:String x:Key="Setup.GitClone.PerError1">❌ 克隆失败：目标路径的权限过于严格，Git 出于安全考虑拒绝了操作。</sys:String>
+    <sys:String x:Key="Setup.GitClone.PerError.Solution">💡 解决方案：请复制下方命令，以管理员身份打开 CMD 运行，然后再试：</sys:String>
+    <sys:String x:Key="Setup.GitClone.PerError.Solution.Command">git config --global --add safe.directory "{0}"</sys:String>
+    <sys:String x:Key="Setup.GitClone.Failed">❌ 发生异常："{1}"</sys:String>
     
+    <!--
+    语言文件编写指南：
+    按照以下格式添加新的字符串资源：
+    <sys:String x:Key="Tools.YourTool.YourStringKey">你的字符串内容</sys:String>
+    其中，x:Key 是字符串的唯一标识符，必须遵循命名规则，通常以工具名称开头，后跟具体的字符串键。
+    例如：
+    <sys:String x:Key="Tools.MyTool.WelcomeMessage">欢迎使用我的工具！</sys:String>
+    记得用“<!-（这里记得打两个横杠）”和“（这里也是）->”包裹注释内容，以便在语言文件中添加说明或提示信息。
+    -->
 </ResourceDictionary>
