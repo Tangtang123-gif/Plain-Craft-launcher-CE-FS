@@ -1844,6 +1844,7 @@
     <sys:String x:Key="Main.Eula.Title">协议授权</sys:String>
     <sys:String x:Key="Main.Eula.View">查看用户协议与免责声明</sys:String>
     <sys:String x:Key="Main.Exit.HasDownloadingTask">还有下载任务尚未完成，是否确定退出？</sys:String>
+    <sys:String x:Key="Main.Exit.HasRunningTask">正在克隆或构建项目，退出后任务会被中断。是否确定退出？</sys:String>
     <sys:String x:Key="Main.Extra.BackToTop.ToolTip">返回顶部</sys:String>
     <sys:String x:Key="Main.Extra.GameLog.ToolTip">游戏日志</sys:String>
     <sys:String x:Key="Main.Extra.GiveUp.ToolTip">投降</sys:String>

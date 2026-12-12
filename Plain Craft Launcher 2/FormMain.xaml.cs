@@ -516,6 +516,14 @@ public partial class FormMain
                 return;
         }
 
+        // 克隆 / 构建进行中时同样警告：退出会中断任务
+        if (sendWarning && (PageDownloadGitClone.IsCloning || PageDownloadGradleBuild.IsBuilding))
+        {
+            if (ModMain.MyMsgBox(Lang.Text("Main.Exit.HasRunningTask"), Lang.Text("Common.Dialog.Title"),
+                    Lang.Text("Common.Action.Confirm"), Lang.Text("Common.Action.Cancel")) != 1)
+                return;
+        }
+
         // 关闭联机大厅
         // Await LobbyController.CloseAsync().ConfigureAwait(False)
         // 存储上次使用的档案编号

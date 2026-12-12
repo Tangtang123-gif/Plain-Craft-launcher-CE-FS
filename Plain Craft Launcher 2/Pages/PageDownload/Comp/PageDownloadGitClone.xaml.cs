@@ -17,6 +17,9 @@ namespace PCL
             InitializeComponent();
         }
 
+        // 克隆进行中标志：供主窗口关闭时提示用
+        public static bool IsCloning { get; private set; }
+
         // 【功能二】浏览文件夹（使用项目封装的 SystemDialogs，现代文件夹选择对话框）
         private void BtnBrowsePath_Click(object sender, MouseButtonEventArgs e)
         {
@@ -81,6 +84,7 @@ namespace PCL
 
             try
             {
+                IsCloning = true;
                 // 进度回调在后台线程高频触发，用 BeginInvoke 异步排队，避免同步阻塞下载线程
                 bool success = await GitHelper.CloneRepositoryAsync(url, path, (progress) =>
                 {
@@ -139,6 +143,7 @@ namespace PCL
             }
             finally
             {
+                IsCloning = false;
                 // 【核心修复】无论成功还是失败（甚至报错），最后必然执行这里恢复 UI
                 // await 之后 continuation 已由 SynchronizationContext 回到 UI 线程，直接更新即可
                 BtnStartClone.IsEnabled = true;

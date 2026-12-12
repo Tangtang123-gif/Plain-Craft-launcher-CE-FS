@@ -21,6 +21,9 @@ namespace PCL
         // 构建中的取消令牌；非 null 表示正在构建（再次点击按钮即取消）
         private CancellationTokenSource? _buildCts;
 
+        // 构建进行中标志：供主窗口关闭时提示用
+        public static bool IsBuilding { get; private set; }
+
         public PageDownloadGradleBuild()
         {
             InitializeComponent();
@@ -119,6 +122,7 @@ namespace PCL
 
             // 切换 UI 到“运行中”状态：按钮保持可点击，方便中途取消
             _buildCts = new CancellationTokenSource();
+            IsBuilding = true;
             BtnStartBuild.Text = Lang.Text("Gradle.Build.BtnCancel");
             BarProgress.Visibility = Visibility.Visible;
             CardLog.Visibility = Visibility.Visible;
@@ -166,6 +170,7 @@ namespace PCL
             }
             finally
             {
+                IsBuilding = false;
                 // await 之后 continuation 已由 SynchronizationContext 回到 UI 线程，直接更新即可
                 _buildCts?.Dispose();
                 _buildCts = null;
