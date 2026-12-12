@@ -280,6 +280,35 @@ public static class GradleManager
 
     #region 内部实现
 
+    /// <summary>
+    /// 国内镜像 init 脚本：把所有 Maven 仓库的查找前置到国内镜像。
+    /// 用 addFirst 插到仓库列表最前面，原仓库作为兜底保留。
+    /// </summary>
+    private const string _MirrorInitScript = """
+allprojects {
+    buildscript {
+        repositories {
+            maven { url 'https://maven.aliyun.com/repository/public' }
+            maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+            maven { url 'https://mirrors.huaweicloud.com/repository/maven/' }
+        }
+    }
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        maven { url 'https://mirrors.huaweicloud.com/repository/maven/' }
+    }
+}
+settingsEvaluated { settings ->
+    settings.pluginManagement {
+        repositories {
+            maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+            maven { url 'https://mirrors.huaweicloud.com/repository/maven/' }
+        }
+    }
+}
+""";
+
     /// <summary>从项目 wrapper 配置里读出它实际使用的 Gradle 版本（读不到返回 null）。</summary>
     private static string? _ReadWrapperVersion(string projectDir)
     {
@@ -406,12 +435,31 @@ public static class GradleManager
             : Environment.GetEnvironmentVariable("PATH") ?? "";
         psi.Environment["PATH"] = Path.Combine(javaHome, "bin") + Path.PathSeparator + oldPath;
 
-        // cmd /c "<gradle 命令>" -D超时参数 build --console=plain --stacktrace
+        // cmd /c "<gradle 命令>" -D超时参数 [--init-script 镜像脚本] build --console=plain --stacktrace
         psi.ArgumentList.Add("/c");
         psi.ArgumentList.Add(command);
         // 网络慢时给足时间：连接 30s、读 5min，避免首次构建下载依赖被误判失败
         psi.ArgumentList.Add("-Dorg.gradle.internal.http.connectionTimeout=30000");
         psi.ArgumentList.Add("-Dorg.gradle.internal.http.socketTimeout=300000");
+
+        // 国内镜像：maven.neoforged.net 等源在国内常解析异常/不可达，
+        // 注入一份 init 脚本把仓库地址前置替换为可用的国内镜像
+        string? mirrorScript = null;
+        if (Config.Preference.GradleUseMirror)
+        {
+            try
+            {
+                mirrorScript = Path.Combine(Paths.Temp, "gradle-mirror-init.gradle");
+                File.WriteAllText(mirrorScript, _MirrorInitScript, Encoding.UTF8);
+                psi.ArgumentList.Add("--init-script");
+                psi.ArgumentList.Add(mirrorScript);
+            }
+            catch
+            {
+                mirrorScript = null; // 写脚本失败则不加镜像，按原样构建
+            }
+        }
+
         psi.ArgumentList.Add("build");
         psi.ArgumentList.Add("--console=plain");
         psi.ArgumentList.Add("--stacktrace");

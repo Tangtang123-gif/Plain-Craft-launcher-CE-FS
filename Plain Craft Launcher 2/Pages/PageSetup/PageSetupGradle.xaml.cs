@@ -25,6 +25,14 @@ namespace PCL
             ComboDefault.SelectedIndex = _IndexOfVersion(Config.Preference.GradleDefaultVersion);
             _isLoad = false;
             CheckFullLog.SetChecked(Config.Preference.GradleFullLog, false);
+            CheckUseMirror.SetChecked(Config.Preference.GradleUseMirror, false);
+        }
+
+        // 国内镜像开关 → 写回配置
+        private void CheckUseMirror_OnChange(object sender, bool user)
+        {
+            if (!user) return;
+            Config.Preference.GradleUseMirror = CheckUseMirror.Checked == true;
         }
 
         // 完整日志开关 → 写回配置

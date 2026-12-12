@@ -249,6 +249,11 @@ public static partial class Config
         [ConfigItem<bool>("GradleFullLog", false, ConfigSource.Local)] public partial bool GradleFullLog { get; set; }
 
         /// <summary>
+        /// 构建时使用国内 Maven 镜像（默认开启）。部分国外 Maven 源在国内不可达，会导致构建卡死。
+        /// </summary>
+        [ConfigItem<bool>("GradleUseMirror", true, ConfigSource.Local)] public partial bool GradleUseMirror { get; set; }
+
+        /// <summary>
         /// 本地化配置。
         /// </summary>
         [ConfigGroup("Localization", ConfigSource.Local)] partial class LocalizationConfigGroup

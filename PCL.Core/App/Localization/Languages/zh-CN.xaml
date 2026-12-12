@@ -3671,6 +3671,8 @@
     <sys:String x:Key="Gradle.Setup.FullLog">保存完整构建日志</sys:String>
     <sys:String x:Key="Gradle.Setup.FullLog.ToolTip">开启后每次构建都会把完整的 stdout / stderr 输出保存到日志目录，便于排查失败原因；默认关闭，失败时只显示关键摘要。</sys:String>
     <sys:String x:Key="Gradle.Setup.OpenLog">打开日志目录</sys:String>
+    <sys:String x:Key="Gradle.Setup.Mirror">使用国内 Maven 镜像</sys:String>
+    <sys:String x:Key="Gradle.Setup.Mirror.ToolTip">部分国外 Maven 源（如 maven.neoforged.net）在国内无法访问，会让构建长时间卡住。开启后自动导入阿里云 / 华为云镜像，大幅提高首次构建成功率。建议保持开启。</sys:String>
     <sys:String x:Key="Gradle.Setup.Cache.Title">本地已下载的 Gradle</sys:String>
     <sys:String x:Key="Gradle.Setup.Cache.Empty">暂无已下载的 Gradle 版本，构建时会按需自动下载。</sys:String>
     <sys:String x:Key="Gradle.Setup.Cache.Delete">删除</sys:String>
