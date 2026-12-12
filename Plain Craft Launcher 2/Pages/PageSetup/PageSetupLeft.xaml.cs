@@ -328,8 +328,10 @@ public partial class PageSetupLeft
             }
             case FormMain.PageSubType.SetupGradle:
             {
-                // Gradle 构建设置页：状态全部来自配置，无需缓存实例
-                return new PageSetupGradle();
+                // 缓存实例：JDK 扫描结果和已下载列表保留，切页回来不用重扫
+                if (ModMain.frmSetupGradle is null)
+                    ModMain.frmSetupGradle = new PageSetupGradle();
+                return ModMain.frmSetupGradle;
             }
 
             default:
