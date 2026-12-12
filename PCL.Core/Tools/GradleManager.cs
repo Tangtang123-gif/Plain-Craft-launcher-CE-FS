@@ -31,28 +31,33 @@ public static class GradleManager
     /// <summary>UI 下拉框里可选的常用 Gradle 版本（由新到旧）。</summary>
     public static IReadOnlyList<string> CommonVersions { get; } =
     [
-        "8.12", "8.11.1", "8.10.2", "8.8", "8.6", "8.5", "8.4", "8.1.1",
-        "8.0.2", "7.6.4", "7.5.1", "7.4.2", "7.2", "6.9.4", "4.10.3"
+        "9.8.2", "9.2.1", "9.0.0", "8.14.3", "8.12.1", "8.10.2", "8.8",
+        "8.5", "8.4", "8.1.1", "7.6.4", "7.5.1", "7.4.2", "7.2", "6.9.4", "4.10.3"
     ];
 
     /// <summary>
     /// Minecraft 版本 ↔ Java / Gradle 对照表，用于帮用户快速确定该用哪个 Gradle。
+    /// 数据依据官方 MDK 模板（2026-12 核对）：NeoForge MDK 全系 wrapper 为 9.2.1，
+    /// Fabric 1.21 示例模组为 9.8.2，Forge 1.20.1（ForgeGradle 6）为 8.1.1 且不支持 Gradle 9。
     /// </summary>
     public static IReadOnlyList<McGradleMapping> VersionTable { get; } =
     [
-        new("1.21.4",       "21", "8.12",   "NeoForge 21.4"),
-        new("1.21.1",       "21", "8.10.2", "NeoForge 21.1"),
-        new("1.21",         "21", "8.8",    "NeoForge 21.0"),
-        new("1.20.6",       "21", "8.8",    "NeoForge 20.6"),
-        new("1.20.4",       "17", "8.6",    "NeoForge 20.4"),
-        new("1.20.2",       "17", "8.4",    "NeoForge 20.2"),
-        new("1.20.1",       "17", "8.1.1",  "Forge 47.x / Fabric"),
+        new("1.21.9",       "21", "9.2.1",  "NeoForge 21.9"),
+        new("1.21.8",       "21", "9.2.1",  "NeoForge 21.8"),
+        new("1.21.5",       "21", "9.2.1",  "NeoForge 21.5"),
+        new("1.21.4",       "21", "9.2.1",  "NeoForge 21.4"),
+        new("1.21.1",       "21", "9.2.1",  "NeoForge 21.1"),
+        new("1.21",         "21", "9.2.1",  "NeoForge 21.0"),
+        new("1.20.6",       "21", "9.2.1",  "NeoForge 20.6"),
+        new("1.20.4",       "17", "9.2.1",  "NeoForge 20.4"),
+        new("1.20.1",       "17", "8.1.1",  "Forge 47.x"),
         new("1.19.4",       "17", "7.6.4",  "Forge 45.x"),
         new("1.19.2",       "17", "7.5.1",  "Forge 43.x"),
         new("1.18.2",       "17", "7.4.2",  "Forge 40.x"),
         new("1.17.1",       "16", "7.2",    "Forge 37.x"),
         new("1.16.5",       "8",  "7.2",    "Forge 36.x"),
-        new("1.12.2",       "8",  "4.10.3", "Forge 14.x")
+        new("1.12.2",       "8",  "4.10.3", "Forge 14.x"),
+        new("Fabric 1.21+", "21", "9.8.2",  "Fabric Loom")
     ];
 
     /// <summary>Gradle 发行包缓存目录（位于可随时重新下载的共享本地数据目录下）。</summary>

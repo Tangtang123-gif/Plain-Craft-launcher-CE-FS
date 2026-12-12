@@ -48,7 +48,8 @@ public static class JavaDetector
     {
         if (string.IsNullOrWhiteSpace(gradleVersion) || !Version.TryParse(gradleVersion, out var v))
             return 23; // 未知 → 按当前最新 Gradle 的上限
-        return v >= new Version(8, 12) ? 23
+        return v >= new Version(9, 0) ? 25
+            : v >= new Version(8, 12) ? 23
             : v >= new Version(8, 10) ? 22
             : v >= new Version(8, 5) ? 21
             : v >= new Version(8, 2) ? 20
@@ -166,7 +167,12 @@ public static class JavaDetector
             if (preferred is not null && preferred.MajorVersion <= maxMajor) return preferred;
         }
 
-        return all.Where(j => j.MajorVersion <= maxMajor).MaxBy(j => j.MajorVersion);
+        var compatible = all.Where(j => j.MajorVersion <= maxMajor).ToList();
+
+        // 优先选 JDK 21：1.20.5+ 的 NeoForge / Fabric MDK 均以 Java 21 为编译目标，
+        // 用更新的 JDK 跑 Gradle 容易与模组插件产生兼容问题；没有 21 时再取兼容范围内最高版本。
+        return compatible.FirstOrDefault(j => j.MajorVersion == 21)
+               ?? compatible.MaxBy(j => j.MajorVersion);
     }
 
     /// <summary>
