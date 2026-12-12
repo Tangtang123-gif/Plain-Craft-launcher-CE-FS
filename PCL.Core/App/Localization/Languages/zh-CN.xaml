@@ -3617,6 +3617,8 @@
     <sys:String x:Key="Gradle.Build.Version.Installed">{0}（已下载）</sys:String>
     <sys:String x:Key="Gradle.Build.Window.SelectDir">请选择要构建的项目根目录</sys:String>
     <sys:String x:Key="Gradle.Build.BtnStart">开始构建</sys:String>
+    <sys:String x:Key="Gradle.Build.BtnCancel">取消构建</sys:String>
+    <sys:String x:Key="Gradle.Build.Cancelled">构建已取消。</sys:String>
     <sys:String x:Key="Gradle.Build.DirEmpty">请先选择项目目录！</sys:String>
     <sys:String x:Key="Gradle.Build.RTS">准备开始构建...</sys:String>
     <sys:String x:Key="Gradle.Build.LogTitle">构建日志</sys:String>

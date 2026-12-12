@@ -297,9 +297,9 @@ public static class GradleManager
         long received = 0;
         double lastReported = -1;
         int read;
-        while ((read = await httpStream.ReadAsync(buffer, ct)) > 0)
+        while ((read = await httpStream.ReadAsync(buffer, ct).ConfigureAwait(false)) > 0)
         {
-            await fileStream.WriteAsync(buffer.AsMemory(0, read), ct);
+            await fileStream.WriteAsync(buffer.AsMemory(0, read), ct).ConfigureAwait(false);
             received += read;
             // 有 Content-Length 报百分比，否则报已下载的 MB 数（Value 为负数表示“按 MB 显示”）
             double current = total > 0 ? received * 100d / total : -(received / 1024d / 1024d);
@@ -380,6 +380,12 @@ public static class GradleManager
             throw new GradleException("Gradle.Build.Err.StartFailed", ex.Message);
         }
 
+        // 取消时杀掉整个子进程树（gradle 会派生 java 子进程），否则构建无法真正中断
+        using var cancelRegistration = ct.Register(() =>
+        {
+            try { process.Kill(entireProcessTree: true); } catch { /* 进程可能已退出 */ }
+        });
+
         var errorText = new StringBuilder();
 
         // 两个流各起一个泵；按行切分后转发（构建输出量可能很大）
@@ -422,7 +428,7 @@ public static class GradleManager
         var stderrPump = Pump(process.StandardError, true);
 
         // 进程退出与两个流读取必须并行等待，否则缓冲区满会导致死锁
-        await Task.WhenAll(process.WaitForExitAsync(ct), stdoutPump, stderrPump);
+        await Task.WhenAll(process.WaitForExitAsync(ct), stdoutPump, stderrPump).ConfigureAwait(false);
 
         if (process.ExitCode == 0)
         {

@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
@@ -16,6 +17,9 @@ namespace PCL
 
         // 下拉框索引 0 固定是“自动”，其后依次对应 CommonVersions
         private const int AutoIndex = 0;
+
+        // 构建中的取消令牌；非 null 表示正在构建（再次点击按钮即取消）
+        private CancellationTokenSource? _buildCts;
 
         public PageDownloadGradleBuild()
         {
@@ -97,6 +101,13 @@ namespace PCL
 
         private async void BtnStartBuild_Click(object sender, MouseButtonEventArgs e)
         {
+            // 构建进行中再次点击 = 取消
+            if (_buildCts is not null)
+            {
+                _buildCts.Cancel();
+                return;
+            }
+
             string projectDir = TxtProjectDir.Text?.Trim() ?? "";
             if (string.IsNullOrEmpty(projectDir))
             {
@@ -106,8 +117,9 @@ namespace PCL
 
             string? version = _SelectedVersion();
 
-            // 切换 UI 到“运行中”状态
-            BtnStartBuild.IsEnabled = false;
+            // 切换 UI 到“运行中”状态：按钮保持可点击，方便中途取消
+            _buildCts = new CancellationTokenSource();
+            BtnStartBuild.Text = Lang.Text("Gradle.Build.BtnCancel");
             BarProgress.Visibility = Visibility.Visible;
             CardLog.Visibility = Visibility.Visible;
             TxtLog.Text = Lang.Text("Gradle.Build.RTS") + "\r\n";
@@ -123,7 +135,7 @@ namespace PCL
                             TxtLog.Text = TxtLog.Text[(TxtLog.Text.Length - LogCap / 2)..];
                         TxtLog.Text += FormatBuildProgress(progress) + "\r\n";
                     }));
-                });
+                }, _buildCts.Token);
 
                 if (success)
                 {
@@ -135,6 +147,10 @@ namespace PCL
                 {
                     ModMain.MyMsgBox(Lang.Text("Gradle.Build.Failed"), Lang.Text("Gradle.Build.Name"), isWarn: true);
                 }
+            }
+            catch (OperationCanceledException)
+            {
+                TxtLog.Text += Lang.Text("Gradle.Build.Cancelled") + "\r\n";
             }
             catch (GradleException gex)
             {
@@ -151,7 +167,9 @@ namespace PCL
             finally
             {
                 // await 之后 continuation 已由 SynchronizationContext 回到 UI 线程，直接更新即可
-                BtnStartBuild.IsEnabled = true;
+                _buildCts?.Dispose();
+                _buildCts = null;
+                BtnStartBuild.Text = Lang.Text("Gradle.Build.BtnStart");
                 BarProgress.Visibility = Visibility.Collapsed;
                 _RefreshVersionCombo(); // 构建过程中可能下载了新版本，刷新标记
             }
