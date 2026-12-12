@@ -148,8 +148,21 @@ public static class GradleManager
         {
             if (Directory.Exists(staging)) Directory.Delete(staging, true);
             await Task.Run(() => _ExtractZip(zipPath, staging, onProgress, ct), ct);
-            if (Directory.Exists(target)) Directory.Delete(target, true);
-            Directory.Move(staging, target);
+
+            // Gradle 发行包内自带一层 gradle-X/ 根目录，必须把它提到正式位置，
+            // 否则 bin/gradle.bat 会多套一层，导致“已安装”校验失败
+            string inner = Path.Combine(staging, $"gradle-{version}");
+            if (Directory.Exists(inner))
+            {
+                if (Directory.Exists(target)) Directory.Delete(target, true);
+                Directory.Move(inner, target);
+            }
+            else
+            {
+                // 兜底：结构不符合预期时整体移动
+                if (Directory.Exists(target)) Directory.Delete(target, true);
+                Directory.Move(staging, target);
+            }
         }
         finally
         {
@@ -202,8 +215,33 @@ public static class GradleManager
         else if (hasWrapper)
         {
             command = Path.Combine(projectDir, "gradlew.bat");
-            // 试着从 wrapper 配置读出实际要用的版本，好据此挑选兼容的 JDK
+            // 读出项目 wrapper 想要的实际版本
             effectiveVersion = _ReadWrapperVersion(projectDir);
+
+            // 优先用启动器自己的镜像下载同名版本，绕开项目 wrapper 里可能失效的下载地址。
+            // 常见情况：wrapper 指向的国内镜像缺少该版本（如阿里云缺 9.2.1）→ FileNotFoundException。
+            if (!string.IsNullOrWhiteSpace(effectiveVersion))
+            {
+                if (!IsInstalled(effectiveVersion))
+                {
+                    try
+                    {
+                        await EnsureInstalledAsync(effectiveVersion, onProgress, ct);
+                    }
+                    catch
+                    {
+                        // 下载失败就退回项目自带的 gradlew（它自己的镜像也许能通）
+                    }
+                }
+
+                string? cached = GetGradleExecutable(effectiveVersion);
+                if (cached is not null)
+                {
+                    command = cached;
+                    onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.WrapperBypass,
+                        version: effectiveVersion));
+                }
+            }
         }
         else
         {

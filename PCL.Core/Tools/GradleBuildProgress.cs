@@ -70,6 +70,9 @@ public enum GradleBuildProgressKind
     /// <summary>已为本次构建选定 JDK：Version 为 JDK 版本，Line 为安装路径。</summary>
     JavaSelected,
 
+    /// <summary>绕开项目 wrapper，改用启动器自备的同版本 Gradle：Version 为版本号。</summary>
+    WrapperBypass,
+
     /// <summary>找不到与目标 Gradle 版本兼容的 JDK，Value 为该 Gradle 支持的最高 JDK 主版本。</summary>
     NoCompatibleJava
 }

@@ -3653,6 +3653,7 @@
     <sys:String x:Key="Gradle.Build.Log.MissingScript">该项目目录下没有找到 build.gradle / settings.gradle，无法构建。</sys:String>
     <sys:String x:Key="Gradle.Build.Log.MissingGradle">项目里没有 gradlew，系统 PATH 中也没有 gradle。请在上方选择一个具体的 Gradle 版本，构建时会自动下载。</sys:String>
     <sys:String x:Key="Gradle.Build.Log.JavaSelected">已自动选用 JDK {0}（{1}）进行构建。</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.WrapperBypass">检测到项目 wrapper 指定 Gradle {0}，已改用启动器自备版本构建（避开项目内可能失效的下载地址）。</sys:String>
     <sys:String x:Key="Gradle.Build.Log.NoCompatibleJava">找不到与目标 Gradle 版本兼容的 JDK（该版本最高支持 JDK {0:F0}）。请安装合适的 JDK，或到「设置 → Gradle 构建」中手动指定。</sys:String>
 
     <!-- Gradle 构建设置页 -->

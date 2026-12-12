@@ -225,6 +225,8 @@ namespace PCL
                     return Lang.Text("Gradle.Build.Log.MissingGradle");
                 case GradleBuildProgressKind.JavaSelected:
                     return Lang.Text("Gradle.Build.Log.JavaSelected", progress.Version ?? "", progress.Line ?? "");
+                case GradleBuildProgressKind.WrapperBypass:
+                    return Lang.Text("Gradle.Build.Log.WrapperBypass", progress.Version ?? "");
                 case GradleBuildProgressKind.NoCompatibleJava:
                     return Lang.Text("Gradle.Build.Log.NoCompatibleJava", progress.Value);
                 default:
