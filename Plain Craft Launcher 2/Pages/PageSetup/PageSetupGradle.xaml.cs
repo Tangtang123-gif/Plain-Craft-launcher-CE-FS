@@ -24,6 +24,32 @@ namespace PCL
             _isLoad = true;
             ComboDefault.SelectedIndex = _IndexOfVersion(Config.Preference.GradleDefaultVersion);
             _isLoad = false;
+            CheckFullLog.SetChecked(Config.Preference.GradleFullLog, false);
+        }
+
+        // 完整日志开关 → 写回配置
+        private void CheckFullLog_OnChange(object sender, bool user)
+        {
+            if (!user) return;
+            Config.Preference.GradleFullLog = CheckFullLog.Checked == true;
+        }
+
+        // 打开构建日志目录
+        private void BtnOpenLog_Click(object sender, MouseButtonEventArgs e)
+        {
+            try
+            {
+                string logDir = Path.Combine(Paths.Data, "GradleBuildLogs");
+                Directory.CreateDirectory(logDir);
+                var psi = new ProcessStartInfo("explorer.exe") { UseShellExecute = true };
+                psi.ArgumentList.Add(logDir);
+                using var explorer = Process.Start(psi);
+            }
+            catch (Exception ex)
+            {
+                ModMain.MyMsgBox(Lang.Text("Gradle.Setup.Cache.Delete.Failed", ex.Message),
+                    Lang.Text("Gradle.Setup.Cache.Title"), isWarn: true);
+            }
         }
 
         /// <summary>JDK 下拉框索引 0 固定是“自动”。</summary>

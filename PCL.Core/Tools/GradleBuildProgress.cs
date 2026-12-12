@@ -76,6 +76,12 @@ public enum GradleBuildProgressKind
     /// <summary>长时间无输出时的心跳提示，Value 为已等待秒数。</summary>
     Heartbeat,
 
+    /// <summary>完整构建日志已保存到文件，Line 为文件路径。</summary>
+    FullLogSaved,
+
+    /// <summary>构建超时（静默超过阈值被停止），与普通构建失败区分。</summary>
+    BuildTimeout,
+
     /// <summary>找不到与目标 Gradle 版本兼容的 JDK，Value 为该 Gradle 支持的最高 JDK 主版本。</summary>
     NoCompatibleJava
 }

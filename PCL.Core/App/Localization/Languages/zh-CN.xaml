@@ -3656,6 +3656,8 @@
     <sys:String x:Key="Gradle.Build.Log.JavaSelected">已自动选用 JDK {0}（{1}）进行构建。</sys:String>
     <sys:String x:Key="Gradle.Build.Log.WrapperBypass">检测到项目 wrapper 指定 Gradle {0}，已改用启动器自备版本构建（避开项目内可能失效的下载地址）。</sys:String>
     <sys:String x:Key="Gradle.Build.Log.Heartbeat">仍在构建中…（已等待 {0:F0} 秒；首次构建需要下载依赖，请耐心等待。长时间无进展可点「取消构建」）</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.FullLogSaved">完整构建日志已保存：{0}</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.BuildTimeout">构建超时：长时间没有任何输出（可能是网络卡死），已自动停止。可在设置中开启完整日志后重试以排查。</sys:String>
     <sys:String x:Key="Gradle.Build.Log.NoCompatibleJava">找不到与目标 Gradle 版本兼容的 JDK（该版本最高支持 JDK {0:F0}）。请安装合适的 JDK，或到「设置 → Gradle 构建」中手动指定。</sys:String>
 
     <!-- Gradle 构建设置页 -->
@@ -3666,6 +3668,9 @@
     <sys:String x:Key="Gradle.Setup.JavaHome.ToolTip">Gradle 构建优先读取 JAVA_HOME。若系统 JAVA_HOME 指向过新的 JDK（如 JDK 25），Gradle 可能直接失败；保持“自动”即可由启动器挑选兼容版本。</sys:String>
     <sys:String x:Key="Gradle.Setup.JavaHome.Auto">自动（按 Gradle 版本挑选兼容的 JDK）</sys:String>
     <sys:String x:Key="Gradle.Setup.JavaHome.Item">JDK {0}　{1}</sys:String>
+    <sys:String x:Key="Gradle.Setup.FullLog">保存完整构建日志</sys:String>
+    <sys:String x:Key="Gradle.Setup.FullLog.ToolTip">开启后每次构建都会把完整的 stdout / stderr 输出保存到日志目录，便于排查失败原因；默认关闭，失败时只显示关键摘要。</sys:String>
+    <sys:String x:Key="Gradle.Setup.OpenLog">打开日志目录</sys:String>
     <sys:String x:Key="Gradle.Setup.Cache.Title">本地已下载的 Gradle</sys:String>
     <sys:String x:Key="Gradle.Setup.Cache.Empty">暂无已下载的 Gradle 版本，构建时会按需自动下载。</sys:String>
     <sys:String x:Key="Gradle.Setup.Cache.Delete">删除</sys:String>

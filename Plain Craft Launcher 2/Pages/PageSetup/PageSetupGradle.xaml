@@ -18,6 +18,8 @@
                         <RowDefinition Height="28" />
                         <RowDefinition Height="9" />
                         <RowDefinition Height="28" />
+                        <RowDefinition Height="14" />
+                        <RowDefinition Height="26" />
                         <RowDefinition Height="12" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
@@ -33,7 +35,12 @@
                                       ToolTip="{DynamicResource Gradle.Setup.JavaHome.ToolTip}"
                                       SelectionChanged="ComboJava_OnSelectionChanged" />
 
-                    <TextBlock Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" TextWrapping="Wrap" Opacity="0.6"
+                    <local:MyCheckBox x:Name="CheckFullLog" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"
+                                      Text="{DynamicResource Gradle.Setup.FullLog}"
+                                      ToolTip="{DynamicResource Gradle.Setup.FullLog.ToolTip}"
+                                      Change="CheckFullLog_OnChange" />
+
+                    <TextBlock Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" TextWrapping="Wrap" Opacity="0.6"
                                Text="{DynamicResource Gradle.Setup.Desc}" />
                 </Grid>
             </local:MyCard>
@@ -69,7 +76,10 @@
                                         Margin="0,0,15,0" Click="BtnOpenCache_Click" />
                         <local:MyButton x:Name="BtnRefreshCache" MinWidth="100" Padding="13,0"
                                         Text="{DynamicResource Gradle.Setup.Cache.Refresh}"
-                                        Click="BtnRefreshCache_Click" />
+                                        Margin="0,0,15,0" Click="BtnRefreshCache_Click" />
+                        <local:MyButton x:Name="BtnOpenLog" MinWidth="140" Padding="13,0"
+                                        Text="{DynamicResource Gradle.Setup.OpenLog}"
+                                        Click="BtnOpenLog_Click" />
                     </WrapPanel>
                 </StackPanel>
             </local:MyCard>

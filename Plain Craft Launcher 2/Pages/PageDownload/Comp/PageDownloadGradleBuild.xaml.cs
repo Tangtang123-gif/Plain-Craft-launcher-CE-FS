@@ -234,6 +234,10 @@ namespace PCL
                     return Lang.Text("Gradle.Build.Log.WrapperBypass", progress.Version ?? "");
                 case GradleBuildProgressKind.Heartbeat:
                     return Lang.Text("Gradle.Build.Log.Heartbeat", progress.Value);
+                case GradleBuildProgressKind.FullLogSaved:
+                    return Lang.Text("Gradle.Build.Log.FullLogSaved", progress.Line ?? "");
+                case GradleBuildProgressKind.BuildTimeout:
+                    return Lang.Text("Gradle.Build.Log.BuildTimeout");
                 case GradleBuildProgressKind.NoCompatibleJava:
                     return Lang.Text("Gradle.Build.Log.NoCompatibleJava", progress.Value);
                 default:

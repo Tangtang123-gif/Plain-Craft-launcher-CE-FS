@@ -244,6 +244,11 @@ public static partial class Config
         [ConfigItem<string>("GradleJavaHome", "", ConfigSource.Local)] public partial string GradleJavaHome { get; set; }
 
         /// <summary>
+        /// 保存 Gradle 构建的完整日志到文件（默认关闭，失败时仅显示摘要）。
+        /// </summary>
+        [ConfigItem<bool>("GradleFullLog", false, ConfigSource.Local)] public partial bool GradleFullLog { get; set; }
+
+        /// <summary>
         /// 本地化配置。
         /// </summary>
         [ConfigGroup("Localization", ConfigSource.Local)] partial class LocalizationConfigGroup

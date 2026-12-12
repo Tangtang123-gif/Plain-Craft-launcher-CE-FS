@@ -409,9 +409,9 @@ public static class GradleManager
         // cmd /c "<gradle 命令>" -D超时参数 build --console=plain --stacktrace
         psi.ArgumentList.Add("/c");
         psi.ArgumentList.Add(command);
-        // 网络不稳时让 Gradle 的 HTTP 连接快速超时重试，而不是长时间干等（国内访问部分 Maven 源常见）
-        psi.ArgumentList.Add("-Dorg.gradle.internal.http.connectionTimeout=15000");
-        psi.ArgumentList.Add("-Dorg.gradle.internal.http.socketTimeout=60000");
+        // 网络慢时给足时间：连接 30s、读 5min，避免首次构建下载依赖被误判失败
+        psi.ArgumentList.Add("-Dorg.gradle.internal.http.connectionTimeout=30000");
+        psi.ArgumentList.Add("-Dorg.gradle.internal.http.socketTimeout=300000");
         psi.ArgumentList.Add("build");
         psi.ArgumentList.Add("--console=plain");
         psi.ArgumentList.Add("--stacktrace");
@@ -432,14 +432,25 @@ public static class GradleManager
             try { process.Kill(entireProcessTree: true); } catch { /* 进程可能已退出 */ }
         });
 
-        var errorText = new StringBuilder();
-        long lastOutputTicks = DateTime.UtcNow.Ticks; // 最近一次收到输出的时间（心跳用）
+        const int logCap = 4 * 1024 * 1024; // 单个流最多保留 4MB，防止内存失控
+        var stdoutLog = new StringBuilder();
+        var stderrLog = new StringBuilder();
+        long lastOutputTicks = DateTime.UtcNow.Ticks; // 最近一次收到输出的时间（心跳/超时用）
 
-        // 两个流各起一个泵；按行切分后转发（构建输出量可能很大）
+        // 两个流各起一个泵：stdout 与 stderr 分开收集（Gradle 的报错多数走 stderr，只收 stdout 会漏）
         Task Pump(StreamReader reader, bool isError) => Task.Run(async () =>
         {
+            var target = isError ? stderrLog : stdoutLog;
             var buffer = new char[512];
             var line = new StringBuilder();
+            void Flush()
+            {
+                if (line.Length == 0) return;
+                string text = line.ToString();
+                if (target.Length < logCap) target.AppendLine(text);
+                onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.Output, line: text));
+                line.Clear();
+            }
             while (true)
             {
                 int read = await reader.ReadAsync(buffer, ct);
@@ -448,36 +459,22 @@ public static class GradleManager
                 for (int i = 0; i < read; i++)
                 {
                     char c = buffer[i];
-                    if (c == '\r' || c == '\n')
-                    {
-                        if (line.Length > 0)
-                        {
-                            string text = line.ToString();
-                            if (isError) errorText.AppendLine(text);
-                            onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.Output, line: text));
-                            line.Clear();
-                        }
-                    }
-                    else
-                    {
-                        line.Append(c);
-                    }
+                    if (c == '\r' || c == '\n') Flush();
+                    else line.Append(c);
                 }
             }
-            if (line.Length > 0)
-            {
-                string text = line.ToString();
-                if (isError) errorText.AppendLine(text);
-                onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.Output, line: text));
-            }
+            Flush();
         }, ct);
 
         var stdoutPump = Pump(process.StandardOutput, false);
         var stderrPump = Pump(process.StandardError, true);
 
-        // 心跳：长时间无输出时（如下载依赖、反编译阶段）定期告知界面“还在跑”，避免看起来像卡死
+        // 心跳 + 静默超时：长时间无输出（如下载依赖、反编译）时定期提示；
+        // 超过 15 分钟没有任何输出则判定为“构建超时”（与普通构建失败区分开）并停止
+        const int silenceTimeoutSeconds = 15 * 60;
         var buildStart = DateTime.UtcNow;
         var lastHeartbeat = DateTime.MinValue;
+        var timedOut = false;
         using var heartbeatCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
         var heartbeat = Task.Run(async () =>
         {
@@ -489,6 +486,12 @@ public static class GradleManager
                     if (process.HasExited) break;
                     var now = DateTime.UtcNow;
                     var silence = now - new DateTime(Interlocked.Read(ref lastOutputTicks));
+                    if (silence.TotalSeconds >= silenceTimeoutSeconds)
+                    {
+                        timedOut = true;
+                        try { process.Kill(entireProcessTree: true); } catch { /* 进程可能已退出 */ }
+                        break;
+                    }
                     if (silence.TotalSeconds < 15) continue;
                     if ((now - lastHeartbeat).TotalSeconds < 15) continue;
                     lastHeartbeat = now;
@@ -508,22 +511,113 @@ public static class GradleManager
         heartbeatCts.Cancel();
         try { await heartbeat.ConfigureAwait(false); } catch (OperationCanceledException) { /* 忽略 */ }
 
+        string stdoutText = stdoutLog.ToString();
+        string stderrText = stderrLog.ToString();
+
+        // 完整日志落盘（设置里手动开启；默认关闭，仅保留失败摘要）
+        if (Config.Preference.GradleFullLog)
+        {
+            try
+            {
+                string logDir = Path.Combine(Paths.Data, "GradleBuildLogs");
+                Directory.CreateDirectory(logDir);
+                string logPath = Path.Combine(logDir, $"gradle-build-{DateTime.Now:yyyyMMdd-HHmmss}.log");
+                var full = new StringBuilder();
+                full.AppendLine($"[Gradle 构建日志] {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+                full.AppendLine($"[项目] {projectDir}");
+                full.AppendLine($"[命令] {command}");
+                full.AppendLine($"[JDK] {javaHome}");
+                full.AppendLine($"[结果] {(timedOut ? "超时终止" : "退出码 " + process.ExitCode)}");
+                full.AppendLine();
+                full.AppendLine("========== STDOUT ==========");
+                full.AppendLine(stdoutText);
+                full.AppendLine();
+                full.AppendLine("========== STDERR ==========");
+                full.AppendLine(stderrText);
+                File.WriteAllText(logPath, full.ToString(), Encoding.UTF8);
+                onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.FullLogSaved, line: logPath));
+            }
+            catch
+            {
+                // 写日志失败不影响构建结果
+            }
+        }
+
+        if (timedOut)
+        {
+            onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.BuildTimeout));
+            return false;
+        }
+
         if (process.ExitCode == 0)
         {
             onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.BuildSuccess));
             return true;
         }
 
-        string raw = errorText.ToString();
-        string summary = string.Join(Environment.NewLine, raw
+        string summary = _ExtractFailureSummary(stdoutText, stderrText);
+        onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.BuildFailed, line: summary));
+        return false;
+    }
+
+    /// <summary>
+    /// 从构建输出中提取真正的失败原因：优先截取 "What went wrong" 段（含首条 Caused by），
+    /// 而不是按行数取调用栈尾巴——真正的根因往往在中间。
+    /// </summary>
+    private static string _ExtractFailureSummary(string stdoutText, string stderrText)
+    {
+        var lines = (stdoutText + "\n" + stderrText)
             .Replace("\r", "\n")
             .Split('\n')
-            .Select(l => l.Trim())
-            .Where(l => l.Length > 0 && !l.StartsWith("> Task", StringComparison.OrdinalIgnoreCase))
-            .TakeLast(12));
-        onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.BuildFailed,
-            line: summary.Length > 0 ? summary : raw.Trim()));
-        return false;
+            .Select(l => l.TrimEnd())
+            .Where(l => l.Length > 0)
+            .ToList();
+        if (lines.Count == 0) return "";
+
+        static string Join(IEnumerable<string> src) => string.Join(Environment.NewLine, src);
+
+        // 1) 关键词截取：* What went wrong: …… 直到 * Try: / BUILD FAILED
+        int start = lines.FindIndex(l => l.Contains("What went wrong", StringComparison.OrdinalIgnoreCase));
+        if (start >= 0)
+        {
+            int end = lines.FindIndex(start + 1, l =>
+                l.Contains("BUILD FAILED", StringComparison.OrdinalIgnoreCase) ||
+                l.TrimStart().StartsWith("* Try:", StringComparison.OrdinalIgnoreCase));
+            if (end < 0) end = Math.Min(lines.Count, start + 40);
+
+            var block = lines.Skip(start).Take(end - start).ToList();
+
+            // 首条 Caused by 若不在截取段内，单独补上（连同后续几行调用信息）
+            if (!block.Any(l => l.Contains("Caused by:", StringComparison.OrdinalIgnoreCase)))
+            {
+                int caused = lines.FindIndex(l => l.Contains("Caused by:", StringComparison.OrdinalIgnoreCase));
+                if (caused >= 0)
+                {
+                    block.Add("");
+                    block.AddRange(lines.Skip(caused).Take(8));
+                }
+            }
+
+            return _TruncateSummary(Join(block));
+        }
+
+        // 2) 没有 What went wrong 时：关键行（FAILURE / Caused by / Exception / error）+ 清洗后的尾部
+        var picked = lines.Where(l =>
+                l.StartsWith("FAILURE:", StringComparison.OrdinalIgnoreCase) ||
+                l.Contains("Caused by:", StringComparison.OrdinalIgnoreCase) ||
+                l.Contains("Exception", StringComparison.OrdinalIgnoreCase) ||
+                l.Contains("error:", StringComparison.OrdinalIgnoreCase))
+            .Take(12);
+        var tail = lines.Where(l => !l.StartsWith("> Task", StringComparison.OrdinalIgnoreCase)).TakeLast(8);
+        return _TruncateSummary(Join(picked.Concat(new[] { "" }).Concat(tail)));
+    }
+
+    private static string _TruncateSummary(string text)
+    {
+        const int maxLength = 4000;
+        return text.Length <= maxLength
+            ? text
+            : text[..maxLength] + Environment.NewLine + "……（摘要过长已截断，可在设置中开启完整日志）";
     }
 
     #endregion
