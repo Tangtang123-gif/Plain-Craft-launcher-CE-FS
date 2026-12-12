@@ -39,6 +39,9 @@ public static class GradleManager
     /// Minecraft 版本 ↔ Java / Gradle 对照表，用于帮用户快速确定该用哪个 Gradle。
     /// 数据依据官方 MDK 模板（2026-12 核对）：NeoForge MDK 全系 wrapper 为 9.2.1，
     /// Fabric 1.21 示例模组为 9.8.2，Forge 1.20.1（ForgeGradle 6）为 8.1.1 且不支持 Gradle 9。
+    /// 另注意：NeoGradle 是已被淘汰的旧构建体系（NeoForge 官方已转向 ModDevGradle），
+    /// 其依赖只存在于 maven.neoforged.net，国内网络常无法访问，遇到 NeoGradle 7.x 项目
+    /// （gradle.properties 里出现 neogradle_version）构建卡死/失败属于正常现象，建议迁移到 ModDevGradle。
     /// </summary>
     public static IReadOnlyList<McGradleMapping> VersionTable { get; } =
     [
@@ -47,6 +50,7 @@ public static class GradleManager
         new("1.21.5",       "21", "9.2.1",  "NeoForge 21.5"),
         new("1.21.4",       "21", "9.2.1",  "NeoForge 21.4"),
         new("1.21.1",       "21", "9.2.1",  "NeoForge 21.1"),
+        new("NeoGradle 7",  "21", "8.8",    "旧体系（已淘汰，建议迁移 ModDevGradle）"),
         new("1.21",         "21", "9.2.1",  "NeoForge 21.0"),
         new("1.20.6",       "21", "9.2.1",  "NeoForge 20.6"),
         new("1.20.4",       "17", "9.2.1",  "NeoForge 20.4"),
