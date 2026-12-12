@@ -299,13 +299,16 @@
                 </local:MyListItem.Buttons>
             </local:MyListItem>
 
+            <!-- 开发者工具分组：Git 克隆 / Gradle 构建等处理代码仓库的功能，不属于安装包 -->
+            <TextBlock Text="{DynamicResource Download.Left.DevTools}" Margin="13,10,5,4" Opacity="0.6" FontSize="12" />
+
             <!-- 下面这是你添加的 Git 克隆菜单项 -->
             <local:MyListItem x:Name="ItemGitClone" Type="RadioBox" IsScaleAnimationEnabled="False" Tag="99"
                               Check="PageCheck"
                               MinPaddingRight="35" Height="36" VerticalAlignment="Top"
                               Title="{DynamicResource Setup.GitClone.Title}"
                               LogoScale="1.0"
-                              SvgIcon="lucide/package">
+                              SvgIcon="lucide/git-branch">
                 <local:MyListItem.Buttons>
                     <x:Array Type="{x:Type local:MyIconButton}">
                         <local:MyIconButton Tag="99" ToolTip="{DynamicResource Common.Action.Refresh}"
