@@ -1,0 +1,470 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.IO.Compression;
+using System.Linq;
+using System.Net.Http;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Text.RegularExpressions;
+using PCL.Core.App;
+using PCL.Core.App.Localization;
+using PCL.Core.IO;
+using PCL.Core.IO.Net.Http;
+
+namespace PCL.Core.Tools;
+
+/// <summary>
+/// Gradle 构建支持：版本对照表、发行包按需下载、以及执行 mod 项目构建。
+/// 说明：本类不返回本地化文本，只通过 <see cref="GradleBuildProgress"/> 上报结构化进度，
+/// 由 UI 层在 UI 线程完成格式化（后台线程不能访问 WPF 资源字典）。
+/// </summary>
+public static class GradleManager
+{
+    /// <summary>腾讯云镜像（国内快），失败时回退官方源。</summary>
+    private const string TencentMirror = "https://mirrors.cloud.tencent.com/gradle";
+
+    private const string OfficialSource = "https://services.gradle.org/distributions";
+
+    /// <summary>UI 下拉框里可选的常用 Gradle 版本（由新到旧）。</summary>
+    public static IReadOnlyList<string> CommonVersions { get; } =
+    [
+        "8.12", "8.11.1", "8.10.2", "8.8", "8.6", "8.5", "8.4", "8.1.1",
+        "8.0.2", "7.6.4", "7.5.1", "7.4.2", "7.2", "6.9.4", "4.10.3"
+    ];
+
+    /// <summary>
+    /// Minecraft 版本 ↔ Java / Gradle 对照表，用于帮用户快速确定该用哪个 Gradle。
+    /// </summary>
+    public static IReadOnlyList<McGradleMapping> VersionTable { get; } =
+    [
+        new("1.21.4",       "21", "8.12",   "NeoForge 21.4"),
+        new("1.21.1",       "21", "8.10.2", "NeoForge 21.1"),
+        new("1.21",         "21", "8.8",    "NeoForge 21.0"),
+        new("1.20.6",       "21", "8.8",    "NeoForge 20.6"),
+        new("1.20.4",       "17", "8.6",    "NeoForge 20.4"),
+        new("1.20.2",       "17", "8.4",    "NeoForge 20.2"),
+        new("1.20.1",       "17", "8.1.1",  "Forge 47.x / Fabric"),
+        new("1.19.4",       "17", "7.6.4",  "Forge 45.x"),
+        new("1.19.2",       "17", "7.5.1",  "Forge 43.x"),
+        new("1.18.2",       "17", "7.4.2",  "Forge 40.x"),
+        new("1.17.1",       "16", "7.2",    "Forge 37.x"),
+        new("1.16.5",       "8",  "7.2",    "Forge 36.x"),
+        new("1.12.2",       "8",  "4.10.3", "Forge 14.x")
+    ];
+
+    /// <summary>Gradle 发行包缓存目录（位于可随时重新下载的共享本地数据目录下）。</summary>
+    public static string GradleHome => Path.Combine(Paths.SharedLocalData, "GradleCache");
+
+    /// <summary>指定版本的解压目录。</summary>
+    public static string GetVersionDirectory(string version) =>
+        Path.Combine(GradleHome, $"gradle-{version}");
+
+    /// <summary>该版本是否已下载并解压完成。</summary>
+    public static bool IsInstalled(string version) => GetGradleExecutable(version) is not null;
+
+    /// <summary>已下载的版本列表。</summary>
+    public static IReadOnlyList<string> GetInstalledVersions()
+    {
+        try
+        {
+            if (!Directory.Exists(GradleHome)) return [];
+            return Directory.EnumerateDirectories(GradleHome, "gradle-*")
+                .Select(d => Path.GetFileName(d)["gradle-".Length..])
+                .OrderByDescending(v => Version.TryParse(v, out var ver) ? ver : new Version(0, 0))
+                .ToList();
+        }
+        catch
+        {
+            return [];
+        }
+    }
+
+    /// <summary>
+    /// 取得该版本可执行的 gradle 启动脚本路径（Windows 为 gradle.bat），未安装则返回 null。
+    /// </summary>
+    public static string? GetGradleExecutable(string version)
+    {
+        try
+        {
+            string bat = Path.Combine(GetVersionDirectory(version), "bin", "gradle.bat");
+            return File.Exists(bat) ? bat : null;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// 按需安装指定 Gradle 版本：已安装直接返回，否则下载 + 解压。失败抛异常。
+    /// </summary>
+    public static async Task EnsureInstalledAsync(string version,
+        Action<GradleBuildProgress>? onProgress = null, CancellationToken ct = default)
+    {
+        if (IsInstalled(version)) return;
+
+        Directory.CreateDirectory(GradleHome);
+        string zipPath = Path.Combine(GradleHome, $"gradle-{version}-bin.zip");
+        string fileName = $"gradle-{version}-bin.zip";
+
+        onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.DownloadStart, version: version));
+
+        // 腾讯镜像优先，失败回退官方源
+        var sources = new[] { $"{TencentMirror}/{fileName}", $"{OfficialSource}/{fileName}" };
+        Exception? lastError = null;
+        foreach (var url in sources)
+        {
+            try
+            {
+                await _DownloadAsync(url, zipPath, onProgress, ct);
+                lastError = null;
+                break;
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                lastError = ex;
+            }
+        }
+
+        if (lastError is not null)
+        {
+            try { if (File.Exists(zipPath)) File.Delete(zipPath); } catch { /* 忽略 */ }
+            throw new GradleException("Gradle.Build.Err.Download", lastError.Message);
+        }
+
+        onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.DownloadDone, version: version));
+
+        // 解压到临时目录再改名，避免中断留下半个可用目录被当成已安装
+        string target = GetVersionDirectory(version);
+        string staging = target + ".tmp";
+        try
+        {
+            if (Directory.Exists(staging)) Directory.Delete(staging, true);
+            await Task.Run(() => _ExtractZip(zipPath, staging, onProgress, ct), ct);
+            if (Directory.Exists(target)) Directory.Delete(target, true);
+            Directory.Move(staging, target);
+        }
+        finally
+        {
+            if (Directory.Exists(staging)) { try { Directory.Delete(staging, true); } catch { /* 忽略 */ } }
+            try { if (File.Exists(zipPath)) File.Delete(zipPath); } catch { /* 忽略 */ }
+        }
+
+        if (!IsInstalled(version))
+            throw new GradleException("Gradle.Build.Err.ExtractNoBat", target);
+    }
+
+    /// <summary>
+    /// 在指定项目目录执行 Gradle 构建。
+    /// </summary>
+    /// <param name="projectDir">项目根目录（含 build.gradle / settings.gradle）。</param>
+    /// <param name="gradleVersion">
+    /// 指定使用的 Gradle 版本；传 null 表示“自动”：优先项目自带的 gradlew，其次是系统 PATH 中的 gradle。
+    /// </param>
+    /// <param name="onProgress">结构化进度回调（可能在后台线程触发）。</param>
+    /// <returns>构建是否成功。</returns>
+    public static async Task<bool> BuildAsync(string projectDir, string? gradleVersion,
+        Action<GradleBuildProgress>? onProgress = null, CancellationToken ct = default)
+    {
+        // 1. 基本校验
+        if (!Directory.Exists(projectDir))
+            throw new DirectoryNotFoundException(projectDir);
+
+        bool hasWrapper = File.Exists(Path.Combine(projectDir, "gradlew.bat")) ||
+                          File.Exists(Path.Combine(projectDir, "gradlew"));
+        bool hasScript = File.Exists(Path.Combine(projectDir, "build.gradle")) ||
+                         File.Exists(Path.Combine(projectDir, "build.gradle.kts")) ||
+                         File.Exists(Path.Combine(projectDir, "settings.gradle")) ||
+                         File.Exists(Path.Combine(projectDir, "settings.gradle.kts"));
+        if (!hasScript)
+        {
+            onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.MissingBuildScript));
+            return false;
+        }
+
+        // 2. 决定用哪个 gradle 命令
+        string command;
+        string? effectiveVersion = gradleVersion;
+        if (!string.IsNullOrWhiteSpace(gradleVersion))
+        {
+            // 用户指定了版本：确保已安装，然后用缓存里的那份
+            await EnsureInstalledAsync(gradleVersion, onProgress, ct);
+            command = GetGradleExecutable(gradleVersion)
+                      ?? throw new GradleException("Gradle.Build.Err.NoExecutable", gradleVersion);
+        }
+        else if (hasWrapper)
+        {
+            command = Path.Combine(projectDir, "gradlew.bat");
+            // 试着从 wrapper 配置读出实际要用的版本，好据此挑选兼容的 JDK
+            effectiveVersion = _ReadWrapperVersion(projectDir);
+        }
+        else
+        {
+            // 自动模式且项目没有 wrapper：必须依赖系统 PATH 里的 gradle
+            if (!_HasSystemGradle())
+            {
+                onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.MissingGradle));
+                return false;
+            }
+
+            command = "gradle";
+        }
+
+        // 3. 挑选与目标 Gradle 兼容的 JDK
+        //    Gradle 构建时优先读 JAVA_HOME，若它指向过新的 JDK（如 Gradle 8.12 + JDK 25），
+        //    会以 "Unsupported class file major version" 这类晦涩错误失败，所以这里主动选一个兼容的
+        var java = await JavaDetector.SelectCompatibleAsync(effectiveVersion, Config.Preference.GradleJavaHome);
+        if (java is null)
+        {
+            onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.NoCompatibleJava,
+                value: JavaDetector.GetMaxJavaMajor(effectiveVersion)));
+            return false;
+        }
+
+        onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.JavaSelected,
+            line: java.Home, version: java.FullVersion ?? java.MajorVersion.ToString()));
+
+        onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.BuildStart, line: command));
+        return await _RunBuildAsync(projectDir, command, java.Home, onProgress, ct);
+    }
+
+    #region 内部实现
+
+    /// <summary>从项目 wrapper 配置里读出它实际使用的 Gradle 版本（读不到返回 null）。</summary>
+    private static string? _ReadWrapperVersion(string projectDir)
+    {
+        try
+        {
+            string prop = Path.Combine(projectDir, "gradle", "wrapper", "gradle-wrapper.properties");
+            if (!File.Exists(prop)) return null;
+            foreach (var line in File.ReadAllLines(prop))
+            {
+                // 形如 distributionUrl=...gradle-8.5-bin.zip
+                var match = Regex.Match(line, @"gradle-(\d+(?:\.\d+)+)-(?:bin|all)\.zip", RegexOptions.IgnoreCase);
+                if (match.Success) return match.Groups[1].Value;
+            }
+        }
+        catch
+        {
+            // 解析失败不影响构建
+        }
+
+        return null;
+    }
+
+    /// <summary>系统 PATH 中是否存在 gradle 启动脚本。</summary>
+    private static bool _HasSystemGradle()
+    {
+        try
+        {
+            var pathVar = Environment.GetEnvironmentVariable("PATH") ?? "";
+            foreach (var dir in pathVar.Split(Path.PathSeparator))
+            {
+                if (string.IsNullOrWhiteSpace(dir)) continue;
+                if (File.Exists(Path.Combine(dir, "gradle.bat")) || File.Exists(Path.Combine(dir, "gradle.cmd")))
+                    return true;
+            }
+        }
+        catch
+        {
+            // 忽略
+        }
+
+        return false;
+    }
+
+    private static async Task _DownloadAsync(string url, string destPath,
+        Action<GradleBuildProgress>? onProgress, CancellationToken ct)
+    {
+        // 必须用 ResponseHeadersRead：Gradle 发行包有上百 MB，
+        // 默认的 ResponseContentRead 会先把整个响应缓冲进内存才返回，既慢又可能撑爆内存
+        using var response = await HttpRequest.Create(url)
+            .SendAsync(httpCompletionOption: HttpCompletionOption.ResponseHeadersRead, cancellationToken: ct);
+        response.EnsureSuccessStatusCode();
+
+        long total = response.Content.Headers.ContentLength ?? -1;
+        await using var httpStream = await response.Content.ReadAsStreamAsync(ct);
+        await using var fileStream = File.Create(destPath);
+
+        var buffer = new byte[81920];
+        long received = 0;
+        double lastReported = -1;
+        int read;
+        while ((read = await httpStream.ReadAsync(buffer, ct)) > 0)
+        {
+            await fileStream.WriteAsync(buffer.AsMemory(0, read), ct);
+            received += read;
+            // 有 Content-Length 报百分比，否则报已下载的 MB 数（Value 为负数表示“按 MB 显示”）
+            double current = total > 0 ? received * 100d / total : -(received / 1024d / 1024d);
+            // 节流：变化不足 1 才跳过，避免百 MB 下载刷屏并拖慢 UI
+            if (lastReported >= 0 && Math.Abs(current - lastReported) < 1) continue;
+            lastReported = current;
+            onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.Download, current));
+        }
+    }
+
+    private static void _ExtractZip(string zipPath, string destDir,
+        Action<GradleBuildProgress>? onProgress, CancellationToken ct)
+    {
+        Directory.CreateDirectory(destDir);
+        string destRoot = Path.GetFullPath(destDir);
+        using var archive = ZipFile.OpenRead(zipPath);
+        int total = archive.Entries.Count;
+        for (int i = 0; i < total; i++)
+        {
+            ct.ThrowIfCancellationRequested();
+            var entry = archive.Entries[i];
+            if (string.IsNullOrEmpty(entry.Name)) continue; // 目录项，解压文件时会自动建
+
+            // zip-slip 防护：确保解压目标仍在目标目录内（带分隔符比较，防止 ..xxx 落到同前缀兄弟目录）
+            string destPath = Path.GetFullPath(Path.Combine(destRoot, entry.FullName));
+            if (!destPath.StartsWith(destRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            string? parentDir = Path.GetDirectoryName(destPath);
+            if (parentDir is null) continue;
+            Directory.CreateDirectory(parentDir);
+            entry.ExtractToFile(destPath, true);
+
+            if (total > 0 && i % 40 == 0)
+                onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.Extract,
+                    i * 100d / total));
+        }
+
+        onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.Extract, 100d));
+        onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.ExtractDone));
+    }
+
+    private static async Task<bool> _RunBuildAsync(string projectDir, string command, string javaHome,
+        Action<GradleBuildProgress>? onProgress, CancellationToken ct)
+    {
+        var psi = new ProcessStartInfo("cmd.exe")
+        {
+            WorkingDirectory = projectDir,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            WindowStyle = ProcessWindowStyle.Hidden,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            StandardOutputEncoding = Encoding.UTF8,
+            StandardErrorEncoding = Encoding.UTF8
+        };
+        // 显式指定 JAVA_HOME 与 PATH：否则 Gradle 会读到系统里可能不兼容的 JDK
+        psi.Environment["JAVA_HOME"] = javaHome;
+        string oldPath = psi.Environment.TryGetValue("PATH", out var existingPath) && !string.IsNullOrEmpty(existingPath)
+            ? existingPath
+            : Environment.GetEnvironmentVariable("PATH") ?? "";
+        psi.Environment["PATH"] = Path.Combine(javaHome, "bin") + Path.PathSeparator + oldPath;
+
+        // cmd /c "<gradle 命令>" build --console=plain --stacktrace
+        psi.ArgumentList.Add("/c");
+        psi.ArgumentList.Add(command);
+        psi.ArgumentList.Add("build");
+        psi.ArgumentList.Add("--console=plain");
+        psi.ArgumentList.Add("--stacktrace");
+
+        using var process = new Process { StartInfo = psi };
+        try
+        {
+            process.Start();
+        }
+        catch (Exception ex)
+        {
+            throw new GradleException("Gradle.Build.Err.StartFailed", ex.Message);
+        }
+
+        var errorText = new StringBuilder();
+
+        // 两个流各起一个泵；按行切分后转发（构建输出量可能很大）
+        Task Pump(StreamReader reader, bool isError) => Task.Run(async () =>
+        {
+            var buffer = new char[512];
+            var line = new StringBuilder();
+            while (true)
+            {
+                int read = await reader.ReadAsync(buffer, ct);
+                if (read <= 0) break;
+                for (int i = 0; i < read; i++)
+                {
+                    char c = buffer[i];
+                    if (c == '\r' || c == '\n')
+                    {
+                        if (line.Length > 0)
+                        {
+                            string text = line.ToString();
+                            if (isError) errorText.AppendLine(text);
+                            onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.Output, line: text));
+                            line.Clear();
+                        }
+                    }
+                    else
+                    {
+                        line.Append(c);
+                    }
+                }
+            }
+            if (line.Length > 0)
+            {
+                string text = line.ToString();
+                if (isError) errorText.AppendLine(text);
+                onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.Output, line: text));
+            }
+        }, ct);
+
+        var stdoutPump = Pump(process.StandardOutput, false);
+        var stderrPump = Pump(process.StandardError, true);
+
+        // 进程退出与两个流读取必须并行等待，否则缓冲区满会导致死锁
+        await Task.WhenAll(process.WaitForExitAsync(ct), stdoutPump, stderrPump);
+
+        if (process.ExitCode == 0)
+        {
+            onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.BuildSuccess));
+            return true;
+        }
+
+        string raw = errorText.ToString();
+        string summary = string.Join(Environment.NewLine, raw
+            .Replace("\r", "\n")
+            .Split('\n')
+            .Select(l => l.Trim())
+            .Where(l => l.Length > 0 && !l.StartsWith("> Task", StringComparison.OrdinalIgnoreCase))
+            .TakeLast(12));
+        onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.BuildFailed,
+            line: summary.Length > 0 ? summary : raw.Trim()));
+        return false;
+    }
+
+    #endregion
+}
+
+/// <summary>Minecraft 版本与 Java / Gradle / 加载器的对照关系。</summary>
+public sealed class McGradleMapping
+{
+    public McGradleMapping(string mcVersion, string javaVersion, string gradleVersion, string loader)
+    {
+        McVersion = mcVersion;
+        JavaVersion = javaVersion;
+        GradleVersion = gradleVersion;
+        Loader = loader;
+    }
+
+    /// <summary>Minecraft 版本。</summary>
+    public string McVersion { get; }
+
+    /// <summary>需要的 JDK 大版本。</summary>
+    public string JavaVersion { get; }
+
+    /// <summary>推荐的 Gradle 版本。</summary>
+    public string GradleVersion { get; }
+
+    /// <summary>常见的模组加载器版本。</summary>
+    public string Loader { get; }
+}

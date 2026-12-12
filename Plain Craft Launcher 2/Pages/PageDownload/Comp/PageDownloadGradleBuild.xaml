@@ -1,0 +1,108 @@
+<local:MyPageRight
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:PCL" xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d" x:Class="PCL.PageDownloadGradleBuild"
+    PanScroll="{Binding ElementName=PanBack}">
+    <Grid x:Name="PanAllBack">
+        <local:MyScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" x:Name="PanBack">
+            <StackPanel Margin="25,10,25,65">
+                <local:MyHint Margin="0,15,0,0" Text="{DynamicResource Gradle.Build.Hint}" Theme="Blue" />
+
+                <!-- 构建设置 -->
+                <local:MyCard Margin="0,15,0,0" Title="{DynamicResource Gradle.Build.Name}" Grid.IsSharedSizeScope="True">
+                    <Grid Margin="25,40,25,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="Name" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="28" />
+                            <RowDefinition Height="9" />
+                            <RowDefinition Height="28" />
+                            <RowDefinition Height="18" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                   Text="{DynamicResource Gradle.Build.ProjectDir}" Margin="0,0,20,0" />
+                        <Grid Grid.Row="0" Grid.Column="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <local:MyTextBox x:Name="TxtProjectDir" Grid.Column="0" Margin="0,0,8,0"
+                                             HintText="F:\MyMod" />
+                            <local:MyButton x:Name="BtnBrowse" Grid.Column="1" MinWidth="80" Padding="13,0"
+                                            Text="{DynamicResource Setup.GitClone.BtnBrowse}" Click="BtnBrowse_Click" />
+                        </Grid>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                   Text="{DynamicResource Gradle.Build.Version}" Margin="0,0,20,0" />
+                        <local:MyComboBox x:Name="ComboVersion" Grid.Row="2" Grid.Column="1"
+                                          ToolTip="{DynamicResource Gradle.Build.Version.ToolTip}" />
+
+                        <ProgressBar x:Name="BarProgress" Grid.Row="4" Height="4" VerticalAlignment="Center"
+                                     Visibility="Collapsed" IsIndeterminate="True" />
+                    </Grid>
+                </local:MyCard>
+
+                <!-- 版本对照表：点「应用」直接把该行 Gradle 版本填进上方下拉框 -->
+                <local:MyCard Margin="0,15,0,0" Title="{DynamicResource Gradle.Build.Table.Title}">
+                    <StackPanel Margin="25,40,25,20">
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.1*" />
+                                <ColumnDefinition Width="0.7*" />
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="1.8*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{DynamicResource Gradle.Build.Table.Mc}" Opacity="0.6" FontSize="12" />
+                            <TextBlock Grid.Column="1" Text="{DynamicResource Gradle.Build.Table.Java}" Opacity="0.6" FontSize="12" />
+                            <TextBlock Grid.Column="2" Text="{DynamicResource Gradle.Build.Table.Gradle}" Opacity="0.6" FontSize="12" />
+                            <TextBlock Grid.Column="3" Text="{DynamicResource Gradle.Build.Table.Loader}" Opacity="0.6" FontSize="12" />
+                        </Grid>
+                        <ItemsControl x:Name="ListVersionTable">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="0,0,0,1" BorderBrush="#1AFFFFFF" Padding="0,3">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="1.1*" />
+                                                <ColumnDefinition Width="0.7*" />
+                                                <ColumnDefinition Width="1*" />
+                                                <ColumnDefinition Width="1.8*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding McVersion}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="{Binding JavaVersion}" VerticalAlignment="Center" Opacity="0.8" />
+                                            <TextBlock Grid.Column="2" Text="{Binding GradleVersion}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Loader}" VerticalAlignment="Center" Opacity="0.7" />
+                                            <local:MyButton Grid.Column="4" MinWidth="60" Height="26" Padding="10,0"
+                                                            Text="{DynamicResource Gradle.Build.Table.Apply}"
+                                                            Tag="{Binding GradleVersion}" Click="BtnApplyVersion_Click" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </local:MyCard>
+
+                <!-- 构建日志 -->
+                <local:MyCard x:Name="CardLog" Margin="0,15,0,15" Visibility="Collapsed"
+                              Title="{DynamicResource Gradle.Build.LogTitle}">
+                    <local:MyTextBox x:Name="TxtLog" Margin="25,40,25,20" Height="180" IsReadOnly="True"
+                                     TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+                </local:MyCard>
+            </StackPanel>
+        </local:MyScrollViewer>
+
+        <!-- 页面主操作：底部悬浮按钮 -->
+        <local:MyExtraTextButton HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                                 x:Name="BtnStartBuild" Text="{DynamicResource Gradle.Build.BtnStart}"
+                                 LogoScale="1.1" SvgIcon="lucide/hammer" Click="BtnStartBuild_Click" />
+    </Grid>
+</local:MyPageRight>

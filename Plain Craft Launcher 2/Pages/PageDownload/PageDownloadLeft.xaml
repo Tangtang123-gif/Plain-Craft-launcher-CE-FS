@@ -303,12 +303,30 @@
             <local:MyListItem x:Name="ItemGitClone" Type="RadioBox" IsScaleAnimationEnabled="False" Tag="99"
                               Check="PageCheck"
                               MinPaddingRight="35" Height="36" VerticalAlignment="Top"
-                              Title="Git 克隆"
+                              Title="{DynamicResource Setup.GitClone.Title}"
                               LogoScale="1.0"
                               SvgIcon="lucide/package">
                 <local:MyListItem.Buttons>
                     <x:Array Type="{x:Type local:MyIconButton}">
                         <local:MyIconButton Tag="99" ToolTip="{DynamicResource Common.Action.Refresh}"
+                                            ToolTipService.Placement="Right" Click="RefreshButton_Click"
+                                            ToolTipService.InitialShowDelay="200" ToolTipService.VerticalOffset="-1"
+                                            LogoScale="0.85"
+                                            SvgIcon="lucide/refresh-cw" />
+                    </x:Array>
+                </local:MyListItem.Buttons>
+            </local:MyListItem>
+
+            <!-- Gradle 构建菜单项 -->
+            <local:MyListItem x:Name="ItemGradleBuild" Type="RadioBox" IsScaleAnimationEnabled="False" Tag="100"
+                              Check="PageCheck"
+                              MinPaddingRight="35" Height="36" VerticalAlignment="Top"
+                              Title="{DynamicResource Gradle.Build.Name}"
+                              LogoScale="0.95"
+                              SvgIcon="lucide/hammer">
+                <local:MyListItem.Buttons>
+                    <x:Array Type="{x:Type local:MyIconButton}">
+                        <local:MyIconButton Tag="100" ToolTip="{DynamicResource Common.Action.Refresh}"
                                             ToolTipService.Placement="Right" Click="RefreshButton_Click"
                                             ToolTipService.InitialShowDelay="200" ToolTipService.VerticalOffset="-1"
                                             LogoScale="0.85"

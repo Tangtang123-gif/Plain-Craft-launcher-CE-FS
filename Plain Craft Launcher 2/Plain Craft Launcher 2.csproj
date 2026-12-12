@@ -125,5 +125,11 @@
       <Page Update="Pages\PageSetup\PageSetupGit.xaml">
         <Generator>MSBuild:Compile</Generator>
       </Page>
+      <Page Update="Pages\PageDownload\Comp\PageDownloadGradleBuild.xaml">
+        <Generator>MSBuild:Compile</Generator>
+      </Page>
+      <Page Update="Pages\PageSetup\PageSetupGradle.xaml">
+        <Generator>MSBuild:Compile</Generator>
+      </Page>
     </ItemGroup>
 </Project>

@@ -234,6 +234,16 @@ public static partial class Config
         [ConfigItem<bool>("GitEnableSsh", false, ConfigSource.Local)] public partial bool EnableGitSsh { get; set; }
 
         /// <summary>
+        /// Gradle 构建默认版本。空字符串表示自动（优先项目自带 gradlew，其次系统 PATH）。
+        /// </summary>
+        [ConfigItem<string>("GradleDefaultVersion", "", ConfigSource.Local)] public partial string GradleDefaultVersion { get; set; }
+
+        /// <summary>
+        /// 构建时优先使用的 JDK 目录。空字符串表示自动挑选与 Gradle 版本兼容的 JDK。
+        /// </summary>
+        [ConfigItem<string>("GradleJavaHome", "", ConfigSource.Local)] public partial string GradleJavaHome { get; set; }
+
+        /// <summary>
         /// 本地化配置。
         /// </summary>
         [ConfigGroup("Localization", ConfigSource.Local)] partial class LocalizationConfigGroup

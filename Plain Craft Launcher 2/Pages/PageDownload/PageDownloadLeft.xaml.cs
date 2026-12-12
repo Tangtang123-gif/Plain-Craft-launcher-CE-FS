@@ -1,4 +1,4 @@
-﻿using System.Windows.Controls;
+using System.Windows.Controls;
 using System.Windows.Input;
 using PCL.Core.App.Localization;
 
@@ -190,6 +190,12 @@ public partial class PageDownloadLeft : IRefreshable
                     ItemGitClone.Checked = true;
                     break;
             }
+            case FormMain.PageSubType.DownloadGradleBuild:
+            {
+                    // 不需要启动下载器，直接点亮菜单
+                    ItemGradleBuild.Checked = true;
+                    break;
+            }
             case FormMain.PageSubType.DownloadCompFavorites:
             {
                 if (ModMain.frmDownloadCompFavorites is not null)
@@ -366,6 +372,10 @@ public partial class PageDownloadLeft : IRefreshable
             case FormMain.PageSubType.DownloadGitClone:
             {
                     return new PageDownloadGitClone();
+            }
+            case FormMain.PageSubType.DownloadGradleBuild:
+            {
+                    return new PageDownloadGradleBuild();
             }
             default:
             {

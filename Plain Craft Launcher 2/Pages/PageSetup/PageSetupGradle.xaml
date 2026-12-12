@@ -1,0 +1,78 @@
+<local:MyPageRight
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:PCL" xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d" x:Class="PCL.PageSetupGradle"
+    PanScroll="{Binding ElementName=PanBack}">
+    <local:MyScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" x:Name="PanBack">
+        <StackPanel Margin="25,10">
+            <!-- 默认版本 -->
+            <local:MyCard Margin="0,15" Title="{DynamicResource Gradle.Setup.Title}" Grid.IsSharedSizeScope="True">
+                <Grid Margin="25,40,25,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="Name" />
+                        <ColumnDefinition Width="1*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="28" />
+                        <RowDefinition Height="9" />
+                        <RowDefinition Height="28" />
+                        <RowDefinition Height="12" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                               Text="{DynamicResource Gradle.Setup.DefaultVersion}" Margin="0,0,20,0" />
+                    <local:MyComboBox x:Name="ComboDefault" Grid.Row="0" Grid.Column="1"
+                                      SelectionChanged="ComboDefault_OnSelectionChanged" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                               Text="{DynamicResource Gradle.Setup.JavaHome}" Margin="0,0,20,0" />
+                    <local:MyComboBox x:Name="ComboJava" Grid.Row="2" Grid.Column="1"
+                                      ToolTip="{DynamicResource Gradle.Setup.JavaHome.ToolTip}"
+                                      SelectionChanged="ComboJava_OnSelectionChanged" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" TextWrapping="Wrap" Opacity="0.6"
+                               Text="{DynamicResource Gradle.Setup.Desc}" />
+                </Grid>
+            </local:MyCard>
+
+            <!-- 本地已下载的 Gradle 版本 -->
+            <local:MyCard Margin="0,0,0,15" Title="{DynamicResource Gradle.Setup.Cache.Title}">
+                <StackPanel Margin="25,40,25,20">
+                    <TextBlock x:Name="LblEmpty" Text="{DynamicResource Gradle.Setup.Cache.Empty}"
+                               Opacity="0.6" Margin="0,0,0,10" />
+
+                    <ItemsControl x:Name="ListInstalled">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderThickness="0,0,0,1" BorderBrush="#1AFFFFFF" Padding="0,4">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="1*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding}" VerticalAlignment="Center" />
+                                        <local:MyButton Grid.Column="1" MinWidth="60" Height="26" Padding="10,0"
+                                                        Text="{DynamicResource Gradle.Setup.Cache.Delete}"
+                                                        Tag="{Binding}" Click="BtnDelete_Click" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <WrapPanel ItemHeight="35" Margin="0,16,0,0">
+                        <local:MyButton x:Name="BtnOpenCache" MinWidth="140" Padding="13,0"
+                                        Text="{DynamicResource Gradle.Setup.Cache.Open}" ColorType="Highlight"
+                                        Margin="0,0,15,0" Click="BtnOpenCache_Click" />
+                        <local:MyButton x:Name="BtnRefreshCache" MinWidth="100" Padding="13,0"
+                                        Text="{DynamicResource Gradle.Setup.Cache.Refresh}"
+                                        Click="BtnRefreshCache_Click" />
+                    </WrapPanel>
+                </StackPanel>
+            </local:MyCard>
+        </StackPanel>
+    </local:MyScrollViewer>
+</local:MyPageRight>

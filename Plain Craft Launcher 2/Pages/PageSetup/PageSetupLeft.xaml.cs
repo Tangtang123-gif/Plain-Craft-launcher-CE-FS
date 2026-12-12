@@ -326,6 +326,11 @@ public partial class PageSetupLeft
                 // Git 与 SSH 设置页：状态全部来自配置，无需缓存实例
                 return new PageSetupGit();
             }
+            case FormMain.PageSubType.SetupGradle:
+            {
+                // Gradle 构建设置页：状态全部来自配置，无需缓存实例
+                return new PageSetupGradle();
+            }
 
             default:
             {
