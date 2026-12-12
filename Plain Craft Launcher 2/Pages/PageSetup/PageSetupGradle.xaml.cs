@@ -4,6 +4,7 @@ using System.IO;
 using System.Windows.Input;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
+using PCL.Core.Logging;
 using PCL.Core.Tools;
 
 namespace PCL
@@ -55,7 +56,8 @@ namespace PCL
             }
             catch (Exception ex)
             {
-                ModMain.MyMsgBox(Lang.Text("Gradle.Setup.Cache.Delete.Failed", ex.Message),
+                LogWrapper.Error(ex, "[Gradle] 打开构建日志目录失败");
+                ModMain.MyMsgBox(Lang.Text("Gradle.Setup.Open.Failed", ex.Message),
                     Lang.Text("Gradle.Setup.Cache.Title"), isWarn: true);
             }
         }
@@ -163,6 +165,7 @@ namespace PCL
             }
             catch (Exception ex)
             {
+                LogWrapper.Error(ex, $"[Gradle] 删除 Gradle {version} 失败");
                 ModMain.MyMsgBox(Lang.Text("Gradle.Setup.Cache.Delete.Failed", ex.Message),
                     Lang.Text("Gradle.Setup.Cache.Title"), isWarn: true);
             }
@@ -180,7 +183,8 @@ namespace PCL
             }
             catch (Exception ex)
             {
-                ModMain.MyMsgBox(Lang.Text("Gradle.Setup.Cache.Delete.Failed", ex.Message),
+                LogWrapper.Error(ex, "[Gradle] 打开 Gradle 缓存目录失败");
+                ModMain.MyMsgBox(Lang.Text("Gradle.Setup.Open.Failed", ex.Message),
                     Lang.Text("Gradle.Setup.Cache.Title"), isWarn: true);
             }
         }

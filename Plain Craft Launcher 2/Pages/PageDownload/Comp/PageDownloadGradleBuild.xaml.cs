@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Input;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
+using PCL.Core.Logging;
 using PCL.Core.Tools;
 using PCL.Core.UI;
 
@@ -165,8 +166,11 @@ namespace PCL
             }
             catch (Exception ex)
             {
-                TxtLog.Text += Lang.Text("Gradle.Build.Error", ex.Message) + "\r\n";
-                ModMain.MyMsgBox(Lang.Text("Gradle.Build.Error", ex.Message), Lang.Text("Gradle.Build.Name"), isWarn: true);
+                // 非 GradleException 属未预料的内部异常：完整异常写日志，UI 只给通用提示，避免把堆栈/路径抛给用户
+                LogWrapper.Error(ex, "[Gradle] 构建流程出现未预料的异常");
+                string tip = Lang.Text("Gradle.Build.Err.Unknown");
+                TxtLog.Text += Lang.Text("Gradle.Build.Error", tip) + "\r\n";
+                ModMain.MyMsgBox(Lang.Text("Gradle.Build.Error", tip), Lang.Text("Gradle.Build.Name"), isWarn: true);
             }
             finally
             {

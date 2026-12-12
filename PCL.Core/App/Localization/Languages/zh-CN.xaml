@@ -3678,6 +3678,8 @@
     <sys:String x:Key="Gradle.Setup.Cache.Delete">删除</sys:String>
     <sys:String x:Key="Gradle.Setup.Cache.Delete.Confirm">确定要删除本地已下载的 Gradle {0} 吗？下次构建时会重新下载。</sys:String>
     <sys:String x:Key="Gradle.Setup.Cache.Delete.Failed">操作失败：{0}</sys:String>
+    <sys:String x:Key="Gradle.Setup.Open.Failed">无法打开目录：{0}</sys:String>
+    <sys:String x:Key="Gradle.Build.Err.Unknown">发生了未预料的错误，详细信息已写入日志。</sys:String>
     <sys:String x:Key="Gradle.Setup.Cache.Open">打开缓存目录</sys:String>
     <sys:String x:Key="Gradle.Setup.Cache.Refresh">刷新</sys:String>
 </ResourceDictionary>
