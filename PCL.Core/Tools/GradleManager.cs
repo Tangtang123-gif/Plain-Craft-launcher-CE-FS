@@ -281,6 +281,13 @@ public static class GradleManager
     #region 内部实现
 
     /// <summary>
+    /// UTF-8 无 BOM。写入 .gradle / .properties / .xml 等会被外部工具解析的文本时必须用它：
+    /// .NET 的 <see cref="Encoding.UTF8"/> 默认带 BOM，Groovy/Java 解析时会报
+    /// `Unexpected character: '\ufeff'` 之类的错误。
+    /// </summary>
+    private static readonly UTF8Encoding _Utf8NoBom = new(false);
+
+    /// <summary>
     /// 国内镜像 init 脚本：把所有 Maven 仓库的查找前置到国内镜像。
     /// 用 addFirst 插到仓库列表最前面，原仓库作为兜底保留。
     /// </summary>
@@ -449,8 +456,10 @@ settingsEvaluated { settings ->
         {
             try
             {
+                // 必须是 UTF-8 无 BOM：Groovy 解析 init 脚本时会把 BOM 当成非法字符，
+                // 报 `Unexpected character: '\ufeff'`；Encoding.UTF8 默认是带 BOM 的
                 mirrorScript = Path.Combine(Paths.Temp, "gradle-mirror-init.gradle");
-                File.WriteAllText(mirrorScript, _MirrorInitScript, Encoding.UTF8);
+                File.WriteAllText(mirrorScript, _MirrorInitScript, _Utf8NoBom);
                 psi.ArgumentList.Add("--init-script");
                 psi.ArgumentList.Add(mirrorScript);
             }
@@ -582,7 +591,7 @@ settingsEvaluated { settings ->
                 full.AppendLine();
                 full.AppendLine("========== STDERR ==========");
                 full.AppendLine(stderrText);
-                File.WriteAllText(logPath, full.ToString(), Encoding.UTF8);
+                File.WriteAllText(logPath, full.ToString(), _Utf8NoBom);
                 onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.FullLogSaved, line: logPath));
             }
             catch
