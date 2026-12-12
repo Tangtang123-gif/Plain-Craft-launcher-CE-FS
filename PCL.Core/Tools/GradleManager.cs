@@ -406,9 +406,12 @@ public static class GradleManager
             : Environment.GetEnvironmentVariable("PATH") ?? "";
         psi.Environment["PATH"] = Path.Combine(javaHome, "bin") + Path.PathSeparator + oldPath;
 
-        // cmd /c "<gradle 命令>" build --console=plain --stacktrace
+        // cmd /c "<gradle 命令>" -D超时参数 build --console=plain --stacktrace
         psi.ArgumentList.Add("/c");
         psi.ArgumentList.Add(command);
+        // 网络不稳时让 Gradle 的 HTTP 连接快速超时重试，而不是长时间干等（国内访问部分 Maven 源常见）
+        psi.ArgumentList.Add("-Dorg.gradle.internal.http.connectionTimeout=15000");
+        psi.ArgumentList.Add("-Dorg.gradle.internal.http.socketTimeout=60000");
         psi.ArgumentList.Add("build");
         psi.ArgumentList.Add("--console=plain");
         psi.ArgumentList.Add("--stacktrace");
@@ -430,6 +433,7 @@ public static class GradleManager
         });
 
         var errorText = new StringBuilder();
+        long lastOutputTicks = DateTime.UtcNow.Ticks; // 最近一次收到输出的时间（心跳用）
 
         // 两个流各起一个泵；按行切分后转发（构建输出量可能很大）
         Task Pump(StreamReader reader, bool isError) => Task.Run(async () =>
@@ -440,6 +444,7 @@ public static class GradleManager
             {
                 int read = await reader.ReadAsync(buffer, ct);
                 if (read <= 0) break;
+                Interlocked.Exchange(ref lastOutputTicks, DateTime.UtcNow.Ticks);
                 for (int i = 0; i < read; i++)
                 {
                     char c = buffer[i];
@@ -470,8 +475,38 @@ public static class GradleManager
         var stdoutPump = Pump(process.StandardOutput, false);
         var stderrPump = Pump(process.StandardError, true);
 
+        // 心跳：长时间无输出时（如下载依赖、反编译阶段）定期告知界面“还在跑”，避免看起来像卡死
+        var buildStart = DateTime.UtcNow;
+        var lastHeartbeat = DateTime.MinValue;
+        using var heartbeatCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        var heartbeat = Task.Run(async () =>
+        {
+            try
+            {
+                while (!heartbeatCts.IsCancellationRequested)
+                {
+                    await Task.Delay(5000, heartbeatCts.Token).ConfigureAwait(false);
+                    if (process.HasExited) break;
+                    var now = DateTime.UtcNow;
+                    var silence = now - new DateTime(Interlocked.Read(ref lastOutputTicks));
+                    if (silence.TotalSeconds < 15) continue;
+                    if ((now - lastHeartbeat).TotalSeconds < 15) continue;
+                    lastHeartbeat = now;
+                    onProgress?.Invoke(new GradleBuildProgress(GradleBuildProgressKind.Heartbeat,
+                        value: (now - buildStart).TotalSeconds));
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // 构建结束后的正常退出
+            }
+        });
+
         // 进程退出与两个流读取必须并行等待，否则缓冲区满会导致死锁
         await Task.WhenAll(process.WaitForExitAsync(ct), stdoutPump, stderrPump).ConfigureAwait(false);
+
+        heartbeatCts.Cancel();
+        try { await heartbeat.ConfigureAwait(false); } catch (OperationCanceledException) { /* 忽略 */ }
 
         if (process.ExitCode == 0)
         {

@@ -73,6 +73,9 @@ public enum GradleBuildProgressKind
     /// <summary>绕开项目 wrapper，改用启动器自备的同版本 Gradle：Version 为版本号。</summary>
     WrapperBypass,
 
+    /// <summary>长时间无输出时的心跳提示，Value 为已等待秒数。</summary>
+    Heartbeat,
+
     /// <summary>找不到与目标 Gradle 版本兼容的 JDK，Value 为该 Gradle 支持的最高 JDK 主版本。</summary>
     NoCompatibleJava
 }
