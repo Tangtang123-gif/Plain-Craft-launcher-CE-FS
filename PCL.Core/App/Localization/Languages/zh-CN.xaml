@@ -1844,6 +1844,7 @@
     <sys:String x:Key="Main.Eula.Title">协议授权</sys:String>
     <sys:String x:Key="Main.Eula.View">查看用户协议与免责声明</sys:String>
     <sys:String x:Key="Main.Exit.HasDownloadingTask">还有下载任务尚未完成，是否确定退出？</sys:String>
+    <sys:String x:Key="Main.Exit.HasRunningTask">正在克隆或构建项目，退出后任务会被中断。是否确定退出？</sys:String>
     <sys:String x:Key="Main.Extra.BackToTop.ToolTip">返回顶部</sys:String>
     <sys:String x:Key="Main.Extra.GameLog.ToolTip">游戏日志</sys:String>
     <sys:String x:Key="Main.Extra.GiveUp.ToolTip">投降</sys:String>
@@ -3605,4 +3606,80 @@
     <sys:String x:Key="Setup.Git.Keygen.Failed">SSH 密钥生成失败：{0}</sys:String>
     <sys:String x:Key="Setup.Git.Keygen.ExitCode">ssh-keygen 退出码 {0}</sys:String>
     <sys:String x:Key="Setup.Git.Keygen.StartFailed">无法启动 ssh-keygen 进程，请检查系统是否自带 OpenSSH 客户端。</sys:String>
+
+    <!-- Gradle 构建 Zoya专属 -->
+    <sys:String x:Key="Gradle.Build.Name">Gradle 构建</sys:String>
+    <sys:String x:Key="Setup.Left.Item.Gradle">Gradle 构建</sys:String>
+    <sys:String x:Key="Gradle.Build.Hint">把整合包/模组仓库克隆到本地后，选中项目根目录即可一键构建，无需手动敲命令。首次构建会自动下载对应的 Gradle 并拉取依赖，耗时较长属正常现象。</sys:String>
+    <sys:String x:Key="Gradle.Build.ProjectDir">项目目录：</sys:String>
+    <sys:String x:Key="Gradle.Build.Version">Gradle 版本：</sys:String>
+    <sys:String x:Key="Gradle.Build.Version.ToolTip">选择“自动”会优先使用项目自带的 gradlew，其次使用系统 PATH 中的 gradle。指定具体版本时会自动下载该版本。</sys:String>
+    <sys:String x:Key="Gradle.Build.Version.Auto">自动（优先使用项目自带 wrapper）</sys:String>
+    <sys:String x:Key="Gradle.Build.Version.Installed">{0}（已下载）</sys:String>
+    <sys:String x:Key="Gradle.Build.Window.SelectDir">请选择要构建的项目根目录</sys:String>
+    <sys:String x:Key="Gradle.Build.BtnStart">开始构建</sys:String>
+    <sys:String x:Key="Gradle.Build.BtnCancel">取消构建</sys:String>
+    <sys:String x:Key="Gradle.Build.Cancelled">构建已取消。</sys:String>
+    <sys:String x:Key="Gradle.Build.DirEmpty">请先选择项目目录！</sys:String>
+    <sys:String x:Key="Gradle.Build.RTS">准备开始构建...</sys:String>
+    <sys:String x:Key="Gradle.Build.LogTitle">构建日志</sys:String>
+    <sys:String x:Key="Gradle.Build.Success">构建成功！产物已输出到项目的 build/libs 目录。</sys:String>
+    <sys:String x:Key="Gradle.Build.Failed">构建失败，请查看下方日志了解详情。</sys:String>
+    <sys:String x:Key="Gradle.Build.Error">构建出错：{0}</sys:String>
+    <sys:String x:Key="Gradle.Build.Err.ExtractNoBat">解压后未找到 gradle.bat：{0}</sys:String>
+    <sys:String x:Key="Gradle.Build.Err.NoExecutable">未找到 Gradle {0} 的可执行文件。</sys:String>
+    <sys:String x:Key="Gradle.Build.Err.StartFailed">无法启动 Gradle 进程：{0}</sys:String>
+    <sys:String x:Key="Gradle.Build.Err.Download">Gradle 下载失败：{0}</sys:String>
+
+    <!-- 版本对照表 -->
+    <sys:String x:Key="Gradle.Build.Table.Title">版本对照表（快速确定该用哪个 Gradle）</sys:String>
+    <sys:String x:Key="Gradle.Build.Table.Mc">Minecraft</sys:String>
+    <sys:String x:Key="Gradle.Build.Table.Java">JDK</sys:String>
+    <sys:String x:Key="Gradle.Build.Table.Gradle">Gradle</sys:String>
+    <sys:String x:Key="Gradle.Build.Table.Loader">加载器</sys:String>
+    <sys:String x:Key="Gradle.Build.Table.Apply">应用</sys:String>
+    <sys:String x:Key="Gradle.Build.Table.Applied">已选用 Gradle {0}，点「开始构建」即可</sys:String>
+    <sys:String x:Key="Gradle.Build.Table.NotInList">Gradle {0} 不在常用版本列表中，请到「设置 → Gradle 构建」中手动配置。</sys:String>
+
+    <!-- 构建日志 -->
+    <sys:String x:Key="Gradle.Build.Log.DownloadStart">开始下载 Gradle {0} ...</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.Download">下载中... {0:F1}%</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.DownloadMb">下载中... 已下载 {0:F1} MB</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.DownloadDone">下载完成，开始解压...</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.Extract">解压中... {0:F0}%</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.ExtractDone">解压完成。</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.BuildStart">开始执行构建命令...</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.BuildSuccess">构建成功。</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.BuildFailed">构建失败：{0}</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.MissingScript">该项目目录下没有找到 build.gradle / settings.gradle，无法构建。</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.MissingGradle">项目里没有 gradlew，系统 PATH 中也没有 gradle。请在上方选择一个具体的 Gradle 版本，构建时会自动下载。</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.JavaSelected">已自动选用 JDK {0}（{1}）进行构建。</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.WrapperBypass">检测到项目 wrapper 指定 Gradle {0}，已改用启动器自备版本构建（避开项目内可能失效的下载地址）。</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.Heartbeat">仍在构建中…（已等待 {0:F0} 秒；首次构建需要下载依赖，请耐心等待。长时间无进展可点「取消构建」）</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.FullLogSaved">完整构建日志已保存：{0}</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.BuildTimeout">构建超时：长时间没有任何输出（可能是网络卡死），已自动停止。可在设置中开启完整日志后重试以排查。</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.NoCompatibleJava">找不到与目标 Gradle 版本兼容的 JDK（该版本最高支持 JDK {0:F0}）。请安装合适的 JDK，或到「设置 → Gradle 构建」中手动指定。</sys:String>
+
+    <!-- Gradle 构建设置页 -->
+    <sys:String x:Key="Gradle.Setup.Title">Gradle 构建</sys:String>
+    <sys:String x:Key="Gradle.Setup.DefaultVersion">默认版本：</sys:String>
+    <sys:String x:Key="Gradle.Setup.Desc">设置构建页面默认使用的 Gradle 版本，以及构建时使用的 JDK。选择“自动”时会优先使用项目自带的 gradlew，兼容性最好；JDK 选择“自动”时会按目标 Gradle 版本挑选兼容的版本（例如 Gradle 8.12 不支持 JDK 25，会自动改用更低的兼容版本），避免出现“Unsupported class file major version”这类构建错误。</sys:String>
+    <sys:String x:Key="Gradle.Setup.JavaHome">构建用 JDK：</sys:String>
+    <sys:String x:Key="Gradle.Setup.JavaHome.ToolTip">Gradle 构建优先读取 JAVA_HOME。若系统 JAVA_HOME 指向过新的 JDK（如 JDK 25），Gradle 可能直接失败；保持“自动”即可由启动器挑选兼容版本。</sys:String>
+    <sys:String x:Key="Gradle.Setup.JavaHome.Auto">自动（按 Gradle 版本挑选兼容的 JDK）</sys:String>
+    <sys:String x:Key="Gradle.Setup.JavaHome.Item">JDK {0}　{1}</sys:String>
+    <sys:String x:Key="Gradle.Setup.FullLog">保存完整构建日志</sys:String>
+    <sys:String x:Key="Gradle.Setup.FullLog.ToolTip">开启后每次构建都会把完整的 stdout / stderr 输出保存到日志目录，便于排查失败原因；默认关闭，失败时只显示关键摘要。</sys:String>
+    <sys:String x:Key="Gradle.Setup.OpenLog">打开日志目录</sys:String>
+    <sys:String x:Key="Gradle.Setup.Mirror">使用国内 Maven 镜像</sys:String>
+    <sys:String x:Key="Gradle.Setup.Mirror.ToolTip">部分国外 Maven 源（如 maven.neoforged.net）在国内无法访问，会让构建长时间卡住。开启后自动导入阿里云 / 华为云镜像，大幅提高首次构建成功率。建议保持开启。</sys:String>
+    <sys:String x:Key="Gradle.Setup.Cache.Title">本地已下载的 Gradle</sys:String>
+    <sys:String x:Key="Gradle.Setup.Cache.Empty">暂无已下载的 Gradle 版本，构建时会按需自动下载。</sys:String>
+    <sys:String x:Key="Gradle.Setup.Cache.Delete">删除</sys:String>
+    <sys:String x:Key="Gradle.Setup.Cache.Delete.Confirm">确定要删除本地已下载的 Gradle {0} 吗？下次构建时会重新下载。</sys:String>
+    <sys:String x:Key="Gradle.Setup.Cache.Delete.Failed">操作失败：{0}</sys:String>
+    <sys:String x:Key="Gradle.Setup.Open.Failed">无法打开目录：{0}</sys:String>
+    <sys:String x:Key="Gradle.Build.Err.Unknown">发生了未预料的错误，详细信息已写入日志。</sys:String>
+    <sys:String x:Key="Gradle.Setup.Cache.Open">打开缓存目录</sys:String>
+    <sys:String x:Key="Gradle.Setup.Cache.Refresh">刷新</sys:String>
 </ResourceDictionary>

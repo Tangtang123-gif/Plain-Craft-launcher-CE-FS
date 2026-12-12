@@ -1,4 +1,4 @@
-﻿using System.Windows.Controls;
+using System.Windows.Controls;
 using System.Windows.Input;
 using PCL.Core.App.Localization;
 
@@ -190,6 +190,12 @@ public partial class PageDownloadLeft : IRefreshable
                     ItemGitClone.Checked = true;
                     break;
             }
+            case FormMain.PageSubType.DownloadGradleBuild:
+            {
+                    // 不需要启动下载器，直接点亮菜单
+                    ItemGradleBuild.Checked = true;
+                    break;
+            }
             case FormMain.PageSubType.DownloadCompFavorites:
             {
                 if (ModMain.frmDownloadCompFavorites is not null)
@@ -365,7 +371,17 @@ public partial class PageDownloadLeft : IRefreshable
             }
             case FormMain.PageSubType.DownloadGitClone:
             {
-                    return new PageDownloadGitClone();
+                    // 缓存实例：克隆可能还在后台跑，切页再回来要能看到原状态
+                    if (ModMain.frmDownloadGitClone is null)
+                        ModMain.frmDownloadGitClone = new PageDownloadGitClone();
+                    return ModMain.frmDownloadGitClone;
+            }
+            case FormMain.PageSubType.DownloadGradleBuild:
+            {
+                    // 缓存实例：构建可能还在后台跑，切页再回来要能看到原状态
+                    if (ModMain.frmDownloadGradleBuild is null)
+                        ModMain.frmDownloadGradleBuild = new PageDownloadGradleBuild();
+                    return ModMain.frmDownloadGradleBuild;
             }
             default:
             {

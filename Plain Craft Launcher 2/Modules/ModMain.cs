@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -55,6 +55,9 @@ public static class ModMain
     public static PageDownloadResourcePack? frmDownloadResourcePack;
     public static PageDownloadWorld? frmDownloadWorld;
     public static PageDownloadCompFavorites? frmDownloadCompFavorites;
+    public static PageDownloadGitClone? frmDownloadGitClone;
+    public static PageDownloadGradleBuild? frmDownloadGradleBuild;
+    public static PageSetupGradle? frmSetupGradle;
     public static PageSetupLeft? frmSetupLeft;
     public static PageSetupLaunch? frmSetupLaunch;
     public static PageSetupUI? frmSetupUI;

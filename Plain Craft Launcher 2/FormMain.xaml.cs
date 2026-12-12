@@ -516,6 +516,14 @@ public partial class FormMain
                 return;
         }
 
+        // 克隆 / 构建进行中时同样警告：退出会中断任务
+        if (sendWarning && (PageDownloadGitClone.IsCloning || PageDownloadGradleBuild.IsBuilding))
+        {
+            if (ModMain.MyMsgBox(Lang.Text("Main.Exit.HasRunningTask"), Lang.Text("Common.Dialog.Title"),
+                    Lang.Text("Common.Action.Confirm"), Lang.Text("Common.Action.Cancel")) != 1)
+                return;
+        }
+
         // 关闭联机大厅
         // Await LobbyController.CloseAsync().ConfigureAwait(False)
         // 存储上次使用的档案编号
@@ -1438,6 +1446,7 @@ public partial class FormMain
         DownloadLabyMod = 17,
         DownloadLegacyFabric = 18,
         DownloadGitClone = 99, // 【手动加进去！】
+        DownloadGradleBuild = 100, // 【手动加进去！】Gradle 构建页
         SetupLaunch = 0,
         SetupUI = 1,
         SetupGameManage = 2,
@@ -1451,6 +1460,7 @@ public partial class FormMain
         SetupLauncherMisc = 10,
         SetupLauncherLanguage = 11,
         SetupGit = 12, // 【手动加进去！】Git 与 SSH 设置页
+        SetupGradle = 13, // 【手动加进去！】Gradle 构建设置页
 
         ToolsGameLink = 1,
         ToolsTest = 3,
