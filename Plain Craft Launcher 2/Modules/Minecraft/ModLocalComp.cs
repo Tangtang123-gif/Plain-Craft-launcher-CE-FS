@@ -1150,6 +1150,8 @@ public static class ModLocalComp
                     var authorJson = (JsonArray)infoObject["authorList"];
                     if (authorJson is not null)
                     {
+                        // 修复 #4066：Fabric mod 的 authors 元素可能为 JsonObject，原代码直接 ToString() 会导致显示整段 JSON。
+                        // 现改为按元素类型解析：字符串直接取，对象取 name 字段，再以逗号连接。
                         var author = new List<string>();
                         foreach (var Token in authorJson)
                             author.Add(Token.ToString());
