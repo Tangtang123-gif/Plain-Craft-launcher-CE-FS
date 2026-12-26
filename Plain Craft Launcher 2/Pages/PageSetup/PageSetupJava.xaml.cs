@@ -34,7 +34,21 @@ public partial class PageSetupJava
 
     private void Load_GetJavaList(ModLoader.LoaderTask<bool, List<JavaEntry>> loader)
     {
-        if (loader.input) JavaService.JavaManager.ScanJavaAsync().GetAwaiter().GetResult();
+        if (loader.input)
+        {
+            JavaService.JavaManager.ScanJavaAsync(force: true).GetAwaiter().GetResult();
+            JavaService.JavaManager.CheckAllAvailability();
+        }
+        //修复原CE#3609
+        // 配置失效则清掉，回退自动选择
+        var current = Config.Launch.SelectedJava;
+        if (!string.IsNullOrEmpty(current))
+        {
+            var entry = ModJava.Javas.Get(current);
+            if (entry is null || !entry.Installation.IsStillAvailable)
+                Config.Launch.SelectedJava = "";
+        }
+
         loader.output = ModJava.Javas.GetSortedJavaList();
     }
 

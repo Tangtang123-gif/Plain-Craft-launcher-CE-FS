@@ -669,6 +669,7 @@
     <sys:String x:Key="Download.Left.Forge">Forge</sys:String>
     <sys:String x:Key="Download.Left.Hint.Refreshing">正在刷新……</sys:String>
     <sys:String x:Key="Download.Left.Installation">安装包</sys:String>
+    <sys:String x:Key="Download.Left.DevTools">开发者工具</sys:String>
     <sys:String x:Key="Download.Left.LabyMod">LabyMod</sys:String>
     <sys:String x:Key="Download.Left.LegacyFabric">Legacy Fabric</sys:String>
     <sys:String x:Key="Download.Left.LiteLoader">LiteLoader</sys:String>
@@ -1466,10 +1467,10 @@
     <sys:String x:Key="Launch.Error.ExportScriptTitle">导出启动脚本失败</sys:String>
     <sys:String x:Key="Launch.Error.OperationFailed">启动页操作失败。请查看错误详情。</sys:String>
     <sys:String x:Key="Launch.Error.Title">启动失败</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.HidePrompt">若要永久隐藏此提示，请输入正确的 PCL CE 开发组织名称。</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.InputTitle">输入 PCL CE 开发组织名称</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.Message">你正在使用 PCL CE（PCL 社区版）！此版本为独立开发和维护，与原版维护路线不同，体验有所出入。&#xA;&#xA;如果你是意外下载到了 PCL CE ，我们十分建议您下载原版 PCL 长期使用，此发行版本对新手用户体验可能不友好。&#xA;此外， PCL CE 的问题请向 PCL CE 的仓库提交 Issue，不要向官方仓库反馈 PCL CE 的问题哦！</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.Title">PCL CE 提示</sys:String>
+    <sys:String x:Key="Launch.Right.CommunityHint.HidePrompt">若要永久隐藏此提示，请输入正确的 PCL CE FS 开发人员名称。</sys:String>
+    <sys:String x:Key="Launch.Right.CommunityHint.InputTitle">输入 PCL CE FS开发人员名称</sys:String>
+    <sys:String x:Key="Launch.Right.CommunityHint.Message">你正在使用 PCL CE FS（PCL 社区版的社区版）！此版本为独立开发和维护，与原版维护路线不同，体验有所出入。&#xA;&#xA;如果你是意外下载到了 PCL CE FS，建议您体验一下独家的【Git 克隆】功能。但如果您只需要基础启动，建议使用原版 PCL，此发行版本对新手用户体验可能不友好。&#xA;此外， PCL CE FS 的问题请向 PCL CE FS 的仓库提交 Issue，不要向官方仓库和PCL CE的仓库反馈 PCL CE FS 的问题哦！</sys:String>
+    <sys:String x:Key="Launch.Right.CommunityHint.Title">PCL CE FS 提示</sys:String>
     <sys:String x:Key="Launch.Right.CommunityHint.WrongInput">不太对哦……</sys:String>
     <sys:String x:Key="Launch.Right.Log.Title">启动日志</sys:String>
 
@@ -1844,6 +1845,7 @@
     <sys:String x:Key="Main.Eula.Title">协议授权</sys:String>
     <sys:String x:Key="Main.Eula.View">查看用户协议与免责声明</sys:String>
     <sys:String x:Key="Main.Exit.HasDownloadingTask">还有下载任务尚未完成，是否确定退出？</sys:String>
+    <sys:String x:Key="Main.Exit.HasRunningTask">正在克隆或构建项目，退出后任务会被中断。是否确定退出？</sys:String>
     <sys:String x:Key="Main.Extra.BackToTop.ToolTip">返回顶部</sys:String>
     <sys:String x:Key="Main.Extra.GameLog.ToolTip">游戏日志</sys:String>
     <sys:String x:Key="Main.Extra.GiveUp.ToolTip">投降</sys:String>
@@ -1855,7 +1857,7 @@
     <sys:String x:Key="Main.HiddenFeature.Enabled">功能隐藏设置已重新开启！</sys:String>
     <sys:String x:Key="Main.ShutdownMinecraft.Success">已关闭运行中的 Minecraft！</sys:String>
     <sys:String x:Key="Main.SpecialVersion.CiHint">当前运行的 PCL CE 为 CI 自动构建版本。&#xA;该版本包含最新的漏洞修复、优化和新特性，但性能和稳定性较差，不适合日常使用和制作整合包。&#xA;&#xA;除非社区开发者要求或您自己想要这么做，否则请下载最新稳定版使用。</sys:String>
-    <sys:String x:Key="Main.SpecialVersion.DebugHint">当前运行的 PCL CE 为 Debug 版本。&#xA;该版本仅适合开发者调试运行，可能会有严重的性能下降以及各种奇怪的网络问题。&#xA;&#xA;非开发者用户使用该版本造成的一切问题均不被社区支持，相关 issue 可能会被直接关闭。&#xA;除非您是开发者，否则请立即删除该版本，并下载最新稳定版使用。</sys:String>
+    <sys:String x:Key="Main.SpecialVersion.DebugHint">当前运行的 PCL CE FS为 Debug 版本。&#xA;该版本仅适合开发者调试运行，可能会有严重的性能下降以及各种奇怪的网络问题。&#xA;&#xA;非开发者用户使用该版本造成的一切问题均不被社区支持，相关 issue 可能会被直接关闭。&#xA;除非您是开发者，否则请立即删除该版本，并下载最新稳定版使用。</sys:String>
     <sys:String x:Key="Main.SpecialVersion.HideHintNotice">可以添加 PCL_DISABLE_DEBUG_HINT 环境变量 (任意值) 来隐藏这个提示。</sys:String>
     <sys:String x:Key="Main.SpecialVersion.IUnderstand">我清楚我在做什么</sys:String>
     <sys:String x:Key="Main.SpecialVersion.OpenDownloadPageAndExit">打开最新版下载页并退出</sys:String>
@@ -2456,7 +2458,7 @@
     <!-- Setup.About -->
 
     <sys:String x:Key="Setup.About.Community.Info">Plain Craft Launcher Community Edition 的开发团队！</sys:String>
-    <sys:String x:Key="Setup.About.Community.Name">PCL Community</sys:String>
+    <sys:String x:Key="Setup.About.Community.Name">社区版基座：PCL Community</sys:String>
     <sys:String x:Key="Setup.About.Contributors.Title">贡献者们</sys:String>
     <sys:String x:Key="Setup.About.Contributors.ViewMore">查看更多</sys:String>
     <sys:String x:Key="Setup.About.Error.LoadContributorsFailed">加载贡献者信息失败</sys:String>
@@ -2465,7 +2467,7 @@
     <sys:String x:Key="Setup.About.Licenses.ViewLicense">查看许可文档</sys:String>
     <sys:String x:Key="Setup.About.Licenses.ViewWebsite">查看来源网站</sys:String>
     <sys:String x:Key="Setup.About.OriginalAuthor.Info">Plain Craft Launcher 的原作者！</sys:String>
-    <sys:String x:Key="Setup.About.OriginalAuthor.Name">龙腾猫跃</sys:String>
+    <sys:String x:Key="Setup.About.OriginalAuthor.Name">底层架构：龙腾猫跃</sys:String>
     <sys:String x:Key="Setup.About.SourceCode">查看源代码</sys:String>
     <sys:String x:Key="Setup.About.SponsorOriginalAuthor">赞助原作者</sys:String>
     <sys:String x:Key="Setup.About.Title">关于</sys:String>
@@ -2475,31 +2477,32 @@
     <sys:String x:Key="Setup.About.UpstreamLegal.TermsAndDisclaimer">用户协议与免责声明</sys:String>
     <sys:String x:Key="Setup.About.UpstreamLegal.Title">上游版权与法律信息</sys:String>
     <sys:String x:Key="Setup.About.Version.Info">当前版本: %VERSION% (%BRANCH%, %VERSIONCODE%, %COMMIT_HASH%)</sys:String>
+    <sys:String x:Key="Setup.About.Code.Name">此社区版作者：工程师Zoya</sys:String>
 
     <!-- Setup.About.EasterEgg -->
 
-    <sys:String x:Key="Setup.About.EasterEgg.Bored.Message">你现在是不是超无聊的？</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Bored.Message">你现在是不是超无聊的？要不要去帮我打两把 Phigros 的 AT18？</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.Bored.No">并不是</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Bored.Response">那你还点啥……真是搞不懂。</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Bored.Response">那你还点啥……真是不懂你们这些闲人。</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.Bored.Title">咕咕咕？</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Bored.Yes">是的</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.ClickDisabled">还点，还点就不让你点了……</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Encouragement">嗯，加油吧，嗯……</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.HiddenTheme">隐藏主题 混乱黄 已……嗯不对，这是 PCL CE，应该没有这玩意……</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.NiceClick">点这个很好玩么……</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.NothingBehind">后面什么都没有了哦！</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.StillClicking">还点？</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.StillStaring">你咋还这么无聊啊？</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Bored.Yes">是的（而且我打不过 AT18）</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.ClickDisabled">还点，还点就不让你点了……再点我就去写下一个 Bug 了。</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Encouragement">嗯，加油吧，嗯……毕竟你连自己的 PCL 都能自己写，还有什么干不成的？</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.HiddenTheme">隐藏主题 龙猫蓝 已……不对，我去哪给你找龙猫去啊！</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.NiceClick">点这个很好玩么……你再点也没有隐藏的 Git 仓库链接。</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.NothingBehind">后面什么都没有了哦！就算你把屏幕戳穿，我也不会把自动更新的代码加回来的！</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.StillClicking">还点？你作业写完了吗就在这儿戳我？</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.StillStaring">你咋还这么无聊啊？Git 环境装好了吗就在这戳？</sys:String>
 
     <!-- Setup.About.EasterEgg.Tired -->
 
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Exhausted">累死了</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Tired.Exhausted">累死了（我去测模组了）</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.Tired.FinallyGiveUp">好吧……不过后面是真的啥也没了，不用点了真的。</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message1">你真的不累么？</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message2">你真的真的不累么？</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message3">你真的真的真的不累么？</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.NotTired">真的不累</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.ReallyNotTired">真的真的真的不累</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message1">你真的不累么？有这闲工夫，不如去帮我把《应力边界》里的 145 个模组测一遍？</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message2">你怎么还在点？Git 环境检测都没你执着。</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message3">行行行，你赢了。赶紧去点旁边那个【Git 克隆】按钮吧，别点我了！</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Tired.NotTired">真的不累（我还要继续点！）</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Tired.ReallyNotTired">真的真的真的不累（谁会去干这活？）</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.Tired.StopClicking">那你就别点了喂……后面真的真的真的什么都没有了！</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.Tired.Title1">温馨提示</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.Tired.Title2">超温馨的温馨提示</sys:String>
@@ -2508,8 +2511,8 @@
     <!-- Setup.About.Legal -->
 
     <sys:String x:Key="Setup.About.Legal.CommunityLobbyPrivacy">PCL CE 联机大厅隐私政策</sys:String>
-    <sys:String x:Key="Setup.About.Legal.CommunitySource">PCL CE 开源代码</sys:String>
-    <sys:String x:Key="Setup.About.Legal.CopyrightText">Copyright © 2026 PCL Community &amp; 龙腾猫跃.&#xD;非 MINECRAFT 官方产品。未经 MOJANG 或 MICROSOFT 批准，也不与 MOJANG 或 MICROSOFT 关联。</sys:String>
+    <sys:String x:Key="Setup.About.Legal.CommunitySource">PCL CE FS 开源代码</sys:String>
+    <sys:String x:Key="Setup.About.Legal.CopyrightText">Copyright © 2026 PCL Community &amp; 龙腾猫跃 &amp; 工程师Zoya.&#xD;非 MINECRAFT 官方产品。未经 MOJANG 或 MICROSOFT 批准，也不与 MOJANG 或 MICROSOFT 关联。</sys:String>
     <sys:String x:Key="Setup.About.Legal.NatayarkTerms">Natayark OpenID 服务条款</sys:String>
     <sys:String x:Key="Setup.About.Legal.OtherInfo">其他信息</sys:String>
     <sys:String x:Key="Setup.About.Legal.PrivacyNotice">隐私说明</sys:String>
@@ -2999,7 +3002,7 @@
 
     <sys:String x:Key="Setup.Ui.Basic.AdvancedMaterial">高级材质</sys:String>
     <sys:String x:Key="Setup.Ui.Basic.AdvancedMaterial.ToolTip">启用此功能后会在部分透明区域（例如卡片）实现模糊效果。&#xA;请注意，该功能会消耗大量 GPU 算力，并导致卡顿！</sys:String>
-    <sys:String x:Key="Setup.Ui.Basic.BlueHint">蓝色，蓝色，还是蓝色！想要逃离蓝色困境？请使用官方快照版！</sys:String>
+    <sys:String x:Key="Setup.Ui.Basic.BlueHint">蓝色，蓝色，还是蓝色！你没看错，这是 Zoya 魔改版。&#xA;除了 Git 克隆，主题依然是万年不变的蓝。&#xA;想要别的颜色？去找龙猫去！</sys:String>
     <sys:String x:Key="Setup.Ui.Basic.BlurMethod">模糊方法</sys:String>
     <sys:String x:Key="Setup.Ui.Basic.BlurMethod.Box">方框模糊</sys:String>
     <sys:String x:Key="Setup.Ui.Basic.BlurMethod.Box.ToolTip">对每个像素周围较小范围的像素使用线性均值采样，速度较快，但容易产生色块。&#xA;该模糊容易丢失细节信息，但性能较好，若设备性能不佳可选择使用。</sys:String>
@@ -3559,4 +3562,125 @@
     <sys:String x:Key="Watcher.WindowLoaded">Minecraft 窗口已加载：{0}（{1}）</sys:String>
     <sys:String x:Key="Watcher.WindowMaximized">已最大化 Minecraft 窗口：{0}</sys:String>
 
+    <!-- GitClone Zoya专属 -->
+    
+    <sys:String x:Key="Setup.GitClone.Title">Git 克隆</sys:String>
+    <sys:String x:Key="Setup.GitClone.Text">输入仓库地址，一键拉取到本地。</sys:String>
+    <sys:String x:Key="Setup.GitClone.RepositoryUrl">仓库地址 (URL)：</sys:String>
+    <sys:String x:Key="Setup.GitClone.SavePath">保存路径：</sys:String>
+    <sys:String x:Key="Setup.GitClone.BtnBrowse">浏览...</sys:String>
+    <sys:String x:Key="Setup.GitClone.BtnStart">开始克隆</sys:String>
+    <sys:String x:Key="Setup.GitClone.LogTitle">运行日志：</sys:String>
+    <sys:String x:Key="Setup.GitClone.MissingEnv.Hint">检测到您的电脑未安装 Git 环境！是否立即跳转到 Git 官方下载页面进行安装？</sys:String>
+    <sys:String x:Key="Setup.GitClone.MissingEnv.Title">环境缺失</sys:String>
+    <sys:String x:Key="Setup.GitClone.Window.SelectPath">请选择克隆保存的文件夹路径</sys:String>
+    <sys:String x:Key="Setup.GitClone.PathEmpty.Hint">地址或路径不能为空！</sys:String>
+    <sys:String x:Key="Setup.GitClone.Hint.Title">提示</sys:String>
+    <sys:String x:Key="Setup.GitClone.RTS">准备开始...</sys:String>
+    <sys:String x:Key="Setup.GitClone.Success">克隆成功！</sys:String>
+    <sys:String x:Key="Setup.GitClone.Egg">[Git] 尝试通过一种不可能的方式访问 GitHub……失败</sys:String>
+    <sys:String x:Key="Setup.GitClone.Egg.Solution">💡 提示：当前网络可能无法直连 GitHub。建议检查网络连接，或使用合法的网络加速工具（如 Watt Toolkit）后重试。</sys:String>
+    <sys:String x:Key="Setup.GitClone.PerError1">❌ 克隆失败：目标路径的权限过于严格，Git 出于安全考虑拒绝了操作。</sys:String>
+    <sys:String x:Key="Setup.GitClone.PerError.Solution">💡 解决方案：请复制下方命令，以管理员身份打开 CMD 运行，然后再试：</sys:String>
+    <sys:String x:Key="Setup.GitClone.PerError.Solution.Command">git config --global --add safe.directory "{0}"</sys:String>
+    <sys:String x:Key="Setup.GitClone.Failed">❌ 发生异常："{0}"</sys:String>
+    <sys:String x:Key="Setup.GitClone.Log.FolderNotEmpty">目标文件夹非空，取消克隆。</sys:String>
+    <sys:String x:Key="Setup.GitClone.Log.CheckoutProgress">检出进度: {0:F1}%</sys:String>
+    <sys:String x:Key="Setup.GitClone.Log.Receiving">接收对象中... 已接收: {0:F2} MB</sys:String>
+    <sys:String x:Key="Setup.GitClone.Log.Done">克隆完成！</sys:String>
+    <sys:String x:Key="Setup.GitClone.Ssh.Disabled.Title">SSH 未开启</sys:String>
+    <sys:String x:Key="Setup.GitClone.Ssh.Disabled.Hint">检测到 SSH 地址。SSH 克隆属于高阶功能，当前处于关闭状态：请前往「设置 → 工具 → Git 与 SSH」开启后重试。</sys:String>
+    <sys:String x:Key="Setup.GitClone.GitStartFailed">无法启动 git 进程，请检查 Git 是否完整安装、账号是否有执行权限。原因：{0}</sys:String>
+
+    <!-- Git 与 SSH 设置页 Zoya专属 -->
+    <sys:String x:Key="Setup.Left.Item.Git">Git 与 SSH</sys:String>
+    <sys:String x:Key="Setup.Git.Page.Title">SSH 克隆（高阶）</sys:String>
+    <sys:String x:Key="Setup.Git.Ssh.Check">启用 SSH 克隆</sys:String>
+    <sys:String x:Key="Setup.Git.Ssh.Desc">开启后，Git 克隆页面将接受 git@ 或 ssh:// 开头的地址，并使用本机 Git 自带的 SSH 通道进行克隆。首次使用请先在下方生成密钥，再把公钥添加到 Git 平台的 SSH Keys 设置里。</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.Title">SSH 密钥管理</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.Btn">一键生成密钥（ed25519）</sys:String>
+    <sys:String x:Key="Setup.Git.OpenDir.Btn">打开 .ssh 文件夹</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.Done.Title">SSH 密钥就绪</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.Done.Hint">公钥已复制到剪贴板，请把它添加到你的 Git 平台（GitHub / Gitee 的 SSH Keys 设置）：{0}
+
+⚠ 安全提示：本次生成的私钥没有口令保护（方便免输入克隆），请确保 .ssh 文件夹只有你本人可访问，切勿把 id_ed25519 私钥文件发给任何人或上传到网上。</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.Failed">SSH 密钥生成失败：{0}</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.ExitCode">ssh-keygen 退出码 {0}</sys:String>
+    <sys:String x:Key="Setup.Git.Keygen.StartFailed">无法启动 ssh-keygen 进程，请检查系统是否自带 OpenSSH 客户端。</sys:String>
+
+    <!-- Gradle 构建 Zoya专属 -->
+    <sys:String x:Key="Gradle.Build.Name">Gradle 构建</sys:String>
+    <sys:String x:Key="Setup.Left.Item.Gradle">Gradle 构建</sys:String>
+    <sys:String x:Key="Gradle.Build.Hint">把整合包/模组仓库克隆到本地后，选中项目根目录即可一键构建，无需手动敲命令。首次构建会自动下载对应的 Gradle 并拉取依赖，耗时较长属正常现象。</sys:String>
+    <sys:String x:Key="Gradle.Build.ProjectDir">项目目录：</sys:String>
+    <sys:String x:Key="Gradle.Build.Version">Gradle 版本：</sys:String>
+    <sys:String x:Key="Gradle.Build.Version.ToolTip">选择“自动”会优先使用项目自带的 gradlew，其次使用系统 PATH 中的 gradle。指定具体版本时会自动下载该版本。</sys:String>
+    <sys:String x:Key="Gradle.Build.Version.Auto">自动（优先使用项目自带 wrapper）</sys:String>
+    <sys:String x:Key="Gradle.Build.Version.Installed">{0}（已下载）</sys:String>
+    <sys:String x:Key="Gradle.Build.Window.SelectDir">请选择要构建的项目根目录</sys:String>
+    <sys:String x:Key="Gradle.Build.BtnStart">开始构建</sys:String>
+    <sys:String x:Key="Gradle.Build.BtnCancel">取消构建</sys:String>
+    <sys:String x:Key="Gradle.Build.Cancelled">构建已取消。</sys:String>
+    <sys:String x:Key="Gradle.Build.DirEmpty">请先选择项目目录！</sys:String>
+    <sys:String x:Key="Gradle.Build.RTS">准备开始构建...</sys:String>
+    <sys:String x:Key="Gradle.Build.LogTitle">构建日志</sys:String>
+    <sys:String x:Key="Gradle.Build.Success">构建成功！产物已输出到项目的 build/libs 目录。</sys:String>
+    <sys:String x:Key="Gradle.Build.Failed">构建失败，请查看下方日志了解详情。</sys:String>
+    <sys:String x:Key="Gradle.Build.Error">构建出错：{0}</sys:String>
+    <sys:String x:Key="Gradle.Build.Err.ExtractNoBat">解压后未找到 gradle.bat：{0}</sys:String>
+    <sys:String x:Key="Gradle.Build.Err.NoExecutable">未找到 Gradle {0} 的可执行文件。</sys:String>
+    <sys:String x:Key="Gradle.Build.Err.StartFailed">无法启动 Gradle 进程：{0}</sys:String>
+    <sys:String x:Key="Gradle.Build.Err.Download">Gradle 下载失败：{0}</sys:String>
+
+    <!-- 版本对照表 -->
+    <sys:String x:Key="Gradle.Build.Table.Title">版本对照表（快速确定该用哪个 Gradle）</sys:String>
+    <sys:String x:Key="Gradle.Build.Table.Mc">Minecraft</sys:String>
+    <sys:String x:Key="Gradle.Build.Table.Java">JDK</sys:String>
+    <sys:String x:Key="Gradle.Build.Table.Gradle">Gradle</sys:String>
+    <sys:String x:Key="Gradle.Build.Table.Loader">加载器</sys:String>
+    <sys:String x:Key="Gradle.Build.Table.Apply">应用</sys:String>
+    <sys:String x:Key="Gradle.Build.Table.Applied">已选用 Gradle {0}，点「开始构建」即可</sys:String>
+    <sys:String x:Key="Gradle.Build.Table.NotInList">Gradle {0} 不在常用版本列表中，请到「设置 → Gradle 构建」中手动配置。</sys:String>
+
+    <!-- 构建日志 -->
+    <sys:String x:Key="Gradle.Build.Log.DownloadStart">开始下载 Gradle {0} ...</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.Download">下载中... {0:F1}%</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.DownloadMb">下载中... 已下载 {0:F1} MB</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.DownloadDone">下载完成，开始解压...</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.Extract">解压中... {0:F0}%</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.ExtractDone">解压完成。</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.BuildStart">开始执行构建命令...</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.BuildSuccess">构建成功。</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.BuildFailed">构建失败：{0}</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.MissingScript">该项目目录下没有找到 build.gradle / settings.gradle，无法构建。</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.MissingGradle">项目里没有 gradlew，系统 PATH 中也没有 gradle。请在上方选择一个具体的 Gradle 版本，构建时会自动下载。</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.JavaSelected">已自动选用 JDK {0}（{1}）进行构建。</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.WrapperBypass">检测到项目 wrapper 指定 Gradle {0}，已改用启动器自备版本构建（避开项目内可能失效的下载地址）。</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.Heartbeat">仍在构建中…（已等待 {0:F0} 秒；首次构建需要下载依赖，请耐心等待。长时间无进展可点「取消构建」）</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.FullLogSaved">完整构建日志已保存：{0}</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.BuildTimeout">构建超时：长时间没有任何输出（可能是网络卡死），已自动停止。可在设置中开启完整日志后重试以排查。</sys:String>
+    <sys:String x:Key="Gradle.Build.Log.NoCompatibleJava">找不到与目标 Gradle 版本兼容的 JDK（该版本最高支持 JDK {0:F0}）。请安装合适的 JDK，或到「设置 → Gradle 构建」中手动指定。</sys:String>
+
+    <!-- Gradle 构建设置页 -->
+    <sys:String x:Key="Gradle.Setup.Title">Gradle 构建</sys:String>
+    <sys:String x:Key="Gradle.Setup.DefaultVersion">默认版本：</sys:String>
+    <sys:String x:Key="Gradle.Setup.Desc">设置构建页面默认使用的 Gradle 版本，以及构建时使用的 JDK。选择“自动”时会优先使用项目自带的 gradlew，兼容性最好；JDK 选择“自动”时会按目标 Gradle 版本挑选兼容的版本（例如 Gradle 8.12 不支持 JDK 25，会自动改用更低的兼容版本），避免出现“Unsupported class file major version”这类构建错误。</sys:String>
+    <sys:String x:Key="Gradle.Setup.JavaHome">构建用 JDK：</sys:String>
+    <sys:String x:Key="Gradle.Setup.JavaHome.ToolTip">Gradle 构建优先读取 JAVA_HOME。若系统 JAVA_HOME 指向过新的 JDK（如 JDK 25），Gradle 可能直接失败；保持“自动”即可由启动器挑选兼容版本。</sys:String>
+    <sys:String x:Key="Gradle.Setup.JavaHome.Auto">自动（按 Gradle 版本挑选兼容的 JDK）</sys:String>
+    <sys:String x:Key="Gradle.Setup.JavaHome.Item">JDK {0}　{1}</sys:String>
+    <sys:String x:Key="Gradle.Setup.FullLog">保存完整构建日志</sys:String>
+    <sys:String x:Key="Gradle.Setup.FullLog.ToolTip">开启后每次构建都会把完整的 stdout / stderr 输出保存到日志目录，便于排查失败原因；默认关闭，失败时只显示关键摘要。</sys:String>
+    <sys:String x:Key="Gradle.Setup.OpenLog">打开日志目录</sys:String>
+    <sys:String x:Key="Gradle.Setup.Mirror">使用国内 Maven 镜像</sys:String>
+    <sys:String x:Key="Gradle.Setup.Mirror.ToolTip">部分国外 Maven 源（如 maven.neoforged.net）在国内无法访问，会让构建长时间卡住。开启后自动导入阿里云 / 华为云镜像，大幅提高首次构建成功率。建议保持开启。</sys:String>
+    <sys:String x:Key="Gradle.Setup.Cache.Title">本地已下载的 Gradle</sys:String>
+    <sys:String x:Key="Gradle.Setup.Cache.Empty">暂无已下载的 Gradle 版本，构建时会按需自动下载。</sys:String>
+    <sys:String x:Key="Gradle.Setup.Cache.Delete">删除</sys:String>
+    <sys:String x:Key="Gradle.Setup.Cache.Delete.Confirm">确定要删除本地已下载的 Gradle {0} 吗？下次构建时会重新下载。</sys:String>
+    <sys:String x:Key="Gradle.Setup.Cache.Delete.Failed">操作失败：{0}</sys:String>
+    <sys:String x:Key="Gradle.Setup.Open.Failed">无法打开目录：{0}</sys:String>
+    <sys:String x:Key="Gradle.Build.Err.Unknown">发生了未预料的错误，详细信息已写入日志。</sys:String>
+    <sys:String x:Key="Gradle.Setup.Cache.Open">打开缓存目录</sys:String>
+    <sys:String x:Key="Gradle.Setup.Cache.Refresh">刷新</sys:String>
 </ResourceDictionary>

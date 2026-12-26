@@ -229,6 +229,31 @@ public static partial class Config
         [ConfigItem<bool>("DetailedInstanceClassification", false, ConfigSource.Local)] public partial bool DetailedInstanceClassification {  get; set; }
 
         /// <summary>
+        /// 启用 SSH 克隆（高阶功能）。关闭时克隆页会拦截 git@ / ssh:// 地址。
+        /// </summary>
+        [ConfigItem<bool>("GitEnableSsh", false, ConfigSource.Local)] public partial bool EnableGitSsh { get; set; }
+
+        /// <summary>
+        /// Gradle 构建默认版本。空字符串表示自动（优先项目自带 gradlew，其次系统 PATH）。
+        /// </summary>
+        [ConfigItem<string>("GradleDefaultVersion", "", ConfigSource.Local)] public partial string GradleDefaultVersion { get; set; }
+
+        /// <summary>
+        /// 构建时优先使用的 JDK 目录。空字符串表示自动挑选与 Gradle 版本兼容的 JDK。
+        /// </summary>
+        [ConfigItem<string>("GradleJavaHome", "", ConfigSource.Local)] public partial string GradleJavaHome { get; set; }
+
+        /// <summary>
+        /// 保存 Gradle 构建的完整日志到文件（默认关闭，失败时仅显示摘要）。
+        /// </summary>
+        [ConfigItem<bool>("GradleFullLog", false, ConfigSource.Local)] public partial bool GradleFullLog { get; set; }
+
+        /// <summary>
+        /// 构建时使用国内 Maven 镜像（默认开启）。部分国外 Maven 源在国内不可达，会导致构建卡死。
+        /// </summary>
+        [ConfigItem<bool>("GradleUseMirror", true, ConfigSource.Local)] public partial bool GradleUseMirror { get; set; }
+
+        /// <summary>
         /// 本地化配置。
         /// </summary>
         [ConfigGroup("Localization", ConfigSource.Local)] partial class LocalizationConfigGroup

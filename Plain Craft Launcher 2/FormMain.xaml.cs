@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.IO;
 using System.Net;
 using System.Runtime.InteropServices;
@@ -7,7 +7,6 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
-using System.Windows.Media.Effects;
 using PCL.Core.App;
 using PCL.Core.App.IoC;
 using PCL.Core.App.Localization;
@@ -513,6 +512,14 @@ public partial class FormMain
                         Task.Abort();
                 }, "强行停止下载任务");
             else
+                return;
+        }
+
+        // 克隆 / 构建进行中时同样警告：退出会中断任务
+        if (sendWarning && (PageDownloadGitClone.IsCloning || PageDownloadGradleBuild.IsBuilding))
+        {
+            if (ModMain.MyMsgBox(Lang.Text("Main.Exit.HasRunningTask"), Lang.Text("Common.Dialog.Title"),
+                    Lang.Text("Common.Action.Confirm"), Lang.Text("Common.Action.Cancel")) != 1)
                 return;
         }
 
@@ -1403,6 +1410,11 @@ public partial class FormMain
         CompDetail = 8,
 
         /// <summary>
+        ///     帮助详情。这是一个副页面。
+        /// </summary>
+        HelpDetail = 9,
+
+        /// <summary>
         ///     游戏实时日志。这是一个副页面。
         /// </summary>
         GameLog = 10,
@@ -1438,6 +1450,7 @@ public partial class FormMain
         DownloadLabyMod = 17,
         DownloadLegacyFabric = 18,
         DownloadGitClone = 99, // 【手动加进去！】
+        DownloadGradleBuild = 100, // 【手动加进去！】Gradle 构建页
         SetupLaunch = 0,
         SetupUI = 1,
         SetupGameManage = 2,
@@ -1450,6 +1463,8 @@ public partial class FormMain
         SetupJava = 9,
         SetupLauncherMisc = 10,
         SetupLauncherLanguage = 11,
+        SetupGit = 12, // 【手动加进去！】Git 与 SSH 设置页
+        SetupGradle = 13, // 【手动加进去！】Gradle 构建设置页
 
         ToolsGameLink = 1,
         ToolsTest = 3,
@@ -1497,6 +1512,10 @@ public partial class FormMain
             {
                 return Lang.Text("Main.Title.ResourceDownload", stack.additional.Value.CompProject.TranslatedName);
             }
+            case PageType.HelpDetail:
+                {
+                    return stack.helpPage?.Title ?? "";
+                }
             case PageType.VersionSaves:
             {
                 return Lang.Text("Main.Title.SaveManagement", ModBase.GetFolderNameFromPath(stack.additional.Value.SavePath));
@@ -1596,6 +1615,10 @@ public partial class FormMain
             string SavePath
         )? additional;
 
+        /// <summary>
+        ///     帮助详情页实例。仅在 <see cref="PageType.HelpDetail"/> 中使用。
+        /// </summary>
+        public PageHelpDetail? helpPage;
         public PageType page;
 
         public override bool Equals(object other)
@@ -1607,6 +1630,8 @@ public partial class FormMain
                 var pageOther = (PageStackData)other;
                 if (page != pageOther.page)
                     return false;
+                if (helpPage is not null || pageOther.helpPage is not null)
+                    return ReferenceEquals(helpPage, pageOther.helpPage);
                 if (additional is null) return pageOther.additional is null;
 
                 return pageOther.additional is not null && additional.Equals(pageOther.additional);
@@ -1898,6 +1923,13 @@ public partial class FormMain
                         if (ModMain.frmDownloadCompDetail is null)
                             ModMain.frmDownloadCompDetail = new PageDownloadCompDetail();
                         PageChangeAnim(new MyPageLeft(), ModMain.frmDownloadCompDetail);
+                        break;
+                    }
+                case PageType.HelpDetail: // 帮助详情
+                    {
+                        if (stack.helpPage is null)
+                            throw new InvalidOperationException("帮助详情页面未初始化");
+                        PageChangeAnim(new MyPageLeft(), stack.helpPage);
                         break;
                     }
                 case PageType.VersionSaves: // 存档管理

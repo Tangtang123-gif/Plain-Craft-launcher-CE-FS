@@ -67,6 +67,18 @@
                 </local:MyListItem.Buttons>
             </local:MyListItem>
 
+            <local:MyListItem x:Name="ItemGit" IsScaleAnimationEnabled="False" Type="RadioBox" Tag="12"
+                               Check="PageCheck"
+                               MinPaddingRight="35" Height="36" VerticalAlignment="Top" Title="{DynamicResource Setup.Left.Item.Git}"
+                              LogoScale="0.9"
+                              SvgIcon="lucide/share-2" />
+
+            <local:MyListItem x:Name="ItemGradle" IsScaleAnimationEnabled="False" Type="RadioBox" Tag="13"
+                               Check="PageCheck"
+                               MinPaddingRight="35" Height="36" VerticalAlignment="Top" Title="{DynamicResource Setup.Left.Item.Gradle}"
+                              LogoScale="0.9"
+                              SvgIcon="lucide/anvil" />
+
             <TextBlock Text="{DynamicResource Setup.Left.Category.Launcher}" Margin="13,5,5,3" Opacity="0.6" FontSize="12" x:Name="TextLauncherCategory" />
 
             <local:MyListItem x:Name="ItemUI" IsScaleAnimationEnabled="False" Tag="1" MinPaddingRight="35" Height="36"
