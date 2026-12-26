@@ -31,7 +31,7 @@ body:
       label: "检查项 / Checklist"
       description: "请逐个检查下列项目，并勾选确认 / Please review each item below and check the boxes to confirm."
       options:
-        - label: "**我已尝试使用其他启动器（如 [HMCL](https://hmcl.huangyuhui.net/download) ）启动，HMCL 没有出现问题**（如果其他启动器也无法启动就一般不是 PCL CE FS 导致的问题，请 **不要** 提交反馈） / **I have tried launching with [HMCL](https://hmcl.huangyuhui.net/download), and HMCL works without issues**. If HMCL also fails to launch, the problem is usually not caused by PCL CE FS, so please **do not** submit feedback."
+        - label: "**我已尝试使用其他启动器（如 [HMCL] (https://hmcl.huangyuhui.net/download) ）启动，HMCL 没有出现问题**（如果其他启动器也无法启动就一般不是 PCL CE FS 导致的问题，请 **不要** 提交反馈） / **I have tried launching with [HMCL](https://hmcl.huangyuhui.net/download), and HMCL works without issues**. If HMCL also fails to launch, the problem is usually not caused by PCL CE FS, so please **do not** submit feedback."
           required: true
         - label: "我已在 [Issues 页面](https://github.com/Tangtang123-gif/Plain-Craft-launcher-CE-FS/issues?q=is%3Aissue+) 中搜索，确认了这一 Bug 未被提交过 / I have searched the [Issues page](https://github.com/Tangtang123-gif/Plain-Craft-launcher-CE-FS/issues?q=is%3Aissue+) and confirmed that this bug has not been reported yet."
           required: true
