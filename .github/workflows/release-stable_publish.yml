@@ -68,7 +68,7 @@ jobs:
       - name: Download Build Artifact
         uses: actions/download-artifact@v4
         with:
-          name: PCL2_CE_${{ matrix.configuration }}_${{ matrix.architecture }}
+          name: PCL2_CE_FS_${{ matrix.configuration }}_${{ matrix.architecture }}
           path: ./artifact
 
       - name: Rename binaries

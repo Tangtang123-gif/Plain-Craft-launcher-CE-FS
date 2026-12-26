@@ -1,38 +1,35 @@
-# 如何为项目做贡献
+# 如何为 PCL CE FS 做贡献
 
-Wiki 页面:
-[开发指南](https://github.com/PCL-Community/PCL2-CE/wiki/开发指南)
-[技术规范](https://github.com/PCL-Community/PCL2-CE/wiki/技术规范)
-
-<details>
-
-<summary>原 CONTRIBUTING.md 内容</summary>
+欢迎参与 **PCL CE FS** 的开发与维护。  
+FS 是一个基于 PCL CE 2.15.0 的社区修改版，以**稳定性、Bug 修复和社区协作**为主，不追求功能堆砌。  
+本项目由不带薪志愿者维护，无固定更新周期。
 
 ## 开始之前
 
-查看 [Issues](https://github.com/PCL-Community/PCL2-CE/issues) 寻找可以参与的任务，或创建新 Issue 讨论您的想法。
+- 先看 [Issues](https://github.com/Tangtang123-gif/Plain-Craft-launcher-CE-FS/issues) 有没有能参与的任务。
+- 想加功能，请先开 **新功能提案** Issue，经过初筛与社区投票/优先级评估后再动手。
+- 提交前先搜一下是否已有相同 Issue/PR。
 
-## 贡献流程
+## 报告问题
 
-### 报告问题
+1. 使用对应的 Issue 模板（启动器 Bug / MC 崩溃 / 新功能提案 / 优化建议）。
+2. 填清楚**严重程度 / 优先级**。
+3. 提供：
+   - 版本号（如 `2.15.0-FS`）；
+   - 复现步骤；
+   - 实际结果 vs 期望结果；
+   - 日志/崩溃报告/截图（MC 崩溃必须附崩溃报告或日志）。
+4. 若其他启动器（如 HMCL）也无法启动，通常是实例/环境问题，请不要当启动器 Bug 提交。
 
-1. 在提交 Issue 前，请先搜索是否已有相关 Issue
-2. 使用提供的 Issue 模板
-3. 包含以下信息：
-   - 清晰的问题描述
-   - 复现步骤（包括环境信息）
-   - 预期与实际行为对比
-   - 相关日志/截图（如有）
+## 提交代码
 
-### 提交代码
-
-1. Fork 仓库并克隆到本地
+1. Fork 本仓库并克隆：
 
    ```bash
-   git clone https://github.com/你的用户名/项目名称.git
+   git clone https://github.com/Tangtang123-gif/Plain-Craft-launcher-CE-FS.git
    ```
 
-2. 创建你的分支
+2. 创建分支：
 
    ```bash
    git checkout -b feat/your-feat-name
@@ -40,35 +37,36 @@ Wiki 页面:
    git checkout -b fix/issue-number-desc
    ```
 
-3. 遵循项目代码风格进行编写
-4. 提交更改，使用 Angular 规范提交信息
+3. 遵循项目现有代码风格，别整文件重写。
+4. 提交信息遵循 Angular 规范：
 
    ```bash
    git commit -m "<type>(scope): <subject>"
    ```
 
-5. 推送分支到你的 Fork
+5. 推送到你的 Fork：
 
    ```bash
    git push origin your-branch
    ```
 
-6. 创建 Pull Request
-   - 指向上游仓库的 `dev` 分支
-   - 详细填写 PR 信息
-   - 关联 Issue（如有）
+6. 创建 Pull Request：
+   - 目标分支：`Dev`（正式版合入 `Master`）；
+   - 描述写清改动、关联 Issue（如 `Fixes #4066`）；
+   - 大改动先开 Issue/提案，小改动可直接 PR。
 
 ## 开发规范
 
 ### 测试要求
 
-- 提交前请在本地编译通过确保无误后提交
+- 提交前必须**本地编译通过**。
+- 改了核心逻辑/解析/网络/UI，请实际点一遍或跑相关测试。
+- 涉及 UI 的改动尽量附截图或说明验证方式。
+- 不要提交未验证、半成品或临时调试代码。
 
-### Angular 规范
+### Commit 规范（Angular）
 
-基本格式如下
-
-```commit message
+```text
 <type>(scope?): <subject>
 
 <body>
@@ -76,112 +74,70 @@ Wiki 页面:
 <footer>
 ```
 
-每次提交**必须包含页眉内容**，可以选用正文（`body`）和页脚（`footer`）
+- 提交信息不超过 100 字符。
+- 必须包含 `type` + `subject`，`scope` 可选。
+- 主题用命令式现在时：`改变`，不是`已改变`/`改变了`。
+- 英文首字母不大写，末尾不加句号。
+- `type` 取值：
+  - `build`：构建系统/外部依赖
+  - `chore`：非业务性代码/配置
+  - `ci`：CI 配置/脚本
+  - `docs`：文档
+  - `feat`：新特性
+  - `fix`：修复 bug
+  - `perf`：性能优化
+  - `refactor`：重构
+  - `style`：格式/空格等
+  - `test`：测试
+- 页脚引用 Issue：
 
-每次提交的信息不超过 `100` 个字符
+  ```text
+  Closes #4066
+  # 多个：
+  Closes #4066, #3609
+  ```
 
-#### 页眉（`header`）
+- 破坏性修改以 `BREAKING CHANGE:` 开头。
 
-页眉需包含提交类型（`type`）、作用域（`scope`，可选）和主题（`subject`）
+### 上游同步
 
-##### 提交类型（`type`）
+- 从 CE 上游移植修复时，请注明来源（如 `sync: ... from CE #xxxx`）。
+- 如有原始贡献者，用 `Co-authored-by:` 标注。
+- 只同步**非限制类、已验证**的修复，别整包吞。
 
-提交类型需指定为下面其中一个：
+## 语言文件（i18n）
 
-1. `build`：对构建系统或者外部依赖项进行修改
-2. `chore`: 用于对非业务性代码进行修改，例如修改构建流程或者工具配置等
-3. `ci`：对 CI 配置文件或脚本进行修改
-4. `docs`：对文档进行修改
-5. `feat`：增加新的特性
-6. `fix`：修复 bug
-7. `pref`：提高性能的代码更改
-8. `refactor`：既不修复 bug 也不是添加特性的代码重构
-9. `style`：不影响代码含义的修改，比如空格、格式化、缺失的分号等
-10. `test`：增加缺失的测试或者修正已存在的测试
+本项目通过 `PCL.Core/App/Localization/Languages/*.xaml` 存放本地化文本，`zh-CN.xaml` 为兜底语言。
 
-##### 作用域（`scope`）
-
-范围可以是任何指定提交更改位置的内容
-
-##### 主题（`subject`）
-
-主题包括了对本次修改的简洁描述，有以下准则
-
-1. 使用命令式与现在时态：`改变` 而不是 `已改变`，也不是 `改变了`
-2. 不要大写首字母（若使用英文）
-3. 不要在末尾添加句号
-
-#### 正文（`body`）
-
-同主题，使用命令式与现在时态
-
-应包含修改的动机以及和之前行为的对比
-
-#### 页脚（`footer`）
-
-##### Breaking Changes
-
-破坏性修改指的是本次提交使用了不兼容之前版本的 API 或者环境变量
-
-所有不兼容修改都必须在页脚中作为破坏性修改提到，以 `BREAKING CHANGE:` 开头，后跟一个空格或者换行符，其余的信息就是对此次修改的描述、理由和注释
-
-##### 引用完成的 Issue
-
-如果本次提交目的是完成 Issue 的话，需在页脚引用该 Issue
-
-以关键字 `Closes` 开头，如
-
-```footer
-Closes #1145
-```
-
-修改了多个 bug 以半角逗号和空格隔开
-
-```footer
-Closes #114, #514, #1919
-```
-
-#### 回滚（`revert`）
-
-若此次提交包含回滚（`revert`）操作，那么页眉需以 `revert:` 开头，同时在正文中添加 `本次提交回滚到 commit <hash>`，其中 `<hash>` 值表示被回滚前的提交
-
-```commit message
-revert:<type>(<scope>): <subject>
-
-本次提交回滚到 commit <hash>
-<body>
-
-<footer>
-```
-
-## 提交上游
-
-若你要将他人在 CE 中实现的功能或修复提交到上游，请用 Co-authored 来指明原始贡献者
-
-</details>
-
-## 语言文件（i18n）使用指南
-
-本项目通过 `PCL.Core/App/Localization/Languages/*.xaml` 中的资源字典存放本地化文本，`zh-CN.xaml` 同时作为兜底语言（其他语言缺失的键会回退到中文）。
-
-- 新增文本时，在对应的语言文件中添加键值：
+- 新增文本在对应语言文件加键值：
 
   ```xml
   <sys:String x:Key="Tools.YourTool.YourStringKey">你的字符串内容</sys:String>
   ```
 
-- `.xaml` 中的固定文本用 `{DynamicResource 键名}`（语言切换时实时刷新）：
+- XAML 中用 `{DynamicResource 键名}`：
 
   ```xml
   <TextBlock Text="{DynamicResource Setup.GitClone.SavePath}" />
   ```
 
-- C# 中动态生成的文本用 `Lang.Text("键名")`；需要嵌入参数时，译文里写 `{0}`（可带格式如 `{0:F1}`），调用带参重载 `Lang.Text("键名", 变量)`：
+- C# 中用 `Lang.Text("键名")`，带参用 `{0}`：
 
   ```csharp
-  Log("[克隆] " + Lang.Text("Setup.GitClone.Egg"))
+  Lang.Text("Setup.GitClone.Egg")
   ```
 
-- 注意：拼接的 `+` 号必须写在 `Lang.Text()` **外面**；写在括号里会被当成要查找的键名。
-- 后台线程（`Task.Run` / 子进程回调）不要直接调用 `Lang.Text`：它访问 WPF 资源字典。应把结构化数据传回 UI 线程后再格式化（参见 `PCL.Core/Git/GitCloneProgress.cs`）。
-- XAML 注释只能用 `<!-- -->`，且注释内容中不能出现连续两个减号 `--`。
+- `+` 拼接要写在 `Lang.Text()` 外。
+- 后台线程不要直接调 `Lang.Text`，传回 UI 线程再格式化。
+- XAML 注释只能用 `<!-- -->`，注释内容不能出现连续 `--`。
+
+## 社区协作
+
+- 功能建议：初筛 → 社区投票/优先级评估 → 按版本排期，不保证全部实现。
+- 维护者为志愿者，催促、质问或类似行为可能导致 Issue/PR 被关闭。
+- 修改前请确认许可证与《合理使用指南》：保留龙猫署名/赞助链接、公开源码、正版劝导、蓝色主色相，不做与赞助解锁类似的主题/功能。
+- 不提交绕过正版/非法代理/私服相关的内容。
+
+---
+
+感谢参与 PCL CE FS 的维护与测试。稳定优先，慢慢来。
