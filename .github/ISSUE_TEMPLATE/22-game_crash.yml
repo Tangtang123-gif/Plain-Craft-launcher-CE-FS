@@ -91,7 +91,7 @@ body:
     id: "yml-4"
     attributes:
       label: "启动脚本 / Launch Script"
-      description: "在其他启动器（任意，这里以PCL CE举例）中进入实例设置，下拉至最底部，选择“生成启动脚本” / In any other launcher (here we use PCL CE as an example), open the instance settings, scroll to the bottom, and choose "Generate Launch Script"."
+      description: "在其他启动器（任意，这里以PCL CE举例）中进入实例设置，下拉至最底部，选择“生成启动脚本” / In any other launcher (here we use PCL CE as an example), open the instance settings, scroll to the bottom, and choose 'Generate Launch Script'."
       placeholder: "先点击这个文本框，然后再将文件直接拖拽到文本框中以上传 / Click this text box first, then drag and drop the file here to upload."
     validations:
       required: false
