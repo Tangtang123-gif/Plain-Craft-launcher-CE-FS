@@ -20,6 +20,7 @@ public partial class PageToolsLeft
 
     private void PageLinkLeft_Loaded(object sender, RoutedEventArgs e)
     {
+        ModBase.Log($"DBG ItemGameLink.Visibility={ItemGameLink.Visibility}, TextGameLinkCategory.Visibility={TextGameLinkCategory.Visibility}");
         var isHiddenPage = false;
         var hide = Config.Preference.Hide;
 
@@ -28,6 +29,8 @@ public partial class PageToolsLeft
         if (PageSetupUI.HiddenForceShow)
             isHiddenPage = false;
         // 若页面错误，或尚未加载，则继续
+        ItemGameLink.Visibility = Visibility.Collapsed;
+        TextGameLinkCategory.Visibility = Visibility.Collapsed;
         if (isLoad && !isHiddenPage)
             return;
         isLoad = true;
@@ -37,12 +40,10 @@ public partial class PageToolsLeft
         if (isPageSwitched) 
             return;
         var hideCfg = Config.Preference.Hide;
-        if (!hideCfg.ToolsGameLink)
-            ItemGameLink.SetChecked(true, false, false);
-        else if (!hideCfg.ToolsTest)
+        if (!hideCfg.ToolsTest)
             ItemTest.SetChecked(true, false, false);
         else
-            ItemGameLink.SetChecked(true, false, false);
+            ItemTest.SetChecked(true, false, false); // 入口仅剩实用工具，默认它
     }
 
     private void PageOtherLeft_Unloaded(object sender, RoutedEventArgs e)
@@ -74,7 +75,7 @@ public partial class PageToolsLeft
     /// <summary>
     ///     当前页面的编号。
     /// </summary>
-    public FormMain.PageSubType pageID = FormMain.PageSubType.ToolsGameLink;
+    public FormMain.PageSubType pageID = FormMain.PageSubType.ToolsTest;
 
     /// <summary>
     ///     勾选事件改变页面。
