@@ -68,12 +68,12 @@ jobs:
       - name: Download Build Artifact
         uses: actions/download-artifact@v4
         with:
-          name: PCL2_CE_${{ matrix.configuration }}_${{ matrix.architecture }}
+          name: PCL2_CE_FS_${{ matrix.configuration }}_${{ matrix.architecture }}
           path: ./artifact
 
       - name: Rename binaries
         run: |
-          mv "./artifact/Plain Craft Launcher 2.exe" "PCL2_CE_${{ matrix.configuration }}_${{ matrix.architecture }}.exe"
+          mv "./artifact/Plain Craft Launcher 2.exe" "PCL2_CE_FS_${{ matrix.configuration }}_${{ matrix.architecture }}.exe"
 
       - name: Upload binary to Release
         uses: softprops/action-gh-release@v2.2.2
